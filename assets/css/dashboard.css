@@ -1,0 +1,2376 @@
+/**
+ * DeletePress Dashboard Styles - Modern Design
+ *
+ * @package DeletePress
+ * @since 1.0.0
+ */
+
+/* Reset and Base Styles */
+.deletepress-dashboard {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: #f8fafc;
+    min-height: 100vh;
+    margin: 0 -20px 0 -22px;
+    padding: 0;
+}
+
+.deletepress-dashboard * {
+    box-sizing: border-box;
+}
+
+/* Header */
+.deletepress-header {
+    background: white;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 0 24px;
+    position: sticky;
+    top: 32px;
+    z-index: 100;
+}
+
+.deletepress-header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.deletepress-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.deletepress-logo-icon {
+    background: #6366f1;
+    color: white;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.deletepress-logo-icon .dashicons {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+}
+
+.deletepress-logo h1 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.deletepress-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.deletepress-search {
+    position: relative;
+}
+
+.deletepress-search-input {
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 8px 40px 8px 16px;
+    width: 300px;
+    font-size: 14px;
+    transition: all 0.2s;
+}
+
+.deletepress-search-input:focus {
+    outline: none;
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.deletepress-search-icon {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #64748b;
+    width: 16px;
+    height: 16px;
+    font-size: 16px;
+}
+
+.deletepress-user-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #475569;
+    font-weight: 500;
+}
+
+.deletepress-user-info img {
+    border-radius: 50%;
+}
+
+/* Main Content Layout */
+.deletepress-main-content {
+    display: flex;
+    max-width: 1400px;
+    margin: 0 auto;
+    gap: 24px;
+    padding: 24px;
+}
+
+/* Sidebar */
+.deletepress-sidebar {
+    width: 280px;
+    background: white;
+    border-radius: 12px;
+    padding: 24px 0;
+    height: fit-content;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.deletepress-nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.deletepress-nav li {
+    margin: 0;
+}
+
+.deletepress-nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 24px;
+    color: #64748b;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+.deletepress-nav li.active .deletepress-nav-item,
+.deletepress-nav-item:hover {
+    background: #f1f5f9;
+    color: #6366f1;
+}
+
+.deletepress-nav li.active {
+    border-right: 3px solid #6366f1;
+}
+
+.deletepress-count {
+    background: #ef4444;
+    color: white;
+    font-size: 11px;
+    padding: 2px 6px;
+    border-radius: 10px;
+    margin-left: auto;
+}
+
+.deletepress-sidebar-footer {
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.deletepress-sidebar-footer .deletepress-nav-item {
+    font-size: 14px;
+    padding: 8px 24px;
+}
+
+.deletepress-sidebar-footer .deletepress-nav-item:hover {
+    color: #374151;
+    background: #f9fafb;
+}
+
+/* Pro Card */
+.deletepress-pro-card {
+    margin: 24px;
+    background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    color: white;
+}
+
+.deletepress-pro-icon {
+    background: rgba(255, 255, 255, 0.2);
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+}
+
+.deletepress-pro-card h3 {
+    margin: 0 0 8px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.deletepress-pro-card p {
+    margin: 0 0 16px;
+    opacity: 0.9;
+    font-size: 14px;
+}
+
+.deletepress-pro-button {
+    background: white;
+    color: #6366f1;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+    transition: all 0.2s;
+}
+
+.deletepress-pro-button:hover {
+    background: #f9fafb;
+}
+
+/* Main Content */
+.deletepress-content {
+    flex: 1;
+    background: white;
+    border-radius: 12px;
+    padding: 32px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.deletepress-dashboard-header h2 {
+    margin: 0 0 8px;
+    font-size: 28px;
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.deletepress-dashboard-header p {
+    margin: 0 0 32px;
+    color: #64748b;
+    font-size: 16px;
+}
+
+/* Stats Grid */
+.deletepress-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 24px;
+    margin-bottom: 32px;
+}
+
+.deletepress-stat-card {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    transition: all 0.2s;
+}
+
+.deletepress-stat-card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+}
+
+.deletepress-stat-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+
+.deletepress-stat-icon.posts { background: #3b82f6; }
+.deletepress-stat-icon.pages { background: #10b981; }
+.deletepress-stat-icon.media { background: #8b5cf6; }
+.deletepress-stat-icon.deletions { background: #ef4444; }
+
+.deletepress-stat-content h3 {
+    margin: 0 0 4px;
+    font-size: 24px;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.deletepress-stat-content p {
+    margin: 0 0 8px;
+    color: #64748b;
+    font-size: 14px;
+}
+
+.deletepress-stat-note {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 12px;
+    background: #fef3c7;
+    color: #d97706;
+}
+
+.deletepress-stat-note.positive {
+    background: #dcfce7;
+    color: #16a34a;
+}
+
+/* Dashboard Row */
+.deletepress-dashboard-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+/* Quick Actions */
+.deletepress-quick-actions {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 24px;
+}
+
+.deletepress-quick-actions h3 {
+    margin: 0 0 16px;
+    font-size: 18px;
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.deletepress-actions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+}
+
+.deletepress-quick-action {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 16px;
+    border: 2px dashed #d1d5db;
+    border-radius: 8px;
+    background: transparent;
+    color: #6b7280;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.deletepress-quick-action:hover {
+    border-color: #ef4444;
+    background: #fef2f2;
+    color: #dc2626;
+}
+
+.deletepress-quick-action:hover .dashicons {
+    transform: scale(1.1);
+}
+
+/* Storage Card */
+.deletepress-storage-card {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 24px;
+    text-align: center;
+}
+
+.deletepress-storage-card h3 {
+    margin: 0 0 16px;
+    font-size: 18px;
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.deletepress-chart-circle {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: conic-gradient(#10b981 0deg 270deg, #e5e7eb 270deg 360deg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+    position: relative;
+}
+
+.deletepress-chart-circle::before {
+    content: '';
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    background: white;
+    border-radius: 50%;
+}
+
+.deletepress-chart-percentage {
+    font-size: 24px;
+    font-weight: 700;
+    color: #1e293b;
+    z-index: 1;
+}
+
+.deletepress-storage-label {
+    margin: 0 0 8px;
+    color: #64748b;
+    font-size: 14px;
+}
+
+.deletepress-storage-amount {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+    color: #10b981;
+}
+
+/* Recent Activity */
+.deletepress-recent-deletions,
+.deletepress-content-overview {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 24px;
+}
+
+.deletepress-section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.deletepress-section-header h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.deletepress-view-all {
+    color: #6366f1;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.deletepress-view-all:hover {
+    color: #4f46e5;
+}
+
+.deletepress-activity-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.deletepress-activity-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    background: #f8fafc;
+    border-radius: 8px;
+}
+
+.deletepress-activity-icon {
+    width: 32px;
+    height: 32px;
+    background: #fef2f2;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #dc2626;
+}
+
+.deletepress-activity-icon .dashicons {
+    font-size: 14px;
+    width: 14px;
+    height: 14px;
+}
+
+.deletepress-activity-content {
+    flex: 1;
+}
+
+.deletepress-activity-title {
+    margin: 0 0 4px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #1e293b;
+}
+
+.deletepress-activity-time {
+    margin: 0;
+    font-size: 12px;
+    color: #64748b;
+}
+
+.deletepress-empty-state {
+    text-align: center;
+    padding: 32px;
+    color: #64748b;
+}
+
+.deletepress-empty-state .dashicons {
+    font-size: 32px;
+    width: 32px;
+    height: 32px;
+    margin-bottom: 8px;
+    opacity: 0.5;
+}
+
+/* Content Overview */
+.deletepress-content-overview h3 {
+    margin: 0 0 16px;
+    font-size: 18px;
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.deletepress-overview-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.deletepress-overview-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    border-radius: 8px;
+}
+
+.deletepress-overview-item.posts {
+    background: #eff6ff;
+    color: #1d4ed8;
+}
+
+.deletepress-overview-item.pages {
+    background: #f0fdf4;
+    color: #16a34a;
+}
+
+.deletepress-overview-item.media {
+    background: #faf5ff;
+    color: #9333ea;
+}
+
+.deletepress-overview-item.comments {
+    background: #fff7ed;
+    color: #ea580c;
+}
+
+.deletepress-overview-item.spam {
+    background: #fef2f2;
+    color: #dc2626;
+}
+
+.deletepress-overview-label {
+    flex: 1;
+    font-weight: 500;
+}
+
+.deletepress-overview-count {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+/* Loading Animation */
+.loading {
+    position: relative;
+    text-align: center;
+    padding: 50px;
+    color: #64748b;
+}
+
+.loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    margin: -10px 0 0 -10px;
+    border: 2px solid #e5e7eb;
+    border-top: 2px solid #6366f1;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .deletepress-main-content {
+        flex-direction: column;
+    }
+
+    .deletepress-sidebar {
+        width: 100%;
+    }
+
+    .deletepress-dashboard-row {
+        grid-template-columns: 1fr;
+    }
+
+    .deletepress-actions-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .deletepress-dashboard {
+        margin-left: -10px;
+        margin-right: -10px;
+    }
+
+    .deletepress-header-content {
+        flex-direction: column;
+        height: auto;
+        padding: 16px 0;
+        gap: 16px;
+    }
+
+    .deletepress-search-input {
+        width: 250px;
+    }
+
+    .deletepress-stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .deletepress-main-content {
+        padding: 16px;
+        gap: 16px;
+    }
+
+    .deletepress-content {
+        padding: 20px;
+    }
+
+    .deletepress-actions-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Form Styles for Dynamic Content */
+.deletepress-section-card {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 32px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.deletepress-section-card .deletepress-section-header h2 {
+    margin: 0 0 8px;
+    font-size: 24px;
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.deletepress-section-card .deletepress-section-header p {
+    margin: 0 0 24px;
+    color: #64748b;
+    font-size: 16px;
+}
+
+.deletepress-form {
+    max-width: 600px;
+}
+
+.deletepress-form-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+.deletepress-form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.deletepress-form-group label {
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: #374151;
+    font-size: 14px;
+}
+
+.deletepress-form-control {
+    padding: 10px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 14px;
+    transition: all 0.2s;
+}
+
+.deletepress-form-control:focus {
+    outline: none;
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.deletepress-form-actions {
+    margin-top: 24px;
+}
+
+.deletepress-btn {
+    display: inline-block;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+}
+
+.deletepress-btn-danger {
+    background: #dc2626;
+    color: white;
+}
+
+.deletepress-btn-danger:hover {
+    background: #b91c1c;
+}
+
+.deletepress-btn-primary {
+    background: #6366f1;
+    color: white;
+}
+
+.deletepress-btn-primary:hover {
+    background: #5b5bd6;
+}
+
+.deletepress-checkbox-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.deletepress-checkbox-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.deletepress-checkbox-item input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+}
+
+.deletepress-checkbox-item label {
+    margin: 0;
+    font-size: 14px;
+    color: #374151;
+}
+
+.deletepress-stats-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.deletepress-stat-box {
+    background: #f8fafc;
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+}
+
+.deletepress-stat-box h3 {
+    margin: 0 0 8px;
+    font-size: 14px;
+    color: #64748b;
+    font-weight: 500;
+}
+
+.deletepress-stat-box .stat-number {
+    font-size: 24px;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.deletepress-stat-box.blue {
+    background: #eff6ff;
+    color: #1d4ed8;
+}
+
+.deletepress-stat-box.green {
+    background: #f0fdf4;
+    color: #16a34a;
+}
+
+.deletepress-stat-box.purple {
+    background: #faf5ff;
+    color: #9333ea;
+}
+
+/* Enhanced Bulk Pages Design */
+.deletepress-warning-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: #fef3c7;
+    border: 1px solid #f59e0b;
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 24px;
+    color: #92400e;
+}
+
+.deletepress-warning-notice .dashicons {
+    color: #f59e0b;
+    font-size: 20px;
+    margin-top: 2px;
+}
+
+.deletepress-form-section {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 24px;
+    margin-bottom: 24px;
+}
+
+.deletepress-form-section h3 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 8px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.deletepress-form-section h3 .dashicons {
+    color: #6366f1;
+}
+
+.deletepress-form-description {
+    margin: 0 0 20px;
+    color: #64748b;
+    font-size: 14px;
+}
+
+.deletepress-label-description {
+    display: block;
+    font-size: 12px;
+    color: #64748b;
+    font-weight: normal;
+    margin-top: 2px;
+}
+
+.deletepress-checkbox-item label {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    cursor: pointer;
+}
+
+.deletepress-checkbox-item input[type="checkbox"] {
+    margin-right: 12px;
+    width: 18px;
+    height: 18px;
+    accent-color: #6366f1;
+}
+
+.deletepress-preview-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.deletepress-preview-count {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #64748b;
+    font-size: 14px;
+}
+
+.deletepress-count-badge {
+    background: #6366f1;
+    color: white;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.deletepress-preview-table {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.deletepress-preview-table table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.deletepress-preview-table th {
+    background: #f8fafc;
+    padding: 12px 16px;
+    text-align: left;
+    font-weight: 600;
+    color: #374151;
+    font-size: 14px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.deletepress-preview-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 14px;
+    color: #1e293b;
+}
+
+.deletepress-preview-table tr:last-child td {
+    border-bottom: none;
+}
+
+.deletepress-preview-table tr:hover {
+    background: #f8fafc;
+}
+
+.deletepress-status-badge {
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.deletepress-status-badge.publish {
+    background: #dcfce7;
+    color: #16a34a;
+}
+
+.deletepress-status-badge.draft {
+    background: #fef3c7;
+    color: #d97706;
+}
+
+.deletepress-status-badge.private {
+    background: #fef2f2;
+    color: #dc2626;
+}
+
+.deletepress-status-badge.trash {
+    background: #f1f5f9;
+    color: #64748b;
+}
+
+.deletepress-btn-small {
+    padding: 4px 8px;
+    font-size: 12px;
+    border-radius: 4px;
+}
+
+.deletepress-btn-secondary {
+    background: #f1f5f9;
+    color: #64748b;
+    border: 1px solid #e2e8f0;
+}
+
+.deletepress-btn-secondary:hover {
+    background: #e2e8f0;
+    color: #475569;
+}
+
+.deletepress-btn-success {
+    background: #16a34a !important;
+    color: white !important;
+}
+
+.deletepress-btn-success:hover {
+    background: #15803d !important;
+}
+
+/* Form Actions Enhancement */
+.deletepress-form-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding-top: 24px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.deletepress-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+}
+
+.deletepress-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.deletepress-btn .dashicons {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+}
+
+/* Section Header Enhancement */
+.deletepress-section-card .deletepress-section-header h2 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.deletepress-section-card .deletepress-section-header h2 .dashicons {
+    color: #6366f1;
+    font-size: 24px;
+}
+
+/* Responsive Design for Bulk Pages */
+@media (max-width: 768px) {
+    .deletepress-form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .deletepress-form-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .deletepress-btn {
+        justify-content: center;
+    }
+
+    .deletepress-preview-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .deletepress-preview-table {
+        overflow-x: auto;
+    }
+
+    .deletepress-preview-table table {
+        min-width: 500px;
+    }
+}
+
+/* Enhanced Designs for All Tabs */
+
+/* Quick Stats for Posts */
+.deletepress-quick-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 32px;
+    padding: 20px;
+    background: #f8fafc;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+}
+
+.deletepress-stat-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.deletepress-stat-item .dashicons {
+    width: 40px;
+    height: 40px;
+    font-size: 20px;
+    background: #6366f1;
+    color: white;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.deletepress-stat-item div strong {
+    display: block;
+    font-size: 18px;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 2px;
+}
+
+.deletepress-stat-item div span {
+    font-size: 12px;
+    color: #64748b;
+}
+
+/* Media Stats Cards */
+.deletepress-media-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-bottom: 32px;
+}
+
+.deletepress-media-stat-card {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    transition: all 0.2s;
+}
+
+.deletepress-media-stat-card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+}
+
+.deletepress-media-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+
+.deletepress-media-icon.images { background: #3b82f6; }
+.deletepress-media-icon.videos { background: #ef4444; }
+.deletepress-media-icon.audio { background: #10b981; }
+.deletepress-media-icon.documents { background: #f59e0b; }
+
+.deletepress-media-info h4 {
+    margin: 0 0 8px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.deletepress-media-numbers {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.deletepress-media-numbers .total {
+    font-size: 14px;
+    color: #64748b;
+}
+
+.deletepress-media-numbers .size {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.deletepress-media-numbers .unused {
+    font-size: 12px;
+    color: #ef4444;
+    font-weight: 500;
+}
+
+/* Cleanup Type Cards */
+.deletepress-cleanup-types {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.deletepress-cleanup-type-card {
+    position: relative;
+}
+
+.deletepress-cleanup-type-card input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.deletepress-cleanup-type-card label {
+    display: block;
+    padding: 20px;
+    background: white;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+}
+
+.deletepress-cleanup-type-card input[type="radio"]:checked + label {
+    border-color: #6366f1;
+    background: #f0f9ff;
+}
+
+.deletepress-cleanup-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 12px;
+    color: white;
+}
+
+.deletepress-cleanup-icon { background: #6366f1; }
+.deletepress-cleanup-icon.spam { background: #ef4444; }
+.deletepress-cleanup-icon.trash { background: #64748b; }
+.deletepress-cleanup-icon.pending { background: #f59e0b; }
+.deletepress-cleanup-icon.duplicate { background: #8b5cf6; }
+
+.deletepress-cleanup-type-card h4 {
+    margin: 0 0 8px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.deletepress-cleanup-type-card p {
+    margin: 0 0 12px;
+    font-size: 14px;
+    color: #64748b;
+}
+
+.deletepress-cleanup-count {
+    display: inline-block;
+    background: #f1f5f9;
+    color: #475569;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+/* File Type Groups */
+.deletepress-file-types {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 24px;
+}
+
+.deletepress-file-type-group {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 20px;
+}
+
+.deletepress-file-type-group h4 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 16px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #1e293b;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.file-count {
+    color: #64748b;
+    font-size: 11px;
+    font-weight: normal;
+}
+
+/* Scan Progress */
+.deletepress-scan-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.deletepress-scan-progress {
+    flex: 1;
+    max-width: 300px;
+}
+
+/* Scan Results */
+.deletepress-scan-summary {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 20px;
+    margin-top: 16px;
+}
+
+.deletepress-scan-summary h4 {
+    margin: 0 0 8px 0;
+    color: #1e293b;
+    font-size: 16px;
+}
+
+.deletepress-scan-summary > p {
+    margin: 0 0 16px 0;
+    color: #64748b;
+    font-size: 14px;
+}
+
+.deletepress-scan-details {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 16px;
+}
+
+.scan-stat {
+    text-align: center;
+    flex: 1;
+}
+
+.scan-stat strong {
+    display: block;
+    font-size: 18px;
+    font-weight: 600;
+    color: #1e293b;
+    margin-bottom: 4px;
+}
+
+.scan-stat span {
+    font-size: 12px;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.deletepress-scan-note {
+    background: #fef3c7;
+    border: 1px solid #f59e0b;
+    border-radius: 6px;
+    padding: 12px;
+    margin-top: 16px;
+}
+
+.deletepress-scan-note p {
+    margin: 0;
+    font-size: 13px;
+    color: #92400e;
+}
+
+.deletepress-scan-error {
+    background: #fef2f2;
+    border: 1px solid #f87171;
+    border-radius: 8px;
+    padding: 20px;
+    margin-top: 16px;
+}
+
+.deletepress-scan-error h4 {
+    margin: 0 0 8px 0;
+    color: #dc2626;
+    font-size: 16px;
+}
+
+.deletepress-scan-error p {
+    margin: 0;
+    color: #991b1b;
+    font-size: 14px;
+}
+
+.deletepress-progress-bar {
+    width: 100%;
+    height: 8px;
+    background: #f1f5f9;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 4px;
+}
+
+.deletepress-progress-fill {
+    height: 100%;
+    background: #6366f1;
+    border-radius: 4px;
+    transition: width 0.3s ease;
+}
+
+.deletepress-progress-text {
+    font-size: 12px;
+    color: #64748b;
+}
+
+/* Comment Stats */
+.deletepress-comment-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 32px;
+}
+
+.deletepress-comment-stat-card {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.deletepress-comment-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+
+.deletepress-comment-stat-card.approved .deletepress-comment-icon { background: #10b981; }
+.deletepress-comment-stat-card.spam .deletepress-comment-icon { background: #ef4444; }
+.deletepress-comment-stat-card.pending .deletepress-comment-icon { background: #f59e0b; }
+.deletepress-comment-stat-card.trash .deletepress-comment-icon { background: #64748b; }
+
+.deletepress-comment-info h4 {
+    margin: 0 0 4px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #64748b;
+}
+
+.deletepress-comment-info .count {
+    display: block;
+    font-size: 24px;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 2px;
+}
+
+.deletepress-comment-info .percentage {
+    font-size: 12px;
+    color: #64748b;
+}
+
+/* Analysis Actions */
+.deletepress-analysis-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.deletepress-analysis-count {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #64748b;
+    font-size: 14px;
+}
+
+/* Reports Section Styles */
+.deletepress-report-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-bottom: 32px;
+}
+
+.deletepress-summary-card {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    transition: all 0.2s;
+}
+
+.deletepress-summary-card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+}
+
+.deletepress-summary-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+
+.deletepress-summary-card.total .deletepress-summary-icon { background: #ef4444; }
+.deletepress-summary-card.storage .deletepress-summary-icon { background: #10b981; }
+.deletepress-summary-card.performance .deletepress-summary-icon { background: #3b82f6; }
+.deletepress-summary-card.operations .deletepress-summary-icon { background: #8b5cf6; }
+
+.deletepress-summary-content h3 {
+    margin: 0 0 8px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #64748b;
+}
+
+.summary-number {
+    display: block;
+    font-size: 28px;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 4px;
+}
+
+.summary-change {
+    font-size: 12px;
+    color: #64748b;
+}
+
+.summary-change.positive {
+    color: #10b981;
+}
+
+/* Report Filters */
+.deletepress-report-filters {
+    display: flex;
+    align-items: end;
+    gap: 16px;
+    margin-bottom: 32px;
+    padding: 20px;
+    background: #f8fafc;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    flex-wrap: wrap;
+}
+
+.deletepress-filter-group {
+    display: flex;
+    flex-direction: column;
+    min-width: 150px;
+}
+
+.deletepress-filter-group label {
+    margin-bottom: 4px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #64748b;
+}
+
+.deletepress-filter-actions {
+    display: flex;
+    gap: 8px;
+}
+
+/* Detailed Statistics */
+.deletepress-detailed-stats {
+    margin-bottom: 32px;
+}
+
+.deletepress-stat-section {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 20px;
+}
+
+.deletepress-stat-section h3 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 20px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.deletepress-stat-grid {
+    display: grid;
+    gap: 16px;
+}
+
+.deletepress-stat-grid .deletepress-stat-item {
+    display: grid;
+    grid-template-columns: 1fr auto 100px;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.deletepress-stat-grid .deletepress-stat-item:last-child {
+    border-bottom: none;
+}
+
+.stat-label {
+    font-size: 14px;
+    color: #374151;
+    font-weight: 500;
+}
+
+.stat-value {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.stat-bar {
+    width: 100px;
+    height: 6px;
+    background: #f1f5f9;
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.stat-fill {
+    height: 100%;
+    background: #6366f1;
+    border-radius: 3px;
+    transition: width 0.3s ease;
+}
+
+/* Storage Breakdown */
+.deletepress-storage-breakdown {
+    display: grid;
+    gap: 12px;
+}
+
+.deletepress-storage-item {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    align-items: center;
+    gap: 16px;
+    padding: 12px;
+    background: #f8fafc;
+    border-radius: 8px;
+}
+
+.storage-type {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 500;
+    color: #374151;
+}
+
+.storage-amount {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.storage-percentage {
+    font-size: 12px;
+    color: #64748b;
+    background: #e2e8f0;
+    padding: 2px 8px;
+    border-radius: 12px;
+}
+
+/* Activity Timeline */
+.deletepress-activity-timeline {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 32px;
+}
+
+.deletepress-activity-timeline h3 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 24px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.deletepress-timeline {
+    position: relative;
+    padding-left: 32px;
+}
+
+.deletepress-timeline::before {
+    content: '';
+    position: absolute;
+    left: 12px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: #e2e8f0;
+}
+
+.deletepress-timeline-item {
+    position: relative;
+    margin-bottom: 24px;
+}
+
+.deletepress-timeline-item:last-child {
+    margin-bottom: 0;
+}
+
+.timeline-marker {
+    position: absolute;
+    left: -20px;
+    top: 4px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 3px solid white;
+    box-shadow: 0 0 0 1px #e2e8f0;
+}
+
+.timeline-marker.posts { background: #3b82f6; }
+.timeline-marker.media { background: #10b981; }
+.timeline-marker.comments { background: #f59e0b; }
+.timeline-marker.pages { background: #8b5cf6; }
+
+.timeline-content {
+    background: #f8fafc;
+    border-radius: 8px;
+    padding: 16px;
+}
+
+.timeline-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.timeline-header strong {
+    color: #1e293b;
+    font-size: 14px;
+}
+
+.timeline-date {
+    font-size: 12px;
+    color: #64748b;
+}
+
+.timeline-content p {
+    margin: 0 0 8px;
+    font-size: 14px;
+    color: #64748b;
+}
+
+.timeline-stats {
+    font-size: 12px;
+    color: #10b981;
+    font-weight: 500;
+}
+
+.deletepress-timeline-actions {
+    margin-top: 20px;
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+}
+
+/* Performance Metrics */
+.deletepress-performance-metrics {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 32px;
+}
+
+.deletepress-performance-metrics h3 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 24px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.deletepress-metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.deletepress-metric-card {
+    background: #f8fafc;
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+}
+
+.metric-icon {
+    width: 48px;
+    height: 48px;
+    background: #6366f1;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 12px;
+}
+
+.metric-content h4 {
+    margin: 0 0 8px;
+    font-size: 14px;
+    color: #64748b;
+    font-weight: 500;
+}
+
+.metric-value {
+    display: block;
+    font-size: 24px;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 4px;
+}
+
+.metric-improvement {
+    font-size: 12px;
+    color: #10b981;
+    font-weight: 500;
+}
+
+/* Responsive Design for Enhanced Tabs */
+@media (max-width: 768px) {
+    .deletepress-quick-stats,
+    .deletepress-media-stats,
+    .deletepress-comment-stats,
+    .deletepress-report-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .deletepress-cleanup-types,
+    .deletepress-file-types {
+        grid-template-columns: 1fr;
+    }
+
+    .deletepress-report-filters {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .deletepress-filter-actions {
+        justify-content: stretch;
+    }
+
+    .deletepress-filter-actions .deletepress-btn {
+        flex: 1;
+    }
+
+    .deletepress-metrics-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .deletepress-stat-grid .deletepress-stat-item {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 8px;
+    }
+
+    .deletepress-storage-item {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 8px;
+    }
+}
+
+/* Confirmation Modal */
+.deletepress-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 999999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.deletepress-modal-overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.deletepress-modal {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    max-width: 500px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+    transform: scale(0.9) translateY(-20px);
+    transition: all 0.3s ease;
+}
+
+.deletepress-modal-overlay.show .deletepress-modal {
+    transform: scale(1) translateY(0);
+}
+
+.deletepress-modal-header {
+    padding: 24px 24px 0 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.deletepress-modal-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.deletepress-modal-icon.warning {
+    background: #fef3c7;
+    color: #d97706;
+}
+
+.deletepress-modal-icon.danger {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.deletepress-modal-icon.success {
+    background: #dcfce7;
+    color: #16a34a;
+}
+
+.deletepress-modal-icon.info {
+    background: #dbeafe;
+    color: #2563eb;
+}
+
+.deletepress-modal-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #111827;
+    margin: 0;
+}
+
+.deletepress-modal-body {
+    padding: 16px 24px 24px 24px;
+}
+
+.deletepress-modal-message {
+    color: #6b7280;
+    font-size: 14px;
+    line-height: 1.5;
+    margin: 0 0 16px 0;
+}
+
+.deletepress-modal-details {
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 12px;
+    margin: 16px 0;
+}
+
+.deletepress-modal-details h4 {
+    margin: 0 0 8px 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: #374151;
+}
+
+.deletepress-modal-details ul {
+    margin: 0;
+    padding-left: 16px;
+    color: #6b7280;
+    font-size: 13px;
+}
+
+.deletepress-modal-details li {
+    margin-bottom: 4px;
+}
+
+.deletepress-modal-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+    margin-top: 24px;
+}
+
+.deletepress-modal-btn {
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    border: 1px solid transparent;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+}
+
+.deletepress-modal-btn:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.deletepress-modal-btn-primary {
+    background: #2563eb;
+    color: white;
+    border-color: #2563eb;
+}
+
+.deletepress-modal-btn-primary:hover {
+    background: #1d4ed8;
+    border-color: #1d4ed8;
+    color: white;
+}
+
+.deletepress-modal-btn-danger {
+    background: #dc2626;
+    color: white;
+    border-color: #dc2626;
+}
+
+.deletepress-modal-btn-danger:hover {
+    background: #b91c1c;
+    border-color: #b91c1c;
+    color: white;
+}
+
+.deletepress-modal-btn-secondary {
+    background: white;
+    color: #374151;
+    border-color: #d1d5db;
+}
+
+.deletepress-modal-btn-secondary:hover {
+    background: #f9fafb;
+    border-color: #9ca3af;
+    color: #374151;
+}
+
+.deletepress-modal-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+.deletepress-modal-btn .dashicons {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+}
+
+/* Loading state for modal buttons */
+.deletepress-modal-btn.loading {
+    position: relative;
+    color: transparent;
+}
+
+.deletepress-modal-btn.loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 16px;
+    height: 16px;
+    border: 2px solid currentColor;
+    border-radius: 50%;
+    border-top-color: transparent;
+    animation: spin 1s linear infinite;
+    color: inherit;
+}
+
+@keyframes spin {
+    to {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}
+
+/* Inline spinner for button text */
+.spinner {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border: 2px solid currentColor;
+    border-radius: 50%;
+    border-top-color: transparent;
+    animation: spin-inline 1s linear infinite;
+    margin-right: 6px;
+}
+
+@keyframes spin-inline {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Help Center Styles */
+.deletepress-help-section {
+    margin-bottom: 32px;
+}
+
+.deletepress-help-section h3 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+    color: #1e293b;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.deletepress-help-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+.deletepress-help-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 20px;
+    transition: all 0.2s ease;
+}
+
+.deletepress-help-card:hover {
+    border-color: #3b82f6;
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.1);
+}
+
+.deletepress-help-card .help-icon {
+    width: 48px;
+    height: 48px;
+    background: #3b82f6;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+}
+
+.deletepress-help-card .help-icon .dashicons {
+    color: white;
+    font-size: 24px;
+}
+
+.deletepress-help-card h4 {
+    margin: 0 0 8px 0;
+    color: #1e293b;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.deletepress-help-card p {
+    margin: 0 0 12px 0;
+    color: #64748b;
+    line-height: 1.5;
+}
+
+.deletepress-help-link {
+    color: #3b82f6;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.deletepress-help-link:hover {
+    color: #1d4ed8;
+}
+
+.deletepress-faq-list {
+    space-y: 16px;
+}
+
+.deletepress-faq-item {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 16px;
+}
+
+.deletepress-faq-item h4 {
+    margin: 0 0 8px 0;
+    color: #1e293b;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.deletepress-faq-item p {
+    margin: 0;
+    color: #64748b;
+    line-height: 1.6;
+}
+
+.deletepress-troubleshooting {
+    space-y: 16px;
+}
+
+.deletepress-trouble-item {
+    background: #fef3c7;
+    border: 1px solid #fbbf24;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 16px;
+}
+
+.deletepress-trouble-item h4 {
+    margin: 0 0 8px 0;
+    color: #92400e;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.deletepress-trouble-item p {
+    margin: 0;
+    color: #78350f;
+    line-height: 1.6;
+}
+
+.deletepress-support-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.deletepress-support-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 24px;
+    text-align: center;
+}
+
+.deletepress-support-card h4 {
+    margin: 0 0 8px 0;
+    color: #1e293b;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.deletepress-support-card p {
+    margin: 0 0 16px 0;
+    color: #64748b;
+    line-height: 1.5;
+}
+
+.deletepress-support-card .deletepress-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Preview Modal Styles */
+.deletepress-preview-list {
+    max-height: 300px;
+    overflow-y: auto;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    background: #f9fafb;
+}
+
+.deletepress-preview-item {
+    padding: 12px 16px;
+    border-bottom: 1px solid #e5e7eb;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.deletepress-preview-item:last-child {
+    border-bottom: none;
+}
+
+.deletepress-preview-item strong {
+    color: #374151;
+    font-size: 14px;
+}
+
+.deletepress-preview-meta {
+    color: #6b7280;
+    font-size: 12px;
+}
+
+.deletepress-preview-more {
+    padding: 12px 16px;
+    text-align: center;
+    color: #6b7280;
+    font-style: italic;
+    background: #f3f4f6;
+}
+
+.deletepress-preview-empty {
+    padding: 24px;
+    text-align: center;
+    color: #6b7280;
+    font-style: italic;
+}
+
+/* Modal responsive design */
+@media (max-width: 768px) {
+    .deletepress-modal {
+        width: 95%;
+        margin: 20px;
+    }
+
+    .deletepress-modal-actions {
+        flex-direction: column;
+    }
+
+    .deletepress-modal-btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .deletepress-preview-list {
+        max-height: 200px;
+    }
+}
