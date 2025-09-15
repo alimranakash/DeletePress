@@ -2,7 +2,7 @@
     "authors": [
         {
             "name": "Worzen",
-            "email": "https://worzen.com/"
+            "email": "info@worzen.com"
         }
     ],
     "require": {
@@ -10,9 +10,9 @@
     },
     "autoload": {
         "psr-4": {
-            "Worzen\\DeletePress\\" : "classes/",
-            "Worzen\\DeletePress\\App\\" : "app/",
-            "Worzen\\DeletePress\\API\\" : "api/"
+            "Worzen\\DeleteBulk\\" : "classes/",
+            "Worzen\\DeleteBulk\\App\\" : "app/",
+            "Worzen\\DeleteBulk\\API\\" : "api/"
         },
         "files": [ "inc/functions.php" ]
     }

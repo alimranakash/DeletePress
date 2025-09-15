@@ -1,8 +1,8 @@
 <?php
 /**
- * All helper functions for DeletePress
+ * All helper functions for DeleteBulk
  */
-namespace Worzen\DeletePress;
+namespace Worzen\DeleteBulk;
 
 /**
  * if accessed directly, exit.
@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * @package DeletePress
+ * @package DeleteBulk
  * @subpackage Helper
  * @author Al Imran Akash
  */

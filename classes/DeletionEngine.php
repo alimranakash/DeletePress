@@ -1,11 +1,11 @@
 <?php
 /**
- * Core Deletion Engine for DeletePress
- * 
+ * Core Deletion Engine for DeleteBulk
+ *
  * Handles all bulk deletion operations with proper WordPress hooks,
  * capability checks, and safety measures.
  */
-namespace Worzen\DeletePress;
+namespace Worzen\DeleteBulk;
 
 /**
  * if accessed directly, exit.
@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * @package DeletePress
+ * @package DeleteBulk
  * @subpackage DeletionEngine
  * @author Al Imran Akash
  */

@@ -1,8 +1,8 @@
 <?php
 /**
- * All AJAX related functions for DeletePress
+ * All AJAX related functions for DeleteBulk
  */
-namespace Worzen\DeletePress\App;
+namespace Worzen\DeleteBulk\App;
 use Codexpert\Plugin\Base;
 
 /**
@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * @package DeletePress
+ * @package DeleteBulk
  * @subpackage AJAX
  * @author Al Imran Akash
  */
@@ -26,7 +26,7 @@ class AJAX extends Base {
 	 */
 	public function __construct( $plugin ) {
 		$this->plugin	= $plugin;
-		$this->slug		= $this->plugin['text_domain'] ?? 'deletepress';
+		$this->slug		= $this->plugin['text_domain'] ?? 'deletebulk';
 		$this->name		= $this->plugin['Name'];
 		$this->version	= $this->plugin['Version'];
 
@@ -39,35 +39,35 @@ class AJAX extends Base {
 	 */
 	private function register_ajax_handlers() {
 		// Preview handlers
-		add_action( 'wp_ajax_deletepress_preview_posts', [ $this, 'preview_posts' ] );
-		add_action( 'wp_ajax_deletepress_preview_pages', [ $this, 'preview_pages' ] );
-		add_action( 'wp_ajax_deletepress_preview_media', [ $this, 'preview_media' ] );
+		add_action( 'wp_ajax_deletebulk_preview_posts', [ $this, 'preview_posts' ] );
+		add_action( 'wp_ajax_deletebulk_preview_pages', [ $this, 'preview_pages' ] );
+		add_action( 'wp_ajax_deletebulk_preview_media', [ $this, 'preview_media' ] );
 
 		// Deletion handlers
-		add_action( 'wp_ajax_deletepress_bulk_delete_posts', [ $this, 'bulk_delete_posts' ] );
-		add_action( 'wp_ajax_deletepress_bulk_delete_pages', [ $this, 'bulk_delete_pages' ] );
-		add_action( 'wp_ajax_deletepress_bulk_delete_media', [ $this, 'bulk_delete_media' ] );
+		add_action( 'wp_ajax_deletebulk_bulk_delete_posts', [ $this, 'bulk_delete_posts' ] );
+		add_action( 'wp_ajax_deletebulk_bulk_delete_pages', [ $this, 'bulk_delete_pages' ] );
+		add_action( 'wp_ajax_deletebulk_bulk_delete_media', [ $this, 'bulk_delete_media' ] );
 
 		// Media cleanup handlers
-		add_action( 'wp_ajax_deletepress_scan_media', [ $this, 'scan_media' ] );
-		add_action( 'wp_ajax_deletepress_cleanup_media', [ $this, 'cleanup_media' ] );
-		add_action( 'wp_ajax_deletepress_download_media_backup', [ $this, 'download_media_backup' ] );
+		add_action( 'wp_ajax_deletebulk_scan_media', [ $this, 'scan_media' ] );
+		add_action( 'wp_ajax_deletebulk_cleanup_media', [ $this, 'cleanup_media' ] );
+		add_action( 'wp_ajax_deletebulk_download_media_backup', [ $this, 'download_media_backup' ] );
 
 		// Settings handlers
-		add_action( 'wp_ajax_deletepress_save_settings', [ $this, 'save_settings' ] );
-		add_action( 'wp_ajax_deletepress_get_settings', [ $this, 'get_settings' ] );
+		add_action( 'wp_ajax_deletebulk_save_settings', [ $this, 'save_settings' ] );
+		add_action( 'wp_ajax_deletebulk_get_settings', [ $this, 'get_settings' ] );
 
 		// Quick actions
-		add_action( 'wp_ajax_deletepress_quick_action', [ $this, 'handle_quick_action' ] );
-		add_action( 'wp_ajax_deletepress_quick_delete', [ $this, 'quick_delete' ] );
-		add_action( 'wp_ajax_deletepress_bulk_cleanup', [ $this, 'bulk_cleanup' ] );
+		add_action( 'wp_ajax_deletebulk_quick_action', [ $this, 'handle_quick_action' ] );
+		add_action( 'wp_ajax_deletebulk_quick_delete', [ $this, 'quick_delete' ] );
+		add_action( 'wp_ajax_deletebulk_bulk_cleanup', [ $this, 'bulk_cleanup' ] );
 
 		// Dashboard widget actions
-		add_action( 'wp_ajax_deletepress_dashboard_quick_delete', [ $this, 'dashboard_quick_delete' ] );
-		add_action( 'wp_ajax_deletepress_get_stats', [ $this, 'get_stats' ] );
-		add_action( 'wp_ajax_deletepress_get_dashboard_data', [ $this, 'get_dashboard_data' ] );
-		add_action( 'wp_ajax_deletepress_get_real_stats', [ $this, 'get_real_stats' ] );
-		add_action( 'wp_ajax_deletepress_get_activity_history', [ $this, 'get_activity_history' ] );
+		add_action( 'wp_ajax_deletebulk_dashboard_quick_delete', [ $this, 'dashboard_quick_delete' ] );
+		add_action( 'wp_ajax_deletebulk_get_stats', [ $this, 'get_stats' ] );
+		add_action( 'wp_ajax_deletebulk_get_dashboard_data', [ $this, 'get_dashboard_data' ] );
+		add_action( 'wp_ajax_deletebulk_get_real_stats', [ $this, 'get_real_stats' ] );
+		add_action( 'wp_ajax_deletebulk_get_activity_history', [ $this, 'get_activity_history' ] );
 	}
 
 	/**
@@ -75,7 +75,7 @@ class AJAX extends Base {
 	 */
 	public function preview_posts() {
 		if ( ! $this->verify_request() ) {
-			wp_die( __( 'Security verification failed.', 'deletepress' ) );
+			wp_die( esc_html__( 'Security verification failed.', 'deletebulk' ) );
 		}
 
 		$args = $this->sanitize_deletion_args( $_POST );
@@ -87,17 +87,17 @@ class AJAX extends Base {
 
 		// Build query arguments
 		$query_args = [
-			'post_type' => $args['post_type'],
-			'posts_per_page' => $preview_args['limit'],
-			'cat' => $args['category'] ?: null,
-			'tag_id' => $args['tag'] ?: null,
-			'author' => $args['author'] ?: null,
+			'post_type' => sanitize_text_field( $args['post_type'] ),
+			'posts_per_page' => absint( $preview_args['limit'] ),
+			'cat' => $args['category'] ? absint( $args['category'] ) : null,
+			'tag_id' => $args['tag'] ? absint( $args['tag'] ) : null,
+			'author' => $args['author'] ? absint( $args['author'] ) : null,
 			'date_query' => $this->build_date_query( $args ),
 		];
 
 		// Handle post status - only add if not "any"
 		if ( $args['post_status'] && $args['post_status'] !== 'any' ) {
-			$query_args['post_status'] = $args['post_status'];
+			$query_args['post_status'] = sanitize_text_field( $args['post_status'] );
 		} else {
 			// For "any" status, include all common statuses
 			$query_args['post_status'] = ['publish', 'draft', 'private', 'pending', 'trash'];
@@ -111,8 +111,8 @@ class AJAX extends Base {
 		$preview_posts = [];
 		foreach ( $posts as $post ) {
 			$preview_posts[] = [
-				'id' => $post->ID,
-				'title' => $post->post_title ?: __( '(No Title)', 'deletepress' ),
+				'id' => absint( $post->ID ),
+				'title' => $post->post_title ?: esc_html__( '(No Title)', 'deletebulk' ),
 				'status' => get_post_status( $post->ID ),
 				'date' => get_the_date( '', $post->ID ),
 			];
@@ -428,9 +428,13 @@ class AJAX extends Base {
 	 * Verify AJAX request
 	 */
 	private function verify_request() {
-		// Check nonce - try both possible nonce names
-		$nonce = $_POST['_wpnonce'] ?? $_POST['nonce'] ?? '';
-		if ( ! wp_verify_nonce( $nonce, 'deletepress_deletion' ) && ! wp_verify_nonce( $nonce, 'deletepress_nonce' ) ) {
+		// Check nonce - try both possible nonce names with proper sanitization
+		$nonce = isset( $_POST['_wpnonce'] ) ? sanitize_text_field( wp_unslash( $_POST['_wpnonce'] ) ) : '';
+		if ( empty( $nonce ) && isset( $_POST['nonce'] ) ) {
+			$nonce = sanitize_text_field( wp_unslash( $_POST['nonce'] ) );
+		}
+
+		if ( ! wp_verify_nonce( $nonce, 'deletebulk_deletion' ) && ! wp_verify_nonce( $nonce, 'deletebulk_nonce' ) ) {
 			return false;
 		}
 

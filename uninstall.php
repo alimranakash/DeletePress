@@ -1,6 +1,6 @@
 <?php
 /**
- * DeletePress Uninstall Script
+ * DeleteBulk Uninstall Script
  *
  * Perform cleanup when the plugin is being uninstalled
  */
@@ -15,18 +15,18 @@ if ( ! current_user_can( 'activate_plugins' ) ) {
     exit;
 }
 
-// Define DeletePress options to delete
+// Define DeleteBulk options to delete
 $deletable_options = [
-    'deletepress_version',
-    'deletepress_install_time',
-    'deletepress_basic',
-    'deletepress_tools',
-    'deletepress_activity_log',
-    'deletepress_settings',
-    'deletepress_stats_cache',
+    'deletebulk_version',
+    'deletebulk_install_time',
+    'deletebulk_basic',
+    'deletebulk_tools',
+    'deletebulk_activity_log',
+    'deletebulk_settings',
+    'deletebulk_stats_cache',
 ];
 
-// Delete all DeletePress options
+// Delete all DeleteBulk options
 foreach ( $deletable_options as $option ) {
     delete_option( $option );
 
@@ -39,12 +39,12 @@ foreach ( $deletable_options as $option ) {
 // Clean up any transients
 global $wpdb;
 
-// Delete DeletePress transients
+// Delete DeleteBulk transients
 $wpdb->query(
     $wpdb->prepare(
         "DELETE FROM {$wpdb->options} WHERE option_name LIKE %s OR option_name LIKE %s",
-        '_transient_deletepress_%',
-        '_transient_timeout_deletepress_%'
+        '_transient_deletebulk_%',
+        '_transient_timeout_deletebulk_%'
     )
 );
 
@@ -53,23 +53,23 @@ if ( is_multisite() ) {
     $wpdb->query(
         $wpdb->prepare(
             "DELETE FROM {$wpdb->sitemeta} WHERE meta_key LIKE %s OR meta_key LIKE %s",
-            '_site_transient_deletepress_%',
-            '_site_transient_timeout_deletepress_%'
+            '_site_transient_deletebulk_%',
+            '_site_transient_timeout_deletebulk_%'
         )
     );
 }
 
-// Clean up any user meta related to DeletePress
+// Clean up any user meta related to DeleteBulk
 $wpdb->query(
     $wpdb->prepare(
         "DELETE FROM {$wpdb->usermeta} WHERE meta_key LIKE %s",
-        'deletepress_%'
+        'deletebulk_%'
     )
 );
 
 // Remove any scheduled cron jobs
-wp_clear_scheduled_hook( 'deletepress_cleanup_cron' );
-wp_clear_scheduled_hook( 'deletepress_stats_update' );
+wp_clear_scheduled_hook( 'deletebulk_cleanup_cron' );
+wp_clear_scheduled_hook( 'deletebulk_stats_update' );
 
 // Clear any cached data
 if ( function_exists( 'wp_cache_flush' ) ) {
@@ -78,5 +78,5 @@ if ( function_exists( 'wp_cache_flush' ) ) {
 
 // Log the uninstall (optional, for debugging)
 if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
-    error_log( 'DeletePress plugin has been uninstalled and all data cleaned up.' );
+    error_log( 'DeleteBulk plugin has been uninstalled and all data cleaned up.' );
 }

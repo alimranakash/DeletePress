@@ -1,12 +1,12 @@
 <?php
 /**
- * Plugin Name: DeletePress – Smart Bulk Delete & Cleanup
- * Description: Advanced WordPress bulk deletion and cleanup tool with smart filtering, safety features, and comprehensive content management capabilities.
+ * Plugin Name: DeleteBulk
+ * Description: WordPress bulk deletion and cleanup tool with filtering options and safety features for managing posts, pages, media, and comments.
  * Plugin URI:  https://wpplugines.com/
  * Author:      Al Imran Akash
- * Author URI:  https://alimranakash.com/
+ * Author URI:  https://worzen.com/
  * Version: 1.0.0
- * Text Domain: deletepress
+ * Text Domain: deletebulk
  * Domain Path: /languages
  * Requires at least: 6.0
  * Tested up to: 6.4
@@ -16,7 +16,7 @@
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  */
 
-namespace Worzen\DeletePress;
+namespace Worzen\DeleteBulk;
 use Codexpert\Plugin\Notice;
 
 /**
@@ -66,9 +66,9 @@ final class Plugin {
 		$this->hook();
 
 		/**
-		 * Initialize DeletePress components
+		 * Initialize DeleteBulk components
 		 */
-		$this->init_deletepress();
+		$this->init_deletebulk();
 	}
 
 	/**
@@ -98,13 +98,13 @@ final class Plugin {
 		 *
 		 * @since 1.0.0
 		 */
-		define( 'DELETEPRESS_FILE', __FILE__ );
-		define( 'DELETEPRESS_DIR', dirname( DELETEPRESS_FILE ) );
-		define( 'DELETEPRESS_URL', plugins_url( '', DELETEPRESS_FILE ) );
-		define( 'DELETEPRESS_ASSET', plugins_url( 'assets', DELETEPRESS_FILE ) );
-		define( 'DELETEPRESS_DEBUG', apply_filters( 'deletepress_debug', true ) );
-		define( 'DELETEPRESS_VERSION', '1.0.0' );
-		define( 'DELETEPRESS_TEXT_DOMAIN', 'deletepress' );
+		define( 'DELETEBULK_FILE', __FILE__ );
+		define( 'DELETEBULK_DIR', dirname( DELETEBULK_FILE ) );
+		define( 'DELETEBULK_URL', plugins_url( '', DELETEBULK_FILE ) );
+		define( 'DELETEBULK_ASSET', plugins_url( 'assets', DELETEBULK_FILE ) );
+		define( 'DELETEBULK_DEBUG', apply_filters( 'deletebulk_debug', true ) );
+		define( 'DELETEBULK_VERSION', '1.0.0' );
+		define( 'DELETEBULK_TEXT_DOMAIN', 'deletebulk' );
 
 		/**
 		 * The plugin data
@@ -112,14 +112,14 @@ final class Plugin {
 		 * @since 1.0.0
 		 * @var $plugin
 		 */
-		$this->plugin					= get_plugin_data( DELETEPRESS_FILE );
-		$this->plugin['basename']		= plugin_basename( DELETEPRESS_FILE );
-		$this->plugin['file']			= DELETEPRESS_FILE;
-		$this->plugin['server']			= apply_filters( 'deletepress_server', 'https://codexpert.io/dashboard' );
+		$this->plugin					= get_plugin_data( DELETEBULK_FILE );
+		$this->plugin['basename']		= plugin_basename( DELETEBULK_FILE );
+		$this->plugin['file']			= DELETEBULK_FILE;
+		$this->plugin['server']			= apply_filters( 'deletebulk_server', 'https://codexpert.io/dashboard' );
 		$this->plugin['min_php']		= '8.0';
 		$this->plugin['min_wp']			= '6.0';
-		$this->plugin['icon']			= DELETEPRESS_ASSET . '/img/icon.png';
-		$this->plugin['text_domain']	= DELETEPRESS_TEXT_DOMAIN;
+		$this->plugin['icon']			= DELETEBULK_ASSET . '/img/icon.png';
+		$this->plugin['text_domain']	= DELETEBULK_TEXT_DOMAIN;
 		$this->plugin['depends']		= []; // Remove WooCommerce dependency
 
 	}
@@ -221,14 +221,14 @@ final class Plugin {
 	public function __wakeup() { }
 
 	/**
-	 * Initialize DeletePress specific components
+	 * Initialize DeleteBulk specific components
 	 */
-	private function init_deletepress() {
+	private function init_deletebulk() {
 		// Initialize the deletion engine
-		new DeletionEngine();
+		new \Worzen\DeleteBulk\DeletionEngine();
 
 		// Add any additional initialization here
-		do_action( 'deletepress_initialized', $this );
+		do_action( 'deletebulk_initialized', $this );
 	}
 
 	/**

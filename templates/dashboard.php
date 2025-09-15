@@ -1,8 +1,8 @@
 <?php
 /**
- * DeletePress Dashboard Template
+ * DeleteBulk Dashboard Template
  *
- * @package DeletePress
+ * @package DeleteBulk
  * @since 1.0.0
  */
 
@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-// Get DeletePress-specific statistics
+// Get DeleteBulk-specific statistics
 $total_posts = wp_count_posts()->publish;
 $total_pages = wp_count_posts('page')->publish;
 $total_media = wp_count_posts('attachment')->inherit;
@@ -19,28 +19,41 @@ $total_comments = wp_count_comments()->approved;
 $trash_posts = wp_count_posts()->trash ?? 0;
 $spam_comments = wp_count_comments()->spam ?? 0;
 
-// Get DeletePress activity data
-$recent_deletions = get_option('deletepress_recent_deletions', []);
-$storage_saved = get_option('deletepress_storage_saved', 0);
-$total_deletions = get_option('deletepress_total_deletions', 0);
+// Get DeleteBulk activity data
+$recent_deletions = get_option('deletebulk_recent_deletions', []);
+$storage_saved = get_option('deletebulk_storage_saved', 0);
+$total_deletions = get_option('deletebulk_total_deletions', 0);
 ?>
 
-<div class="deletepress-dashboard">
+<!-- Debug: Test if CSS is loading -->
+<style>
+.deletebulk-dashboard {
+    background: #f0f8ff !important;
+    border: 2px solid #ff0000 !important;
+    padding: 20px !important;
+}
+.deletebulk-header {
+    background: #e6ffe6 !important;
+    border: 1px solid #00ff00 !important;
+}
+</style>
+
+<div class="deletebulk-dashboard">
     <!-- Header -->
-    <div class="deletepress-header">
-        <div class="deletepress-header-content">
-            <div class="deletepress-logo">
-                <div class="deletepress-logo-icon">
+    <div class="deletebulk-header">
+        <div class="deletebulk-header-content">
+            <div class="deletebulk-logo">
+                <div class="deletebulk-logo-icon">
                     <span class="dashicons dashicons-trash"></span>
                 </div>
-                <h1><?php esc_html_e('DeletePress Dashboard', 'deletepress'); ?></h1>
+                <h1><?php esc_html_e('DeleteBulk Dashboard', 'deletebulk'); ?></h1>
             </div>
-            <div class="deletepress-header-actions">
-                <div class="deletepress-search">
-                    <input type="text" placeholder="<?php esc_attr_e('Search...', 'deletepress'); ?>" class="deletepress-search-input">
-                    <span class="dashicons dashicons-search deletepress-search-icon"></span>
+            <div class="deletebulk-header-actions">
+                <div class="deletebulk-search">
+                    <input type="text" placeholder="<?php esc_attr_e('Search...', 'deletebulk'); ?>" class="deletebulk-search-input">
+                    <span class="dashicons dashicons-search deletebulk-search-icon"></span>
                 </div>
-                <div class="deletepress-user-info">
+                <div class="deletebulk-user-info">
                     <?php echo get_avatar(get_current_user_id(), 32); ?>
                     <span><?php echo esc_html(wp_get_current_user()->display_name); ?></span>
                 </div>
@@ -48,238 +61,238 @@ $total_deletions = get_option('deletepress_total_deletions', 0);
         </div>
     </div>
 
-    <div class="deletepress-main-content">
+    <div class="deletebulk-main-content">
         <!-- Sidebar -->
-        <div class="deletepress-sidebar">
-            <nav class="deletepress-nav">
+        <div class="deletebulk-sidebar">
+            <nav class="deletebulk-nav">
                 <ul>
                     <li class="active">
-                        <a href="#overview" class="deletepress-nav-item">
+                        <a href="#overview" class="deletebulk-nav-item">
                             <span class="dashicons dashicons-dashboard"></span>
-                            <span><?php esc_html_e('Overview', 'deletepress'); ?></span>
+                            <span><?php esc_html_e('Overview', 'deletebulk'); ?></span>
                         </a>
                     </li>
                     <li>
-                        <a href="#bulk-posts" class="deletepress-nav-item">
+                        <a href="#bulk-posts" class="deletebulk-nav-item">
                             <span class="dashicons dashicons-admin-post"></span>
-                            <span><?php esc_html_e('Bulk Delete Posts', 'deletepress'); ?></span>
+                            <span><?php esc_html_e('Bulk Delete Posts', 'deletebulk'); ?></span>
                             <?php if ($total_posts > 0): ?>
-                                <span class="deletepress-count"><?php echo esc_html($total_posts); ?></span>
+                                <span class="deletebulk-count"><?php echo esc_html($total_posts); ?></span>
                             <?php endif; ?>
                         </a>
                     </li>
                     <li>
-                        <a href="#bulk-pages" class="deletepress-nav-item">
+                        <a href="#bulk-pages" class="deletebulk-nav-item">
                             <span class="dashicons dashicons-admin-page"></span>
-                            <span><?php esc_html_e('Bulk Delete Pages', 'deletepress'); ?></span>
+                            <span><?php esc_html_e('Bulk Delete Pages', 'deletebulk'); ?></span>
                         </a>
                     </li>
                     <li>
-                        <a href="#media-cleanup" class="deletepress-nav-item">
+                        <a href="#media-cleanup" class="deletebulk-nav-item">
                             <span class="dashicons dashicons-admin-media"></span>
-                            <span><?php esc_html_e('Media Cleanup', 'deletepress'); ?></span>
+                            <span><?php esc_html_e('Media Cleanup', 'deletebulk'); ?></span>
                         </a>
                     </li>
                     <li>
-                        <a href="#comment-cleanup" class="deletepress-nav-item">
+                        <a href="#comment-cleanup" class="deletebulk-nav-item">
                             <span class="dashicons dashicons-admin-comments"></span>
-                            <span><?php esc_html_e('Comment Cleanup', 'deletepress'); ?></span>
+                            <span><?php esc_html_e('Comment Cleanup', 'deletebulk'); ?></span>
                             <?php if ($spam_comments > 0): ?>
-                                <span class="deletepress-count"><?php echo esc_html($spam_comments); ?></span>
+                                <span class="deletebulk-count"><?php echo esc_html($spam_comments); ?></span>
                             <?php endif; ?>
                         </a>
                     </li>
                     <li>
-                        <a href="#reports" class="deletepress-nav-item">
+                        <a href="#reports" class="deletebulk-nav-item">
                             <span class="dashicons dashicons-chart-bar"></span>
-                            <span><?php esc_html_e('Reports', 'deletepress'); ?></span>
+                            <span><?php esc_html_e('Reports', 'deletebulk'); ?></span>
                         </a>
                     </li>
                 </ul>
             </nav>
 
-            <div class="deletepress-sidebar-footer">
-                <a href="#settings" class="deletepress-nav-item">
+            <div class="deletebulk-sidebar-footer">
+                <a href="#settings" class="deletebulk-nav-item">
                     <span class="dashicons dashicons-admin-settings"></span>
-                    <span><?php esc_html_e('Settings', 'deletepress'); ?></span>
+                    <span><?php esc_html_e('Settings', 'deletebulk'); ?></span>
                 </a>
-                <a href="#help" class="deletepress-nav-item">
+                <a href="#help" class="deletebulk-nav-item">
                     <span class="dashicons dashicons-sos"></span>
-                    <span><?php esc_html_e('Help Center', 'deletepress'); ?></span>
+                    <span><?php esc_html_e('Help Center', 'deletebulk'); ?></span>
                 </a>
             </div>
 
             <!-- Pro Upgrade Card -->
-            <!-- <div class="deletepress-pro-card">
-                <div class="deletepress-pro-icon">
+            <!-- <div class="deletebulk-pro-card">
+                <div class="deletebulk-pro-icon">
                     <span class="dashicons dashicons-star-filled"></span>
                 </div>
-                <h3><?php esc_html_e('DeletePress Pro', 'deletepress'); ?></h3>
-                <p><?php esc_html_e('Advanced deletion features', 'deletepress'); ?></p>
-                <button class="deletepress-pro-button">
-                    <?php esc_html_e('Upgrade Now', 'deletepress'); ?>
+                <h3><?php esc_html_e('DeletePress Pro', 'deletebulk'); ?></h3>
+                <p><?php esc_html_e('Advanced deletion features', 'deletebulk'); ?></p>
+                <button class="deletebulk-pro-button">
+                    <?php esc_html_e('Upgrade Now', 'deletebulk'); ?>
                 </button>
             </div> -->
         </div>
 
         <!-- Main Content -->
-        <div class="deletepress-content">
-            <div class="deletepress-content-area">
+        <div class="deletebulk-content">
+            <div class="deletebulk-content-area">
                 <!-- Dashboard Header -->
-                <div class="deletepress-dashboard-header">
-                    <h2><?php esc_html_e('Dashboard Overview', 'deletepress'); ?></h2>
-                    <p><?php esc_html_e('Monitor your WordPress content and manage deletions efficiently.', 'deletepress'); ?></p>
+                <div class="deletebulk-dashboard-header">
+                    <h2><?php esc_html_e('Dashboard Overview', 'deletebulk'); ?></h2>
+                    <p><?php esc_html_e('Monitor your WordPress content and manage deletions efficiently.', 'deletebulk'); ?></p>
                 </div>
 
                 <!-- Stats Cards -->
-                <div class="deletepress-stats-grid">
-                    <div class="deletepress-stat-card">
-                        <div class="deletepress-stat-icon posts">
+                <div class="deletebulk-stats-grid">
+                    <div class="deletebulk-stat-card">
+                        <div class="deletebulk-stat-icon posts">
                             <span class="dashicons dashicons-admin-post"></span>
                         </div>
-                        <div class="deletepress-stat-content">
+                        <div class="deletebulk-stat-content">
                             <h3><?php echo esc_html(number_format($total_posts)); ?></h3>
-                            <p><?php esc_html_e('Posts Available', 'deletepress'); ?></p>
+                            <p><?php esc_html_e('Posts Available', 'deletebulk'); ?></p>
                             <?php if ($trash_posts > 0): ?>
-                                <span class="deletepress-stat-note"><?php echo sprintf(__('%d in trash', 'deletepress'), $trash_posts); ?></span>
+                                <span class="deletebulk-stat-note"><?php echo sprintf(__('%d in trash', 'deletebulk'), $trash_posts); ?></span>
                             <?php endif; ?>
                         </div>
                     </div>
 
-                    <div class="deletepress-stat-card">
-                        <div class="deletepress-stat-icon pages">
+                    <div class="deletebulk-stat-card">
+                        <div class="deletebulk-stat-icon pages">
                             <span class="dashicons dashicons-admin-page"></span>
                         </div>
-                        <div class="deletepress-stat-content">
+                        <div class="deletebulk-stat-content">
                             <h3><?php echo esc_html(number_format($total_pages)); ?></h3>
-                            <p><?php esc_html_e('Pages Available', 'deletepress'); ?></p>
+                            <p><?php esc_html_e('Pages Available', 'deletebulk'); ?></p>
                         </div>
                     </div>
 
-                    <div class="deletepress-stat-card">
-                        <div class="deletepress-stat-icon media">
+                    <div class="deletebulk-stat-card">
+                        <div class="deletebulk-stat-icon media">
                             <span class="dashicons dashicons-admin-media"></span>
                         </div>
-                        <div class="deletepress-stat-content">
+                        <div class="deletebulk-stat-content">
                             <h3><?php echo esc_html(number_format($total_media)); ?></h3>
-                            <p><?php esc_html_e('Media Files', 'deletepress'); ?></p>
+                            <p><?php esc_html_e('Media Files', 'deletebulk'); ?></p>
                         </div>
                     </div>
 
-                    <div class="deletepress-stat-card">
-                        <div class="deletepress-stat-icon deletions">
+                    <div class="deletebulk-stat-card">
+                        <div class="deletebulk-stat-icon deletions">
                             <span class="dashicons dashicons-trash"></span>
                         </div>
-                        <div class="deletepress-stat-content">
+                        <div class="deletebulk-stat-content">
                             <h3><?php echo esc_html(number_format($total_deletions)); ?></h3>
-                            <p><?php esc_html_e('Total Deletions', 'deletepress'); ?></p>
+                            <p><?php esc_html_e('Total Deletions', 'deletebulk'); ?></p>
                             <?php if ($storage_saved > 0): ?>
-                                <span class="deletepress-stat-note positive"><?php echo sprintf(__('%s saved', 'deletepress'), size_format($storage_saved)); ?></span>
+                                <span class="deletebulk-stat-note positive"><?php echo sprintf(__('%s saved', 'deletebulk'), size_format($storage_saved)); ?></span>
                             <?php endif; ?>
                         </div>
                     </div>
                 </div>
 
                 <!-- Quick Actions -->
-                <div class="deletepress-dashboard-row">
-                    <div class="deletepress-quick-actions">
-                        <h3><?php esc_html_e('Quick Actions', 'deletepress'); ?></h3>
-                        <div class="deletepress-actions-grid">
-                            <button class="deletepress-quick-action" data-action="delete-old-posts">
+                <div class="deletebulk-dashboard-row">
+                    <div class="deletebulk-quick-actions">
+                        <h3><?php esc_html_e('Quick Actions', 'deletebulk'); ?></h3>
+                        <div class="deletebulk-actions-grid">
+                            <button class="deletebulk-quick-action" data-action="delete-old-posts">
                                 <span class="dashicons dashicons-admin-post"></span>
-                                <span><?php esc_html_e('Delete Old Posts', 'deletepress'); ?></span>
+                                <span><?php esc_html_e('Delete Old Posts', 'deletebulk'); ?></span>
                             </button>
-                            <button class="deletepress-quick-action" data-action="clean-spam-comments">
+                            <button class="deletebulk-quick-action" data-action="clean-spam-comments">
                                 <span class="dashicons dashicons-admin-comments"></span>
-                                <span><?php esc_html_e('Clean Spam Comments', 'deletepress'); ?></span>
+                                <span><?php esc_html_e('Clean Spam Comments', 'deletebulk'); ?></span>
                             </button>
-                            <button class="deletepress-quick-action" data-action="cleanup-media">
+                            <button class="deletebulk-quick-action" data-action="cleanup-media">
                                 <span class="dashicons dashicons-admin-media"></span>
-                                <span><?php esc_html_e('Cleanup Media', 'deletepress'); ?></span>
+                                <span><?php esc_html_e('Cleanup Media', 'deletebulk'); ?></span>
                             </button>
-                            <button class="deletepress-quick-action" data-action="empty-trash">
+                            <button class="deletebulk-quick-action" data-action="empty-trash">
                                 <span class="dashicons dashicons-trash"></span>
-                                <span><?php esc_html_e('Empty Trash', 'deletepress'); ?></span>
+                                <span><?php esc_html_e('Empty Trash', 'deletebulk'); ?></span>
                             </button>
                         </div>
                     </div>
 
                     <!-- Storage Saved -->
-                    <div class="deletepress-storage-card">
-                        <h3><?php esc_html_e('Storage Saved', 'deletepress'); ?></h3>
-                        <div class="deletepress-storage-chart">
-                            <div class="deletepress-chart-circle">
-                                <span class="deletepress-chart-percentage">75%</span>
+                    <div class="deletebulk-storage-card">
+                        <h3><?php esc_html_e('Storage Saved', 'deletebulk'); ?></h3>
+                        <div class="deletebulk-storage-chart">
+                            <div class="deletebulk-chart-circle">
+                                <span class="deletebulk-chart-percentage">75%</span>
                             </div>
-                            <p class="deletepress-storage-label"><?php esc_html_e('Total Storage Optimized', 'deletepress'); ?></p>
-                            <p class="deletepress-storage-amount"><?php echo esc_html(size_format($storage_saved ?: 1024 * 1024 * 150)); ?></p>
+                            <p class="deletebulk-storage-label"><?php esc_html_e('Total Storage Optimized', 'deletebulk'); ?></p>
+                            <p class="deletebulk-storage-amount"><?php echo esc_html(size_format($storage_saved ?: 1024 * 1024 * 150)); ?></p>
                         </div>
                     </div>
                 </div>
 
                 <!-- Recent Activity -->
-                <div class="deletepress-dashboard-row">
+                <div class="deletebulk-dashboard-row">
                     <!-- Recent Deletions -->
-                    <div class="deletepress-recent-deletions">
-                        <div class="deletepress-section-header">
-                            <h3><?php esc_html_e('Recent Deletions', 'deletepress'); ?></h3>
-                            <a href="#reports" class="deletepress-view-all"><?php esc_html_e('View All', 'deletepress'); ?></a>
+                    <div class="deletebulk-recent-deletions">
+                        <div class="deletebulk-section-header">
+                            <h3><?php esc_html_e('Recent Deletions', 'deletebulk'); ?></h3>
+                            <a href="#reports" class="deletebulk-view-all"><?php esc_html_e('View All', 'deletebulk'); ?></a>
                         </div>
-                        <div class="deletepress-activity-list">
+                        <div class="deletebulk-activity-list">
                             <?php if (!empty($recent_deletions)): ?>
                                 <?php foreach (array_slice($recent_deletions, 0, 5) as $deletion): ?>
-                                    <div class="deletepress-activity-item">
-                                        <div class="deletepress-activity-icon">
+                                    <div class="deletebulk-activity-item">
+                                        <div class="deletebulk-activity-icon">
                                             <span class="dashicons dashicons-trash"></span>
                                         </div>
-                                        <div class="deletepress-activity-content">
-                                            <p class="deletepress-activity-title">
-                                                <?php echo sprintf(__('Deleted %d %s', 'deletepress'), $deletion['count'] ?? 0, $deletion['type'] ?? 'items'); ?>
+                                        <div class="deletebulk-activity-content">
+                                            <p class="deletebulk-activity-title">
+                                                <?php echo sprintf(__('Deleted %d %s', 'deletebulk'), $deletion['count'] ?? 0, $deletion['type'] ?? 'items'); ?>
                                             </p>
-                                            <p class="deletepress-activity-time">
-                                                <?php echo esc_html(human_time_diff($deletion['timestamp'] ?? time())); ?> <?php esc_html_e('ago', 'deletepress'); ?>
+                                            <p class="deletebulk-activity-time">
+                                                <?php echo esc_html(human_time_diff($deletion['timestamp'] ?? time())); ?> <?php esc_html_e('ago', 'deletebulk'); ?>
                                             </p>
                                         </div>
                                     </div>
                                 <?php endforeach; ?>
                             <?php else: ?>
-                                <div class="deletepress-empty-state">
+                                <div class="deletebulk-empty-state">
                                     <span class="dashicons dashicons-info"></span>
-                                    <p><?php esc_html_e('No recent deletions', 'deletepress'); ?></p>
+                                    <p><?php esc_html_e('No recent deletions', 'deletebulk'); ?></p>
                                 </div>
                             <?php endif; ?>
                         </div>
                     </div>
 
                     <!-- Content Overview -->
-                    <div class="deletepress-content-overview">
-                        <h3><?php esc_html_e('Content Overview', 'deletepress'); ?></h3>
-                        <div class="deletepress-overview-list">
-                            <div class="deletepress-overview-item posts">
+                    <div class="deletebulk-content-overview">
+                        <h3><?php esc_html_e('Content Overview', 'deletebulk'); ?></h3>
+                        <div class="deletebulk-overview-list">
+                            <div class="deletebulk-overview-item posts">
                                 <span class="dashicons dashicons-admin-post"></span>
-                                <span class="deletepress-overview-label"><?php esc_html_e('Published Posts', 'deletepress'); ?></span>
-                                <span class="deletepress-overview-count"><?php echo esc_html(number_format($total_posts)); ?></span>
+                                <span class="deletebulk-overview-label"><?php esc_html_e('Published Posts', 'deletebulk'); ?></span>
+                                <span class="deletebulk-overview-count"><?php echo esc_html(number_format($total_posts)); ?></span>
                             </div>
-                            <div class="deletepress-overview-item pages">
+                            <div class="deletebulk-overview-item pages">
                                 <span class="dashicons dashicons-admin-page"></span>
-                                <span class="deletepress-overview-label"><?php esc_html_e('Published Pages', 'deletepress'); ?></span>
-                                <span class="deletepress-overview-count"><?php echo esc_html(number_format($total_pages)); ?></span>
+                                <span class="deletebulk-overview-label"><?php esc_html_e('Published Pages', 'deletebulk'); ?></span>
+                                <span class="deletebulk-overview-count"><?php echo esc_html(number_format($total_pages)); ?></span>
                             </div>
-                            <div class="deletepress-overview-item media">
+                            <div class="deletebulk-overview-item media">
                                 <span class="dashicons dashicons-admin-media"></span>
-                                <span class="deletepress-overview-label"><?php esc_html_e('Media Files', 'deletepress'); ?></span>
-                                <span class="deletepress-overview-count"><?php echo esc_html(number_format($total_media)); ?></span>
+                                <span class="deletebulk-overview-label"><?php esc_html_e('Media Files', 'deletebulk'); ?></span>
+                                <span class="deletebulk-overview-count"><?php echo esc_html(number_format($total_media)); ?></span>
                             </div>
-                            <div class="deletepress-overview-item comments">
+                            <div class="deletebulk-overview-item comments">
                                 <span class="dashicons dashicons-admin-comments"></span>
-                                <span class="deletepress-overview-label"><?php esc_html_e('Comments', 'deletepress'); ?></span>
-                                <span class="deletepress-overview-count"><?php echo esc_html(number_format($total_comments)); ?></span>
+                                <span class="deletebulk-overview-label"><?php esc_html_e('Comments', 'deletebulk'); ?></span>
+                                <span class="deletebulk-overview-count"><?php echo esc_html(number_format($total_comments)); ?></span>
                             </div>
                             <?php if ($spam_comments > 0): ?>
-                                <div class="deletepress-overview-item spam">
+                                <div class="deletebulk-overview-item spam">
                                     <span class="dashicons dashicons-warning"></span>
-                                    <span class="deletepress-overview-label"><?php esc_html_e('Spam Comments', 'deletepress'); ?></span>
-                                    <span class="deletepress-overview-count"><?php echo esc_html(number_format($spam_comments)); ?></span>
+                                    <span class="deletebulk-overview-label"><?php esc_html_e('Spam Comments', 'deletebulk'); ?></span>
+                                    <span class="deletebulk-overview-count"><?php echo esc_html(number_format($spam_comments)); ?></span>
                                 </div>
                             <?php endif; ?>
                         </div>
@@ -290,35 +303,45 @@ $total_deletions = get_option('deletepress_total_deletions', 0);
     </div>
 
     <!-- Confirmation Modal -->
-    <div id="deletepress-modal-overlay" class="deletepress-modal-overlay">
-        <div class="deletepress-modal">
-            <div class="deletepress-modal-header">
-                <div id="deletepress-modal-icon" class="deletepress-modal-icon warning">
+    <div id="deletebulk-modal-overlay" class="deletebulk-modal-overlay">
+        <div class="deletebulk-modal">
+            <div class="deletebulk-modal-header">
+                <div id="deletebulk-modal-icon" class="deletebulk-modal-icon warning">
                     <span class="dashicons dashicons-warning"></span>
                 </div>
-                <h3 id="deletepress-modal-title" class="deletepress-modal-title">
-                    <?php esc_html_e('Confirm Action', 'deletepress'); ?>
+                <h3 id="deletebulk-modal-title" class="deletebulk-modal-title">
+                    <?php esc_html_e('Confirm Action', 'deletebulk'); ?>
                 </h3>
             </div>
-            <div class="deletepress-modal-body">
-                <p id="deletepress-modal-message" class="deletepress-modal-message">
-                    <?php esc_html_e('Are you sure you want to proceed with this action?', 'deletepress'); ?>
+            <div class="deletebulk-modal-body">
+                <p id="deletebulk-modal-message" class="deletebulk-modal-message">
+                    <?php esc_html_e('Are you sure you want to proceed with this action?', 'deletebulk'); ?>
                 </p>
-                <div id="deletepress-modal-details" class="deletepress-modal-details" style="display: none;">
-                    <h4><?php esc_html_e('Details:', 'deletepress'); ?></h4>
-                    <ul id="deletepress-modal-details-list"></ul>
+                <div id="deletebulk-modal-details" class="deletebulk-modal-details" style="display: none;">
+                    <h4><?php esc_html_e('Details:', 'deletebulk'); ?></h4>
+                    <ul id="deletebulk-modal-details-list"></ul>
                 </div>
-                <div class="deletepress-modal-actions">
-                    <button id="deletepress-modal-cancel" class="deletepress-modal-btn deletepress-modal-btn-secondary">
+                <div class="deletebulk-modal-actions">
+                    <button id="deletebulk-modal-cancel" class="deletebulk-modal-btn deletebulk-modal-btn-secondary">
                         <span class="dashicons dashicons-no"></span>
-                        <?php esc_html_e('Cancel', 'deletepress'); ?>
+                        <?php esc_html_e('Cancel', 'deletebulk'); ?>
                     </button>
-                    <button id="deletepress-modal-confirm" class="deletepress-modal-btn deletepress-modal-btn-danger">
+                    <button id="deletebulk-modal-confirm" class="deletebulk-modal-btn deletebulk-modal-btn-danger">
                         <span class="dashicons dashicons-yes"></span>
-                        <?php esc_html_e('Yes, Proceed', 'deletepress'); ?>
+                        <?php esc_html_e('Yes, Proceed', 'deletebulk'); ?>
                     </button>
                 </div>
             </div>
         </div>
     </div>
 </div>
+
+<!-- Debug JavaScript -->
+<script>
+console.log('DeleteBulk Dashboard Template Loaded');
+console.log('DELETEBULK object:', typeof DELETEBULK !== 'undefined' ? DELETEBULK : 'Not defined');
+jQuery(document).ready(function($) {
+    console.log('jQuery loaded, dashboard elements:', $('.deletebulk-dashboard').length);
+    console.log('CSS classes found:', $('.deletebulk-header').length);
+});
+</script>

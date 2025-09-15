@@ -2,9 +2,9 @@
 /**
  * All public facing functions
  */
-namespace Worzen\DeletePress\App;
+namespace Worzen\DeleteBulk\App;
 use Codexpert\Plugin\Base;
-use Worzen\DeletePress\Helper;
+use Worzen\DeleteBulk\Helper;
 /**
  * if accessed directly, exit.
  */
@@ -37,23 +37,22 @@ class Front extends Base {
 	 * Enqueue JavaScripts and stylesheets
 	 */
 	public function enqueue_scripts() {
-		$min = defined( 'PC_DEBUG' ) && PC_DEBUG ? '' : '.min';
+		// Always load non-minified files since we don't have minified versions
+		wp_enqueue_style( $this->slug, plugins_url( "/assets/css/front.css", DELETEBULK_FILE ), '', $this->version, 'all' );
 
-		wp_enqueue_style( $this->slug, plugins_url( "/assets/css/front{$min}.css", PC ), '', $this->version, 'all' );
+		wp_enqueue_script( $this->slug, plugins_url( "/assets/js/front.js", DELETEBULK_FILE ), [ 'jquery' ], $this->version, true );
 
-		wp_enqueue_script( $this->slug, plugins_url( "/assets/js/front{$min}.js", PC ), [ 'jquery' ], $this->version, true );
-		
 		$localized = [
 			'ajaxurl'	=> admin_url( 'admin-ajax.php' ),
-			'_wpnonce'	=> wp_create_nonce(),
+			'_wpnonce'	=> wp_create_nonce( 'deletebulk_nonce' ),
 		];
-		wp_localize_script( $this->slug, 'PC', apply_filters( "{$this->slug}-localized", $localized ) );
+		wp_localize_script( $this->slug, 'DELETEBULK', apply_filters( "{$this->slug}-localized", $localized ) );
 	}
 
 	public function modal() {
 		echo '
-		<div id="plugin-client-modal" style="display: none">
-			<img id="plugin-client-modal-loader" src="' . esc_attr( PC_ASSET . '/img/loader.gif' ) . '" />
+		<div id="deletebulk-modal" style="display: none">
+			<img id="deletebulk-modal-loader" src="' . esc_attr( DELETEBULK_ASSET . '/img/loader.gif' ) . '" />
 		</div>';
 	}
 }

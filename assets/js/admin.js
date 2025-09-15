@@ -1,13 +1,13 @@
 /**
- * DeletePress Admin JavaScript
+ * DeleteBulk Admin JavaScript
  */
 
-let deletepress_modal = ( show = true ) => {
+let deletebulk_modal = ( show = true ) => {
 	if(show) {
-		jQuery('#deletepress-modal').show();
+		jQuery('#deletebulk-modal').show();
 	}
 	else {
-		jQuery('#deletepress-modal').hide();
+		jQuery('#deletebulk-modal').hide();
 	}
 }
 
@@ -15,13 +15,13 @@ jQuery(function($){
 	'use strict';
 
 	// Dashboard widget quick delete functionality
-	$(document).on('click', '.deletepress-quick-delete', function(e) {
+	$(document).on('click', '.deletebulk-quick-delete', function(e) {
 		e.preventDefault();
 
 		const button = $(this);
 		const type = button.data('type');
 		const status = button.data('status');
-		const confirmMessage = DELETEPRESS.confirm_delete;
+		const confirmMessage = DELETEBULK.confirm_delete;
 
 		if (!confirm(confirmMessage)) {
 			return;
@@ -31,13 +31,13 @@ jQuery(function($){
 	});
 
 	// Form validation
-	$('.deletepress-form').on('submit', function(e) {
+	$('.deletebulk-form').on('submit', function(e) {
 		const form = $(this);
 		const submitButton = form.find('button[type="submit"]');
 
 		if (submitButton.prop('disabled')) {
 			e.preventDefault();
-			alert(DELETEPRESS.preview_first || 'Please preview items first.');
+			alert(DELETEBULK.preview_first || 'Please preview items first.');
 			return false;
 		}
 	});
@@ -54,10 +54,10 @@ jQuery(function($){
 	}
 
 	// Copy system report functionality
-	$(document).on('click', '#deletepress_report-copy', function(e) {
+	$(document).on('click', '#deletebulk_report-copy', function(e) {
 		e.preventDefault();
 
-		const reportTextarea = $('#deletepress_basic-report');
+		const reportTextarea = $('#deletebulk_basic-report');
 		if (reportTextarea.length) {
 			reportTextarea.select();
 			document.execCommand('copy');
@@ -74,7 +74,7 @@ jQuery(function($){
 
 	// Enhanced confirmation dialogs
 	function showConfirmationDialog(message, callback) {
-		if (typeof DELETEPRESS !== 'undefined' && DELETEPRESS.confirmation_required) {
+		if (typeof DELETEBULK !== 'undefined' && DELETEBULK.confirmation_required) {
 			const confirmed = confirm(message);
 			if (confirmed && typeof callback === 'function') {
 				callback();
@@ -91,40 +91,40 @@ jQuery(function($){
 	// Progress indicator
 	function showProgress(container, progress = 0) {
 		const progressHtml = `
-			<div class="deletepress-progress">
-				<div class="deletepress-progress-bar" style="width: ${progress}%"></div>
+			<div class="deletebulk-progress">
+				<div class="deletebulk-progress-bar" style="width: ${progress}%"></div>
 			</div>
 		`;
 
-		if (container.find('.deletepress-progress').length === 0) {
+		if (container.find('.deletebulk-progress').length === 0) {
 			container.append(progressHtml);
 		} else {
-			container.find('.deletepress-progress-bar').css('width', progress + '%');
+			container.find('.deletebulk-progress-bar').css('width', progress + '%');
 		}
 	}
 
 	function hideProgress(container) {
-		container.find('.deletepress-progress').remove();
+		container.find('.deletebulk-progress').remove();
 	}
 
 	// Quick delete function
 	function performQuickDelete(button, type, status) {
 		const originalText = button.text();
-		button.prop('disabled', true).text(DELETEPRESS.deleting || 'Deleting...');
+		button.prop('disabled', true).text(DELETEBULK.deleting || 'Deleting...');
 
 		$.ajax({
-			url: DELETEPRESS.ajaxurl || ajaxurl,
+			url: DELETEBULK.ajaxurl || ajaxurl,
 			type: 'POST',
 			data: {
-				action: 'deletepress_quick_delete',
+				action: 'deletebulk_quick_delete',
 				type: type,
 				status: status,
-				_wpnonce: DELETEPRESS._wpnonce
+				_wpnonce: DELETEBULK._wpnonce
 			},
 			success: function(response) {
 				if (response.success) {
 					// Update the stat number
-					const statCard = button.closest('.deletepress-stat-card, .stat-item');
+					const statCard = button.closest('.deletebulk-stat-card, .stat-item');
 					statCard.find('.stat-number, .count').text('0');
 					button.hide();
 
@@ -134,11 +134,11 @@ jQuery(function($){
 					// Schedule stats refresh
 					scheduleStatsRefresh();
 				} else {
-					showNotification(response.data.message || DELETEPRESS.error, 'error');
+					showNotification(response.data.message || DELETEBULK.error, 'error');
 				}
 			},
 			error: function() {
-				showNotification(DELETEPRESS.error || 'An error occurred.', 'error');
+				showNotification(DELETEBULK.error || 'An error occurred.', 'error');
 			},
 			complete: function() {
 				button.prop('disabled', false).text(originalText);
@@ -152,7 +152,7 @@ jQuery(function($){
 								 type === 'error' ? 'notice-error' : 'notice-info';
 
 		const notification = $(`
-			<div class="notice ${notificationClass} is-dismissible deletepress-notification">
+			<div class="notice ${notificationClass} is-dismissible deletebulk-notification">
 				<p>${message}</p>
 				<button type="button" class="notice-dismiss">
 					<span class="screen-reader-text">Dismiss this notice.</span>
@@ -161,7 +161,7 @@ jQuery(function($){
 		`);
 
 		// Remove existing notifications
-		$('.deletepress-notification').remove();
+		$('.deletebulk-notification').remove();
 
 		// Add new notification
 		if ($('.wrap h1').length) {
@@ -205,8 +205,8 @@ jQuery(function($){
 
 	// Enhanced AJAX error handling
 	$(document).ajaxError(function(event, xhr, settings, thrownError) {
-		if (settings.url && settings.url.indexOf('deletepress') !== -1) {
-			console.error('DeletePress AJAX Error:', thrownError);
+		if (settings.url && settings.url.indexOf('deletebulk') !== -1) {
+			console.error('DeleteBulk AJAX Error:', thrownError);
 			showNotification('An unexpected error occurred. Please try again.', 'error');
 		}
 	});
@@ -220,18 +220,18 @@ jQuery(function($){
 	$(document).on('keydown', function(e) {
 		// Escape key to close modals
 		if (e.keyCode === 27) {
-			deletepress_modal(false);
+			deletebulk_modal(false);
 		}
 	});
 
 	// Form auto-save for settings
 	let autoSaveTimeout;
-	$('.deletepress-form input, .deletepress-form select').on('change', function() {
+	$('.deletebulk-form input, .deletebulk-form select').on('change', function() {
 		clearTimeout(autoSaveTimeout);
 		autoSaveTimeout = setTimeout(function() {
 			// Auto-save logic can be added here if needed
 		}, 1000);
 	});
 
-	console.log('DeletePress Admin JS loaded successfully');
+	console.log('DeleteBulk Admin JS loaded successfully');
 });

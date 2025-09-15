@@ -1,7 +1,7 @@
 /**
- * DeletePress Dashboard JavaScript - Modern Design
+ * DeleteBulk Dashboard JavaScript - Modern Design
  *
- * @package DeletePress
+ * @package DeleteBulk
  * @since 1.0.0
  */
 
@@ -9,13 +9,13 @@ jQuery(document).ready(function($) {
     'use strict';
 
     // Dashboard functionality
-    const DeletePressDashboard = {
+    const DeleteBulkDashboard = {
 
         /**
          * Initialize dashboard
          */
         init: function() {
-            console.log('DeletePress Dashboard initializing...');
+            console.log('DeleteBulk Dashboard initializing...');
             this.bindEvents();
             this.loadStats();
             this.initQuickActions();
@@ -32,16 +32,16 @@ jQuery(document).ready(function($) {
          */
         bindEvents: function() {
             // Navigation clicks
-            $('.deletepress-nav-item').on('click', this.handleNavClick);
+            $('.deletebulk-nav-item').on('click', this.handleNavClick);
 
             // Search functionality
-            $('.deletepress-search-input').on('input', this.handleSearch);
+            $('.deletebulk-search-input').on('input', this.handleSearch);
 
             // Pro button click
-            $('.deletepress-pro-button').on('click', this.handleProClick);
+            $('.deletebulk-pro-button').on('click', this.handleProClick);
 
             // Quick action buttons
-            $('.deletepress-quick-action').on('click', this.handleQuickAction);
+            $('.deletebulk-quick-action').on('click', this.handleQuickAction);
         },
 
         /**
@@ -54,11 +54,11 @@ jQuery(document).ready(function($) {
             const target = $this.attr('href');
 
             // Update active state
-            $('.deletepress-nav li').removeClass('active');
+            $('.deletebulk-nav li').removeClass('active');
             $this.closest('li').addClass('active');
 
             // Load content based on target
-            DeletePressDashboard.loadContent(target);
+            DeleteBulkDashboard.loadContent(target);
         },
 
         /**
@@ -68,7 +68,7 @@ jQuery(document).ready(function($) {
             const query = $(this).val();
 
             if (query.length > 2) {
-                DeletePressDashboard.performSearch(query);
+                DeleteBulkDashboard.performSearch(query);
             }
         },
 
@@ -79,7 +79,7 @@ jQuery(document).ready(function($) {
             e.preventDefault();
 
             // Show pro upgrade modal
-            DeletePressDashboard.showModal({
+            DeleteBulkDashboard.showModal({
                 type: 'info',
                 title: 'Upgrade to DeletePress Pro',
                 message: 'Get access to advanced deletion features, scheduling, and priority support.',
@@ -112,12 +112,12 @@ jQuery(document).ready(function($) {
             $this.css('opacity', '0.7').css('pointer-events', 'none');
 
             // Get action-specific configuration with real data
-            DeletePressDashboard.getActionConfig(actionType, actionText, function(actionConfig) {
+            DeleteBulkDashboard.getActionConfig(actionType, actionText, function(actionConfig) {
                 // Restore button state
                 $this.css('opacity', '1').css('pointer-events', 'auto');
 
                 // Show confirmation modal with real data
-                DeletePressDashboard.showModal({
+                DeleteBulkDashboard.showModal({
                     type: actionConfig.type,
                     title: actionConfig.title,
                     message: actionConfig.message,
@@ -125,7 +125,7 @@ jQuery(document).ready(function($) {
                     confirmText: actionConfig.confirmText,
                     cancelText: 'Cancel',
                     onConfirm: function() {
-                        DeletePressDashboard.performQuickAction($this, actionText, actionType);
+                        DeleteBulkDashboard.performQuickAction($this, actionText, actionType);
                     }
                 });
             });
@@ -137,11 +137,11 @@ jQuery(document).ready(function($) {
         getActionConfig: function(actionType, actionText, callback) {
             // First get real stats to populate the configuration
             $.ajax({
-                url: DELETEPRESS.ajaxurl,
+                url: DELETEBULK.ajaxurl,
                 type: 'POST',
                 data: {
-                    action: 'deletepress_get_real_stats',
-                    _wpnonce: DELETEPRESS._wpnonce
+                    action: 'deletebulk_get_real_stats',
+                    _wpnonce: DELETEBULK._wpnonce
                 },
                 success: function(response) {
                     if (response.success) {
@@ -251,12 +251,12 @@ jQuery(document).ready(function($) {
 
             // Make real AJAX call
             $.ajax({
-                url: DELETEPRESS.ajaxurl,
+                url: DELETEBULK.ajaxurl,
                 type: 'POST',
                 data: {
-                    action: 'deletepress_quick_action',
+                    action: 'deletebulk_quick_action',
                     action_type: actionType,
-                    _wpnonce: DELETEPRESS._wpnonce
+                    _wpnonce: DELETEBULK._wpnonce
                 },
                 success: function(response) {
                     $button.css('opacity', '1').css('pointer-events', 'auto');
@@ -264,13 +264,13 @@ jQuery(document).ready(function($) {
                     if (response.success) {
                         const result = response.data;
 
-                        DeletePressDashboard.showModal({
+                        DeleteBulkDashboard.showModal({
                             type: 'success',
                             title: 'Action Completed Successfully',
                             message: result.message,
                             details: [
                                 `${result.deleted_count} items processed`,
-                                `${DeletePressDashboard.formatBytes(result.storage_freed)} storage freed`,
+                                `${DeleteBulkDashboard.formatBytes(result.storage_freed)} storage freed`,
                                 'Database optimized',
                                 'Performance improved'
                             ],
@@ -280,13 +280,13 @@ jQuery(document).ready(function($) {
                                 // Reset button text
                                 $button.html(`<span class="dashicons dashicons-yes"></span> ${actionText}`);
                                 // Reload stats
-                                DeletePressDashboard.refreshStats();
+                                DeleteBulkDashboard.refreshStats();
                                 // Reload activity history
-                                DeletePressDashboard.loadRealActivityHistory();
+                                DeleteBulkDashboard.loadRealActivityHistory();
                             }
                         });
                     } else {
-                        DeletePressDashboard.showModal({
+                        DeleteBulkDashboard.showModal({
                             type: 'danger',
                             title: 'Action Failed',
                             message: response.data.message || 'An error occurred while processing the action.',
@@ -302,7 +302,7 @@ jQuery(document).ready(function($) {
                 error: function(xhr, status, error) {
                     $button.css('opacity', '1').css('pointer-events', 'auto');
 
-                    DeletePressDashboard.showModal({
+                    DeleteBulkDashboard.showModal({
                         type: 'danger',
                         title: 'Network Error',
                         message: 'Failed to connect to the server. Please try again.',
@@ -315,7 +315,7 @@ jQuery(document).ready(function($) {
                         confirmText: 'Retry',
                         cancelText: 'Cancel',
                         onConfirm: function() {
-                            DeletePressDashboard.performQuickAction($button, actionText, actionType);
+                            DeleteBulkDashboard.performQuickAction($button, actionText, actionType);
                         },
                         onCancel: function() {
                             // Reset button text
@@ -333,7 +333,7 @@ jQuery(document).ready(function($) {
          */
         initQuickActions: function() {
             // Add hover effects and tooltips for quick actions
-            $('.deletepress-quick-action').each(function() {
+            $('.deletebulk-quick-action').each(function() {
                 const $this = $(this);
                 const actionText = $this.find('span:last').text();
 
@@ -348,21 +348,21 @@ jQuery(document).ready(function($) {
          * Initialize modal functionality
          */
         initModal: function() {
-            const $overlay = $('#deletepress-modal-overlay');
-            const $modal = $('.deletepress-modal');
-            const $cancelBtn = $('#deletepress-modal-cancel');
-            const $confirmBtn = $('#deletepress-modal-confirm');
+            const $overlay = $('#deletebulk-modal-overlay');
+            const $modal = $('.deletebulk-modal');
+            const $cancelBtn = $('#deletebulk-modal-cancel');
+            const $confirmBtn = $('#deletebulk-modal-confirm');
 
             // Close modal on overlay click
             $overlay.on('click', function(e) {
                 if (e.target === this) {
-                    DeletePressDashboard.hideModal();
+                    DeleteBulkDashboard.hideModal();
                 }
             });
 
             // Close modal on cancel button
             $cancelBtn.on('click', function() {
-                DeletePressDashboard.hideModal();
+                DeleteBulkDashboard.hideModal();
             });
 
             // Handle confirm button
@@ -371,13 +371,13 @@ jQuery(document).ready(function($) {
                 if (callback && typeof callback === 'function') {
                     callback();
                 }
-                DeletePressDashboard.hideModal();
+                DeleteBulkDashboard.hideModal();
             });
 
             // Close modal on escape key
             $(document).on('keydown', function(e) {
                 if (e.key === 'Escape' && $overlay.hasClass('show')) {
-                    DeletePressDashboard.hideModal();
+                    DeleteBulkDashboard.hideModal();
                 }
             });
         },
@@ -402,14 +402,14 @@ jQuery(document).ready(function($) {
             const settings = $.extend({}, defaults, options);
 
             // Update modal content
-            const $overlay = $('#deletepress-modal-overlay');
-            const $icon = $('#deletepress-modal-icon');
-            const $title = $('#deletepress-modal-title');
-            const $message = $('#deletepress-modal-message');
-            const $details = $('#deletepress-modal-details');
-            const $detailsList = $('#deletepress-modal-details-list');
-            const $cancelBtn = $('#deletepress-modal-cancel');
-            const $confirmBtn = $('#deletepress-modal-confirm');
+            const $overlay = $('#deletebulk-modal-overlay');
+            const $icon = $('#deletebulk-modal-icon');
+            const $title = $('#deletebulk-modal-title');
+            const $message = $('#deletebulk-modal-message');
+            const $details = $('#deletebulk-modal-details');
+            const $detailsList = $('#deletebulk-modal-details-list');
+            const $cancelBtn = $('#deletebulk-modal-cancel');
+            const $confirmBtn = $('#deletebulk-modal-confirm');
 
             // Set icon and type
             $icon.removeClass('warning danger success info').addClass(settings.type);
@@ -418,19 +418,19 @@ jQuery(document).ready(function($) {
             switch(settings.type) {
                 case 'danger':
                     $icon.find('.dashicons').addClass('dashicons-warning');
-                    $confirmBtn.removeClass('deletepress-modal-btn-primary deletepress-modal-btn-danger').addClass('deletepress-modal-btn-danger');
+                    $confirmBtn.removeClass('deletebulk-modal-btn-primary deletebulk-modal-btn-danger').addClass('deletebulk-modal-btn-danger');
                     break;
                 case 'success':
                     $icon.find('.dashicons').addClass('dashicons-yes-alt');
-                    $confirmBtn.removeClass('deletepress-modal-btn-primary deletepress-modal-btn-danger').addClass('deletepress-modal-btn-primary');
+                    $confirmBtn.removeClass('deletebulk-modal-btn-primary deletebulk-modal-btn-danger').addClass('deletebulk-modal-btn-primary');
                     break;
                 case 'info':
                     $icon.find('.dashicons').addClass('dashicons-info');
-                    $confirmBtn.removeClass('deletepress-modal-btn-primary deletepress-modal-btn-danger').addClass('deletepress-modal-btn-primary');
+                    $confirmBtn.removeClass('deletebulk-modal-btn-primary deletebulk-modal-btn-danger').addClass('deletebulk-modal-btn-primary');
                     break;
                 default: // warning
                     $icon.find('.dashicons').addClass('dashicons-warning');
-                    $confirmBtn.removeClass('deletepress-modal-btn-primary deletepress-modal-btn-danger').addClass('deletepress-modal-btn-danger');
+                    $confirmBtn.removeClass('deletebulk-modal-btn-primary deletebulk-modal-btn-danger').addClass('deletebulk-modal-btn-danger');
             }
 
             // Set content
@@ -489,12 +489,12 @@ jQuery(document).ready(function($) {
          * Hide modal
          */
         hideModal: function() {
-            const $overlay = $('#deletepress-modal-overlay');
+            const $overlay = $('#deletebulk-modal-overlay');
             $overlay.removeClass('show');
 
             // Clear callbacks
-            $('#deletepress-modal-confirm').removeData('callback');
-            $('#deletepress-modal-cancel').removeData('callback');
+            $('#deletebulk-modal-confirm').removeData('callback');
+            $('#deletebulk-modal-cancel').removeData('callback');
         },
 
         /**
@@ -517,17 +517,17 @@ jQuery(document).ready(function($) {
          */
         refreshStats: function() {
             // Check if AJAX variables are available
-            if (typeof DELETEPRESS === 'undefined') {
-                console.error('DELETEPRESS AJAX object not available for refreshStats');
+            if (typeof DELETEBULK === 'undefined') {
+                console.error('DELETEBULK AJAX object not available for refreshStats');
                 return;
             }
 
             $.ajax({
-                url: DELETEPRESS.ajaxurl,
+                url: DELETEBULK.ajaxurl,
                 type: 'POST',
                 data: {
-                    action: 'deletepress_get_real_stats',
-                    _wpnonce: DELETEPRESS._wpnonce
+                    action: 'deletebulk_get_real_stats',
+                    _wpnonce: DELETEBULK._wpnonce
                 },
                 success: function(response) {
                     if (response.success) {
@@ -561,13 +561,13 @@ jQuery(document).ready(function($) {
                         }
 
                         if (stats.deletions.storage_saved > 0) {
-                            $('#media-change').text(`-${DeletePressDashboard.formatBytes(stats.deletions.storage_saved)} saved`);
+                            $('#media-change').text(`-${DeleteBulkDashboard.formatBytes(stats.deletions.storage_saved)} saved`);
                         } else {
                             $('#media-change').text('No cleanup yet');
                         }
 
                         // Update dynamic counts in forms
-                        DeletePressDashboard.updateDynamicCounts(stats);
+                        DeleteBulkDashboard.updateDynamicCounts(stats);
                     }
                 },
                 error: function(xhr, status, error) {
@@ -581,7 +581,7 @@ jQuery(document).ready(function($) {
          */
         updateDynamicCounts: function(stats) {
             // Update spam comment counts
-            $('.deletepress-cleanup-count').each(function() {
+            $('.deletebulk-cleanup-count').each(function() {
                 const $this = $(this);
                 const text = $this.text();
                 if (text.includes('spam comments')) {
@@ -606,7 +606,7 @@ jQuery(document).ready(function($) {
             }
 
             // Update analysis results
-            $('.deletepress-analysis-summary p').each(function() {
+            $('.deletebulk-analysis-summary p').each(function() {
                 const $this = $(this);
                 const text = $this.text();
                 if (text.includes('spam comments ready for deletion')) {
@@ -622,13 +622,13 @@ jQuery(document).ready(function($) {
             console.log('loadRealActivityHistory called');
 
             // Check if AJAX variables are available
-            if (typeof DELETEPRESS === 'undefined') {
-                console.error('DELETEPRESS AJAX object not available for loadRealActivityHistory');
+            if (typeof DELETEBULK === 'undefined') {
+                console.error('DELETEBULK AJAX object not available for loadRealActivityHistory');
                 return;
             }
 
             // Check if timeline container exists
-            const $timeline = $('.deletepress-timeline');
+            const $timeline = $('.deletebulk-timeline');
             if (!$timeline.length) {
                 console.log('Timeline container not found, retrying in 1 second...');
                 setTimeout(() => {
@@ -639,26 +639,26 @@ jQuery(document).ready(function($) {
 
             console.log('Making AJAX request for activity history...');
             $.ajax({
-                url: DELETEPRESS.ajaxurl,
+                url: DELETEBULK.ajaxurl,
                 type: 'POST',
                 data: {
-                    action: 'deletepress_get_activity_history',
-                    _wpnonce: DELETEPRESS._wpnonce
+                    action: 'deletebulk_get_activity_history',
+                    _wpnonce: DELETEBULK._wpnonce
                 },
                 success: function(response) {
                     console.log('Activity history AJAX response:', response);
                     if (response.success && response.data && response.data.length > 0) {
                         console.log('Found', response.data.length, 'activity records, updating timeline...');
-                        DeletePressDashboard.updateActivityTimeline(response.data);
+                        DeleteBulkDashboard.updateActivityTimeline(response.data);
                     } else {
                         console.log('No activity data found, calling updateActivityTimeline with empty data');
-                        DeletePressDashboard.updateActivityTimeline([]);
+                        DeleteBulkDashboard.updateActivityTimeline([]);
                     }
                 },
                 error: function(xhr, status, error) {
                     console.error('Failed to load activity history:', error);
                     // Still try to update timeline to show "no activity" message
-                    DeletePressDashboard.updateActivityTimeline([]);
+                    DeleteBulkDashboard.updateActivityTimeline([]);
                 }
             });
         },
@@ -669,7 +669,7 @@ jQuery(document).ready(function($) {
         updateActivityTimeline: function(activities) {
             console.log('updateActivityTimeline called with:', activities);
 
-            const $timeline = $('.deletepress-timeline');
+            const $timeline = $('.deletebulk-timeline');
             if (!$timeline.length) {
                 console.log('Timeline container not found in updateActivityTimeline');
                 return;
@@ -681,13 +681,13 @@ jQuery(document).ready(function($) {
 
                 activities.slice(0, 5).forEach(function(activity, index) {
                     const date = new Date(activity.timestamp * 1000);
-                    const timeAgo = DeletePressDashboard.getTimeAgo(date);
-                    const actionTitle = DeletePressDashboard.getActionTitle(activity.action);
-                    const actionDescription = DeletePressDashboard.getActionDescription(activity);
-                    const markerClass = DeletePressDashboard.getMarkerClass(activity.action);
+                    const timeAgo = DeleteBulkDashboard.getTimeAgo(date);
+                    const actionTitle = DeleteBulkDashboard.getActionTitle(activity.action);
+                    const actionDescription = DeleteBulkDashboard.getActionDescription(activity);
+                    const markerClass = DeleteBulkDashboard.getMarkerClass(activity.action);
 
                     timelineHtml += `
-                        <div class="deletepress-timeline-item">
+                        <div class="deletebulk-timeline-item">
                             <div class="timeline-marker ${markerClass}"></div>
                             <div class="timeline-content">
                                 <div class="timeline-header">
@@ -696,7 +696,7 @@ jQuery(document).ready(function($) {
                                 </div>
                                 <p>${actionDescription}</p>
                                 <div class="timeline-stats">
-                                    <span>${activity.count} items • ${DeletePressDashboard.formatBytes(activity.storage_freed || 0)} saved</span>
+                                    <span>${activity.count} items • ${DeleteBulkDashboard.formatBytes(activity.storage_freed || 0)} saved</span>
                                 </div>
                             </div>
                         </div>
@@ -709,7 +709,7 @@ jQuery(document).ready(function($) {
                 console.log('No activity data, showing placeholder');
                 // Show "no activity" message when there's no history
                 $timeline.html(`
-                    <div class="deletepress-timeline-item">
+                    <div class="deletebulk-timeline-item">
                         <div class="timeline-marker default"></div>
                         <div class="timeline-content">
                             <div class="timeline-header">
@@ -799,7 +799,7 @@ jQuery(document).ready(function($) {
          * Load content based on navigation
          */
         loadContent: function(target) {
-            const contentArea = $('.deletepress-content-area');
+            const contentArea = $('.deletebulk-content-area');
 
             // Show loading state
             contentArea.html('<div class="loading">Loading...</div>');
@@ -808,25 +808,25 @@ jQuery(document).ready(function($) {
             setTimeout(function() {
                 switch(target) {
                     case '#bulk-posts':
-                        DeletePressDashboard.loadBulkPostsContent();
+                        DeleteBulkDashboard.loadBulkPostsContent();
                         break;
                     case '#bulk-pages':
-                        DeletePressDashboard.loadBulkPagesContent();
+                        DeleteBulkDashboard.loadBulkPagesContent();
                         break;
                     case '#media-cleanup':
-                        DeletePressDashboard.loadMediaCleanupContent();
+                        DeleteBulkDashboard.loadMediaCleanupContent();
                         break;
                     case '#comment-cleanup':
-                        DeletePressDashboard.loadCommentCleanupContent();
+                        DeleteBulkDashboard.loadCommentCleanupContent();
                         break;
                     case '#reports':
-                        DeletePressDashboard.loadReportsContent();
+                        DeleteBulkDashboard.loadReportsContent();
                         break;
                     case '#settings':
-                        DeletePressDashboard.loadSettingsContent();
+                        DeleteBulkDashboard.loadSettingsContent();
                         break;
                     case '#help':
-                        DeletePressDashboard.loadHelpCenterContent();
+                        DeleteBulkDashboard.loadHelpCenterContent();
                         break;
                     default:
                         // Reload overview content
@@ -840,36 +840,36 @@ jQuery(document).ready(function($) {
          */
         loadBulkPostsContent: function() {
             const content = `
-                <div class="deletepress-section-card">
-                    <div class="deletepress-section-header">
+                <div class="deletebulk-section-card">
+                    <div class="deletebulk-section-header">
                         <h2><span class="dashicons dashicons-admin-post"></span> Bulk Delete Posts</h2>
                         <p>Efficiently manage and delete multiple posts with advanced filtering and safety features.</p>
                     </div>
 
                     <!-- Quick Stats -->
-                    <div class="deletepress-quick-stats">
-                        <div class="deletepress-stat-item">
+                    <div class="deletebulk-quick-stats">
+                        <div class="deletebulk-stat-item">
                             <span class="dashicons dashicons-admin-post"></span>
                             <div>
                                 <strong>1,247</strong>
                                 <span>Total Posts</span>
                             </div>
                         </div>
-                        <div class="deletepress-stat-item">
+                        <div class="deletebulk-stat-item">
                             <span class="dashicons dashicons-edit"></span>
                             <div>
                                 <strong>89</strong>
                                 <span>Draft Posts</span>
                             </div>
                         </div>
-                        <div class="deletepress-stat-item">
+                        <div class="deletebulk-stat-item">
                             <span class="dashicons dashicons-trash"></span>
                             <div>
                                 <strong>23</strong>
                                 <span>In Trash</span>
                             </div>
                         </div>
-                        <div class="deletepress-stat-item">
+                        <div class="deletebulk-stat-item">
                             <span class="dashicons dashicons-calendar-alt"></span>
                             <div>
                                 <strong>156</strong>
@@ -878,16 +878,16 @@ jQuery(document).ready(function($) {
                         </div>
                     </div>
 
-                    <form id="bulk-delete-posts-form" class="deletepress-form">
+                    <form id="bulk-delete-posts-form" class="deletebulk-form">
                         <!-- Content Filters -->
-                        <div class="deletepress-form-section">
+                        <div class="deletebulk-form-section">
                             <h3><span class="dashicons dashicons-filter"></span> Content Filters</h3>
-                            <p class="deletepress-form-description">Define which posts to target for deletion.</p>
+                            <p class="deletebulk-form-description">Define which posts to target for deletion.</p>
 
-                            <div class="deletepress-form-row">
-                                <div class="deletepress-form-group">
+                            <div class="deletebulk-form-row">
+                                <div class="deletebulk-form-group">
                                     <label for="post-status">Post Status</label>
-                                    <select id="post-status" name="post_status" class="deletepress-form-control">
+                                    <select id="post-status" name="post_status" class="deletebulk-form-control">
                                         <option value="any">Any Status</option>
                                         <option value="publish">Published</option>
                                         <option value="draft">Draft</option>
@@ -896,9 +896,9 @@ jQuery(document).ready(function($) {
                                         <option value="trash">Trash</option>
                                     </select>
                                 </div>
-                                <div class="deletepress-form-group">
+                                <div class="deletebulk-form-group">
                                     <label for="post-category">Category</label>
-                                    <select id="post-category" name="category" class="deletepress-form-control">
+                                    <select id="post-category" name="category" class="deletebulk-form-control">
                                         <option value="any">Any Category</option>
                                         <option value="uncategorized">Uncategorized</option>
                                         <option value="news">News</option>
@@ -907,18 +907,18 @@ jQuery(document).ready(function($) {
                                 </div>
                             </div>
 
-                            <div class="deletepress-form-row">
-                                <div class="deletepress-form-group">
+                            <div class="deletebulk-form-row">
+                                <div class="deletebulk-form-group">
                                     <label for="post-author">Author</label>
-                                    <select id="post-author" name="author" class="deletepress-form-control">
+                                    <select id="post-author" name="author" class="deletebulk-form-control">
                                         <option value="any">Any Author</option>
                                         <option value="admin">Admin</option>
                                         <option value="editor">Editor</option>
                                     </select>
                                 </div>
-                                <div class="deletepress-form-group">
+                                <div class="deletebulk-form-group">
                                     <label for="post-format">Post Format</label>
-                                    <select id="post-format" name="post_format" class="deletepress-form-control">
+                                    <select id="post-format" name="post_format" class="deletebulk-form-control">
                                         <option value="any">Any Format</option>
                                         <option value="standard">Standard</option>
                                         <option value="gallery">Gallery</option>
@@ -930,14 +930,14 @@ jQuery(document).ready(function($) {
                         </div>
 
                         <!-- Date & Content Filters -->
-                        <div class="deletepress-form-section">
+                        <div class="deletebulk-form-section">
                             <h3><span class="dashicons dashicons-calendar-alt"></span> Date & Content Filters</h3>
-                            <p class="deletepress-form-description">Filter posts by date and content characteristics.</p>
+                            <p class="deletebulk-form-description">Filter posts by date and content characteristics.</p>
 
-                            <div class="deletepress-form-row">
-                                <div class="deletepress-form-group">
+                            <div class="deletebulk-form-row">
+                                <div class="deletebulk-form-group">
                                     <label for="date-filter">Date Range</label>
-                                    <select id="date-filter" name="date_filter" class="deletepress-form-control">
+                                    <select id="date-filter" name="date_filter" class="deletebulk-form-control">
                                         <option value="all">All Time</option>
                                         <option value="last_week">Last Week</option>
                                         <option value="last_month">Last Month</option>
@@ -948,9 +948,9 @@ jQuery(document).ready(function($) {
                                         <option value="custom">Custom Range</option>
                                     </select>
                                 </div>
-                                <div class="deletepress-form-group">
+                                <div class="deletebulk-form-group">
                                     <label for="content-length">Content Length</label>
-                                    <select id="content-length" name="content_length" class="deletepress-form-control">
+                                    <select id="content-length" name="content_length" class="deletebulk-form-control">
                                         <option value="any">Any Length</option>
                                         <option value="empty">Empty Posts</option>
                                         <option value="short">Short (< 100 words)</option>
@@ -960,118 +960,118 @@ jQuery(document).ready(function($) {
                                 </div>
                             </div>
 
-                            <div class="deletepress-form-row" id="custom-date-posts" style="display: none;">
-                                <div class="deletepress-form-group">
+                            <div class="deletebulk-form-row" id="custom-date-posts" style="display: none;">
+                                <div class="deletebulk-form-group">
                                     <label for="date-from-posts">From Date</label>
-                                    <input type="date" id="date-from-posts" name="date_from" class="deletepress-form-control">
+                                    <input type="date" id="date-from-posts" name="date_from" class="deletebulk-form-control">
                                 </div>
-                                <div class="deletepress-form-group">
+                                <div class="deletebulk-form-group">
                                     <label for="date-to-posts">To Date</label>
-                                    <input type="date" id="date-to-posts" name="date_to" class="deletepress-form-control">
+                                    <input type="date" id="date-to-posts" name="date_to" class="deletebulk-form-control">
                                 </div>
                             </div>
 
-                            <div class="deletepress-checkbox-group">
-                                <div class="deletepress-checkbox-item">
+                            <div class="deletebulk-checkbox-group">
+                                <div class="deletebulk-checkbox-item">
                                     <input type="checkbox" id="exclude-featured" name="exclude_featured" value="1">
                                     <label for="exclude-featured">
                                         <strong>Exclude Featured Posts</strong>
-                                        <span class="deletepress-label-description">Protect posts marked as featured/sticky</span>
+                                        <span class="deletebulk-label-description">Protect posts marked as featured/sticky</span>
                                     </label>
                                 </div>
-                                <div class="deletepress-checkbox-item">
+                                <div class="deletebulk-checkbox-item">
                                     <input type="checkbox" id="exclude-commented" name="exclude_commented" value="1">
                                     <label for="exclude-commented">
                                         <strong>Exclude Posts with Comments</strong>
-                                        <span class="deletepress-label-description">Protect posts that have user comments</span>
+                                        <span class="deletebulk-label-description">Protect posts that have user comments</span>
                                     </label>
                                 </div>
-                                <div class="deletepress-checkbox-item">
+                                <div class="deletebulk-checkbox-item">
                                     <input type="checkbox" id="exclude-high-views" name="exclude_high_views" value="1">
                                     <label for="exclude-high-views">
                                         <strong>Exclude High-Traffic Posts</strong>
-                                        <span class="deletepress-label-description">Protect popular posts (if analytics available)</span>
+                                        <span class="deletebulk-label-description">Protect popular posts (if analytics available)</span>
                                     </label>
                                 </div>
                             </div>
                         </div>
 
                         <!-- Advanced Options -->
-                        <div class="deletepress-form-section">
+                        <div class="deletebulk-form-section">
                             <h3><span class="dashicons dashicons-admin-tools"></span> Advanced Options</h3>
-                            <p class="deletepress-form-description">Configure deletion behavior and safety limits.</p>
+                            <p class="deletebulk-form-description">Configure deletion behavior and safety limits.</p>
 
-                            <div class="deletepress-form-row">
-                                <div class="deletepress-form-group">
+                            <div class="deletebulk-form-row">
+                                <div class="deletebulk-form-group">
                                     <label for="deletion-limit-posts">Deletion Limit</label>
-                                    <input type="number" id="deletion-limit-posts" name="limit" class="deletepress-form-control" value="100" min="1" max="1000">
+                                    <input type="number" id="deletion-limit-posts" name="limit" class="deletebulk-form-control" value="100" min="1" max="1000">
                                     <small>Maximum posts to delete at once (1-1000)</small>
                                 </div>
-                                <div class="deletepress-form-group">
+                                <div class="deletebulk-form-group">
                                     <label for="deletion-method">Deletion Method</label>
-                                    <select id="deletion-method" name="deletion_method" class="deletepress-form-control">
+                                    <select id="deletion-method" name="deletion_method" class="deletebulk-form-control">
                                         <option value="trash">Move to Trash</option>
                                         <option value="permanent">Permanent Delete</option>
                                     </select>
                                 </div>
                             </div>
 
-                            <div class="deletepress-checkbox-group">
-                                <div class="deletepress-checkbox-item">
+                            <div class="deletebulk-checkbox-group">
+                                <div class="deletebulk-checkbox-item">
                                     <input type="checkbox" checked id="delete-attachments" name="delete_attachments" value="1">
                                     <label for="delete-attachments">
                                         <strong>Delete Associated Media</strong>
-                                        <span class="deletepress-label-description">Remove images and files attached to posts</span>
+                                        <span class="deletebulk-label-description">Remove images and files attached to posts</span>
                                     </label>
                                 </div>
-                                <div class="deletepress-checkbox-item">
+                                <div class="deletebulk-checkbox-item">
                                     <input type="checkbox" id="delete-meta" name="delete_meta" value="1">
                                     <label for="delete-meta">
                                         <strong>Delete Custom Fields</strong>
-                                        <span class="deletepress-label-description">Remove all post meta data</span>
+                                        <span class="deletebulk-label-description">Remove all post meta data</span>
                                     </label>
                                 </div>
                             </div>
                         </div>
 
                         <!-- Preview Section -->
-                        <div class="deletepress-form-section">
+                        <div class="deletebulk-form-section">
                             <h3><span class="dashicons dashicons-visibility"></span> Preview & Execute</h3>
-                            <p class="deletepress-form-description">Preview posts that will be affected and execute deletion.</p>
+                            <p class="deletebulk-form-description">Preview posts that will be affected and execute deletion.</p>
 
-                            <div class="deletepress-preview-actions">
-                                <button type="button" class="deletepress-btn deletepress-btn-secondary" id="preview-posts">
+                            <div class="deletebulk-preview-actions">
+                                <button type="button" class="deletebulk-btn deletebulk-btn-secondary" id="preview-posts">
                                     <span class="dashicons dashicons-search"></span> Preview Posts
                                 </button>
-                                <div class="deletepress-preview-count" id="preview-count-posts" style="display: none;">
-                                    <span class="deletepress-count-badge">0</span> posts will be deleted
+                                <div class="deletebulk-preview-count" id="preview-count-posts" style="display: none;">
+                                    <span class="deletebulk-count-badge">0</span> posts will be deleted
                                 </div>
                             </div>
 
-                            <div class="deletepress-preview-list" id="preview-list-posts" style="display: none;">
+                            <div class="deletebulk-preview-list" id="preview-list-posts" style="display: none;">
                                 <!-- Preview results will be loaded here -->
                             </div>
                         </div>
 
                         <!-- Action Buttons -->
-                        <div class="deletepress-form-actions">
-                            <button type="button" class="deletepress-btn deletepress-btn-danger" id="bulk-delete-posts" disabled>
+                        <div class="deletebulk-form-actions">
+                            <button type="button" class="deletebulk-btn deletebulk-btn-danger" id="bulk-delete-posts" disabled>
                                 <span class="dashicons dashicons-trash"></span> Delete Selected Posts
                             </button>
-                            <button type="button" class="deletepress-btn deletepress-btn-secondary" id="export-posts-list">
+                            <button type="button" class="deletebulk-btn deletebulk-btn-secondary" id="export-posts-list">
                                 <span class="dashicons dashicons-download"></span> Export List
                             </button>
-                            <button type="button" class="deletepress-btn deletepress-btn-secondary" id="reset-posts-filters">
+                            <button type="button" class="deletebulk-btn deletebulk-btn-secondary" id="reset-posts-filters">
                                 <span class="dashicons dashicons-update"></span> Reset Filters
                             </button>
-                            <button type="button" class="deletepress-btn deletepress-btn-primary" id="save-posts-template">
+                            <button type="button" class="deletebulk-btn deletebulk-btn-primary" id="save-posts-template">
                                 <span class="dashicons dashicons-saved"></span> Save as Template
                             </button>
                         </div>
                     </form>
                 </div>
             `;
-            $('.deletepress-content-area').html(content);
+            $('.deletebulk-content-area').html(content);
 
             // Bind events for this page
             this.bindBulkPostsEvents();
@@ -1082,67 +1082,67 @@ jQuery(document).ready(function($) {
          */
         loadBulkPagesContent: function() {
             const content = `
-                <div class="deletepress-section-card">
-                    <div class="deletepress-section-header">
+                <div class="deletebulk-section-card">
+                    <div class="deletebulk-section-header">
                         <h2><span class="dashicons dashicons-admin-page"></span> Bulk Delete Pages</h2>
                         <p>Safely delete multiple pages with advanced filtering and protection options.</p>
                     </div>
 
                     <!-- Warning Notice -->
-                    <div class="deletepress-warning-notice">
+                    <div class="deletebulk-warning-notice">
                         <span class="dashicons dashicons-warning"></span>
                         <div>
                             <strong>Important:</strong> Deleting pages is permanent. Please review your selection carefully before proceeding.
                         </div>
                     </div>
 
-                    <form id="bulk-delete-pages-form" class="deletepress-form">
+                    <form id="bulk-delete-pages-form" class="deletebulk-form">
                         <!-- Protection Settings -->
-                        <div class="deletepress-form-section">
+                        <div class="deletebulk-form-section">
                             <h3><span class="dashicons dashicons-shield"></span> Protection Settings</h3>
-                            <p class="deletepress-form-description">Configure which pages to protect from deletion.</p>
+                            <p class="deletebulk-form-description">Configure which pages to protect from deletion.</p>
 
-                            <div class="deletepress-checkbox-group">
-                                <div class="deletepress-checkbox-item">
+                            <div class="deletebulk-checkbox-group">
+                                <div class="deletebulk-checkbox-item">
                                     <input type="checkbox" checked id="exclude-front-page" name="exclude_front_page" value="1">
                                     <label for="exclude-front-page">
                                         <strong>Exclude Front Page</strong>
-                                        <span class="deletepress-label-description">Protect your homepage from deletion</span>
+                                        <span class="deletebulk-label-description">Protect your homepage from deletion</span>
                                     </label>
                                 </div>
-                                <div class="deletepress-checkbox-item">
+                                <div class="deletebulk-checkbox-item">
                                     <input type="checkbox" checked id="exclude-posts-page" name="exclude_posts_page" value="1">
                                     <label for="exclude-posts-page">
                                         <strong>Exclude Posts Page</strong>
-                                        <span class="deletepress-label-description">Protect your blog page from deletion</span>
+                                        <span class="deletebulk-label-description">Protect your blog page from deletion</span>
                                     </label>
                                 </div>
-                                <div class="deletepress-checkbox-item">
+                                <div class="deletebulk-checkbox-item">
                                     <input type="checkbox" checked id="exclude-parent-pages" name="exclude_parent_pages" value="1">
                                     <label for="exclude-parent-pages">
                                         <strong>Exclude Parent Pages</strong>
-                                        <span class="deletepress-label-description">Protect pages that have child pages</span>
+                                        <span class="deletebulk-label-description">Protect pages that have child pages</span>
                                     </label>
                                 </div>
-                                <div class="deletepress-checkbox-item">
+                                <div class="deletebulk-checkbox-item">
                                     <input type="checkbox" id="exclude-menu-pages" name="exclude_menu_pages" value="1">
                                     <label for="exclude-menu-pages">
                                         <strong>Exclude Pages in Menus</strong>
-                                        <span class="deletepress-label-description">Protect pages that are used in navigation menus</span>
+                                        <span class="deletebulk-label-description">Protect pages that are used in navigation menus</span>
                                     </label>
                                 </div>
                             </div>
                         </div>
 
                         <!-- Filter Options -->
-                        <div class="deletepress-form-section">
+                        <div class="deletebulk-form-section">
                             <h3><span class="dashicons dashicons-filter"></span> Filter Options</h3>
-                            <p class="deletepress-form-description">Select which pages to target for deletion.</p>
+                            <p class="deletebulk-form-description">Select which pages to target for deletion.</p>
 
-                            <div class="deletepress-form-row">
-                                <div class="deletepress-form-group">
+                            <div class="deletebulk-form-row">
+                                <div class="deletebulk-form-group">
                                     <label for="page-status">Page Status</label>
-                                    <select id="page-status" name="post_status" class="deletepress-form-control">
+                                    <select id="page-status" name="post_status" class="deletebulk-form-control">
                                         <option value="any">Any Status</option>
                                         <option value="publish">Published</option>
                                         <option value="draft">Draft</option>
@@ -1150,9 +1150,9 @@ jQuery(document).ready(function($) {
                                         <option value="trash">Trash</option>
                                     </select>
                                 </div>
-                                <div class="deletepress-form-group">
+                                <div class="deletebulk-form-group">
                                     <label for="page-template">Page Template</label>
-                                    <select id="page-template" name="page_template" class="deletepress-form-control">
+                                    <select id="page-template" name="page_template" class="deletebulk-form-control">
                                         <option value="any">Any Template</option>
                                         <option value="default">Default Template</option>
                                         <option value="page-custom.php">Custom Template</option>
@@ -1160,10 +1160,10 @@ jQuery(document).ready(function($) {
                                 </div>
                             </div>
 
-                            <div class="deletepress-form-row">
-                                <div class="deletepress-form-group">
+                            <div class="deletebulk-form-row">
+                                <div class="deletebulk-form-group">
                                     <label for="date-range">Date Range</label>
-                                    <select id="date-range" name="date_filter" class="deletepress-form-control">
+                                    <select id="date-range" name="date_filter" class="deletebulk-form-control">
                                         <option value="all">All Time</option>
                                         <option value="last_week">Last Week</option>
                                         <option value="last_month">Last Month</option>
@@ -1173,60 +1173,60 @@ jQuery(document).ready(function($) {
                                         <option value="custom">Custom Range</option>
                                     </select>
                                 </div>
-                                <div class="deletepress-form-group">
+                                <div class="deletebulk-form-group">
                                     <label for="deletion-limit">Deletion Limit</label>
-                                    <input type="number" id="deletion-limit" name="limit" class="deletepress-form-control" value="50" min="1" max="1000">
+                                    <input type="number" id="deletion-limit" name="limit" class="deletebulk-form-control" value="50" min="1" max="1000">
                                     <small>Maximum pages to delete at once (1-1000)</small>
                                 </div>
                             </div>
 
-                            <div class="deletepress-form-row" id="custom-date-range" style="display: none;">
-                                <div class="deletepress-form-group">
+                            <div class="deletebulk-form-row" id="custom-date-range" style="display: none;">
+                                <div class="deletebulk-form-group">
                                     <label for="date-from">From Date</label>
-                                    <input type="date" id="date-from" name="date_from" class="deletepress-form-control">
+                                    <input type="date" id="date-from" name="date_from" class="deletebulk-form-control">
                                 </div>
-                                <div class="deletepress-form-group">
+                                <div class="deletebulk-form-group">
                                     <label for="date-to">To Date</label>
-                                    <input type="date" id="date-to" name="date_to" class="deletepress-form-control">
+                                    <input type="date" id="date-to" name="date_to" class="deletebulk-form-control">
                                 </div>
                             </div>
                         </div>
 
                         <!-- Preview Section -->
-                        <div class="deletepress-form-section">
+                        <div class="deletebulk-form-section">
                             <h3><span class="dashicons dashicons-visibility"></span> Preview</h3>
-                            <p class="deletepress-form-description">Preview pages that will be affected by your selection.</p>
+                            <p class="deletebulk-form-description">Preview pages that will be affected by your selection.</p>
 
-                            <div class="deletepress-preview-actions">
-                                <button type="button" class="deletepress-btn deletepress-btn-secondary" id="preview-pages">
+                            <div class="deletebulk-preview-actions">
+                                <button type="button" class="deletebulk-btn deletebulk-btn-secondary" id="preview-pages">
                                     <span class="dashicons dashicons-search"></span> Preview Pages
                                 </button>
-                                <div class="deletepress-preview-count" id="preview-count" style="display: none;">
-                                    <span class="deletepress-count-badge">0</span> pages will be deleted
+                                <div class="deletebulk-preview-count" id="preview-count" style="display: none;">
+                                    <span class="deletebulk-count-badge">0</span> pages will be deleted
                                 </div>
                             </div>
 
-                            <div class="deletepress-preview-list" id="preview-list" style="display: none;">
+                            <div class="deletebulk-preview-list" id="preview-list" style="display: none;">
                                 <!-- Preview results will be loaded here -->
                             </div>
                         </div>
 
                         <!-- Action Buttons -->
-                        <div class="deletepress-form-actions">
-                            <button type="button" class="deletepress-btn deletepress-btn-danger" id="bulk-delete-pages" disabled>
+                        <div class="deletebulk-form-actions">
+                            <button type="button" class="deletebulk-btn deletebulk-btn-danger" id="bulk-delete-pages" disabled>
                                 <span class="dashicons dashicons-trash"></span> Delete Selected Pages
                             </button>
-                            <button type="button" class="deletepress-btn deletepress-btn-secondary" id="export-list">
+                            <button type="button" class="deletebulk-btn deletebulk-btn-secondary" id="export-list">
                                 <span class="dashicons dashicons-download"></span> Export List
                             </button>
-                            <button type="button" class="deletepress-btn deletepress-btn-secondary" id="reset-filters">
+                            <button type="button" class="deletebulk-btn deletebulk-btn-secondary" id="reset-filters">
                                 <span class="dashicons dashicons-update"></span> Reset Filters
                             </button>
                         </div>
                     </form>
                 </div>
             `;
-            $('.deletepress-content-area').html(content);
+            $('.deletebulk-content-area').html(content);
 
             // Bind events for this page
             this.bindBulkPagesEvents();
@@ -1237,60 +1237,60 @@ jQuery(document).ready(function($) {
          */
         loadMediaCleanupContent: function() {
             const content = `
-                <div class="deletepress-section-card">
-                    <div class="deletepress-section-header">
+                <div class="deletebulk-section-card">
+                    <div class="deletebulk-section-header">
                         <h2><span class="dashicons dashicons-admin-media"></span> Media Library Cleanup</h2>
                         <p>Optimize your media library by removing unused files, duplicates, and organizing content efficiently.</p>
                     </div>
 
                     <!-- Media Stats -->
-                    <div class="deletepress-media-stats">
-                        <div class="deletepress-media-stat-card">
-                            <div class="deletepress-media-icon images">
+                    <div class="deletebulk-media-stats">
+                        <div class="deletebulk-media-stat-card">
+                            <div class="deletebulk-media-icon images">
                                 <span class="dashicons dashicons-format-image"></span>
                             </div>
-                            <div class="deletepress-media-info">
+                            <div class="deletebulk-media-info">
                                 <h4>Images</h4>
-                                <div class="deletepress-media-numbers">
+                                <div class="deletebulk-media-numbers">
                                     <span class="total">2,847 files</span>
                                     <span class="size">1.2 GB</span>
                                     <span class="unused">234 unused</span>
                                 </div>
                             </div>
                         </div>
-                        <div class="deletepress-media-stat-card">
-                            <div class="deletepress-media-icon videos">
+                        <div class="deletebulk-media-stat-card">
+                            <div class="deletebulk-media-icon videos">
                                 <span class="dashicons dashicons-format-video"></span>
                             </div>
-                            <div class="deletepress-media-info">
+                            <div class="deletebulk-media-info">
                                 <h4>Videos</h4>
-                                <div class="deletepress-media-numbers">
+                                <div class="deletebulk-media-numbers">
                                     <span class="total">89 files</span>
                                     <span class="size">3.4 GB</span>
                                     <span class="unused">12 unused</span>
                                 </div>
                             </div>
                         </div>
-                        <div class="deletepress-media-stat-card">
-                            <div class="deletepress-media-icon audio">
+                        <div class="deletebulk-media-stat-card">
+                            <div class="deletebulk-media-icon audio">
                                 <span class="dashicons dashicons-format-audio"></span>
                             </div>
-                            <div class="deletepress-media-info">
+                            <div class="deletebulk-media-info">
                                 <h4>Audio</h4>
-                                <div class="deletepress-media-numbers">
+                                <div class="deletebulk-media-numbers">
                                     <span class="total">156 files</span>
                                     <span class="size">456 MB</span>
                                     <span class="unused">23 unused</span>
                                 </div>
                             </div>
                         </div>
-                        <div class="deletepress-media-stat-card">
-                            <div class="deletepress-media-icon documents">
+                        <div class="deletebulk-media-stat-card">
+                            <div class="deletebulk-media-icon documents">
                                 <span class="dashicons dashicons-media-document"></span>
                             </div>
-                            <div class="deletepress-media-info">
+                            <div class="deletebulk-media-info">
                                 <h4>Documents</h4>
-                                <div class="deletepress-media-numbers">
+                                <div class="deletebulk-media-numbers">
                                     <span class="total">423 files</span>
                                     <span class="size">234 MB</span>
                                     <span class="unused">67 unused</span>
@@ -1299,136 +1299,136 @@ jQuery(document).ready(function($) {
                         </div>
                     </div>
 
-                    <form id="media-cleanup-form" class="deletepress-form">
+                    <form id="media-cleanup-form" class="deletebulk-form">
                         <!-- Cleanup Types -->
-                        <div class="deletepress-form-section">
+                        <div class="deletebulk-form-section">
                             <h3><span class="dashicons dashicons-admin-tools"></span> Cleanup Operations</h3>
-                            <p class="deletepress-form-description">Select the type of media cleanup you want to perform.</p>
+                            <p class="deletebulk-form-description">Select the type of media cleanup you want to perform.</p>
 
-                            <div class="deletepress-cleanup-types">
-                                <div class="deletepress-cleanup-type-card">
+                            <div class="deletebulk-cleanup-types">
+                                <div class="deletebulk-cleanup-type-card">
                                     <input type="radio" name="cleanup_type" id="unused-media" value="unused" checked>
                                     <label for="unused-media">
-                                        <div class="deletepress-cleanup-icon">
+                                        <div class="deletebulk-cleanup-icon">
                                             <span class="dashicons dashicons-dismiss"></span>
                                         </div>
                                         <h4>Unused Media</h4>
                                         <p>Remove media files not used in any posts, pages, or widgets</p>
-                                        <span class="deletepress-cleanup-count">336 files • 1.8 GB</span>
+                                        <span class="deletebulk-cleanup-count">336 files • 1.8 GB</span>
                                     </label>
                                 </div>
-                                <div class="deletepress-cleanup-type-card">
+                                <div class="deletebulk-cleanup-type-card">
                                     <input type="radio" name="cleanup_type" id="duplicate-media" value="duplicate">
                                     <label for="duplicate-media">
-                                        <div class="deletepress-cleanup-icon">
+                                        <div class="deletebulk-cleanup-icon">
                                             <span class="dashicons dashicons-admin-page"></span>
                                         </div>
                                         <h4>Duplicate Files</h4>
                                         <p>Find and remove duplicate media files based on content</p>
-                                        <span class="deletepress-cleanup-count">89 duplicates • 234 MB</span>
+                                        <span class="deletebulk-cleanup-count">89 duplicates • 234 MB</span>
                                     </label>
                                 </div>
-                                <div class="deletepress-cleanup-type-card">
+                                <div class="deletebulk-cleanup-type-card">
                                     <input type="radio" name="cleanup_type" id="large-files" value="large">
                                     <label for="large-files">
-                                        <div class="deletepress-cleanup-icon">
+                                        <div class="deletebulk-cleanup-icon">
                                             <span class="dashicons dashicons-chart-area"></span>
                                         </div>
                                         <h4>Large Files</h4>
                                         <p>Identify oversized files that consume excessive storage</p>
-                                        <span class="deletepress-cleanup-count">45 files > 5MB</span>
+                                        <span class="deletebulk-cleanup-count">45 files > 5MB</span>
                                     </label>
                                 </div>
-                                <div class="deletepress-cleanup-type-card">
+                                <div class="deletebulk-cleanup-type-card">
                                     <input type="radio" name="cleanup_type" id="broken-media" value="broken">
                                     <label for="broken-media">
-                                        <div class="deletepress-cleanup-icon">
+                                        <div class="deletebulk-cleanup-icon">
                                             <span class="dashicons dashicons-warning"></span>
                                         </div>
                                         <h4>Broken Files</h4>
                                         <p>Remove corrupted or inaccessible media files</p>
-                                        <span class="deletepress-cleanup-count">12 broken files</span>
+                                        <span class="deletebulk-cleanup-count">12 broken files</span>
                                     </label>
                                 </div>
                             </div>
                         </div>
 
                         <!-- File Type Filters -->
-                        <div class="deletepress-form-section">
+                        <div class="deletebulk-form-section">
                             <h3><span class="dashicons dashicons-filter"></span> File Type Filters</h3>
-                            <p class="deletepress-form-description">Choose which file types to include in the cleanup operation.</p>
+                            <p class="deletebulk-form-description">Choose which file types to include in the cleanup operation.</p>
 
-                            <div class="deletepress-file-types">
-                                <div class="deletepress-file-type-group">
+                            <div class="deletebulk-file-types">
+                                <div class="deletebulk-file-type-group">
                                     <h4><span class="dashicons dashicons-format-image"></span> Images</h4>
-                                    <div class="deletepress-checkbox-group">
-                                        <div class="deletepress-checkbox-item">
+                                    <div class="deletebulk-checkbox-group">
+                                        <div class="deletebulk-checkbox-item">
                                             <input type="checkbox" id="jpg-files" name="file_types[]" value="jpg" checked>
                                             <label for="jpg-files">JPEG/JPG <span class="file-count">(1,234 files)</span></label>
                                         </div>
-                                        <div class="deletepress-checkbox-item">
+                                        <div class="deletebulk-checkbox-item">
                                             <input type="checkbox" id="png-files" name="file_types[]" value="png" checked>
                                             <label for="png-files">PNG <span class="file-count">(856 files)</span></label>
                                         </div>
-                                        <div class="deletepress-checkbox-item">
+                                        <div class="deletebulk-checkbox-item">
                                             <input type="checkbox" id="gif-files" name="file_types[]" value="gif">
                                             <label for="gif-files">GIF <span class="file-count">(123 files)</span></label>
                                         </div>
-                                        <div class="deletepress-checkbox-item">
+                                        <div class="deletebulk-checkbox-item">
                                             <input type="checkbox" id="webp-files" name="file_types[]" value="webp">
                                             <label for="webp-files">WebP <span class="file-count">(67 files)</span></label>
                                         </div>
                                     </div>
                                 </div>
 
-                                <div class="deletepress-file-type-group">
+                                <div class="deletebulk-file-type-group">
                                     <h4><span class="dashicons dashicons-format-video"></span> Videos</h4>
-                                    <div class="deletepress-checkbox-group">
-                                        <div class="deletepress-checkbox-item">
+                                    <div class="deletebulk-checkbox-group">
+                                        <div class="deletebulk-checkbox-item">
                                             <input type="checkbox" id="mp4-files" name="file_types[]" value="mp4">
                                             <label for="mp4-files">MP4 <span class="file-count">(45 files)</span></label>
                                         </div>
-                                        <div class="deletepress-checkbox-item">
+                                        <div class="deletebulk-checkbox-item">
                                             <input type="checkbox" id="avi-files" name="file_types[]" value="avi">
                                             <label for="avi-files">AVI <span class="file-count">(23 files)</span></label>
                                         </div>
-                                        <div class="deletepress-checkbox-item">
+                                        <div class="deletebulk-checkbox-item">
                                             <input type="checkbox" id="mov-files" name="file_types[]" value="mov">
                                             <label for="mov-files">MOV <span class="file-count">(21 files)</span></label>
                                         </div>
                                     </div>
                                 </div>
 
-                                <div class="deletepress-file-type-group">
+                                <div class="deletebulk-file-type-group">
                                     <h4><span class="dashicons dashicons-format-audio"></span> Audio</h4>
-                                    <div class="deletepress-checkbox-group">
-                                        <div class="deletepress-checkbox-item">
+                                    <div class="deletebulk-checkbox-group">
+                                        <div class="deletebulk-checkbox-item">
                                             <input type="checkbox" id="mp3-files" name="file_types[]" value="mp3">
                                             <label for="mp3-files">MP3 <span class="file-count">(89 files)</span></label>
                                         </div>
-                                        <div class="deletepress-checkbox-item">
+                                        <div class="deletebulk-checkbox-item">
                                             <input type="checkbox" id="wav-files" name="file_types[]" value="wav">
                                             <label for="wav-files">WAV <span class="file-count">(34 files)</span></label>
                                         </div>
-                                        <div class="deletepress-checkbox-item">
+                                        <div class="deletebulk-checkbox-item">
                                             <input type="checkbox" id="ogg-files" name="file_types[]" value="ogg">
                                             <label for="ogg-files">OGG <span class="file-count">(33 files)</span></label>
                                         </div>
                                     </div>
                                 </div>
 
-                                <div class="deletepress-file-type-group">
+                                <div class="deletebulk-file-type-group">
                                     <h4><span class="dashicons dashicons-media-document"></span> Documents</h4>
-                                    <div class="deletepress-checkbox-group">
-                                        <div class="deletepress-checkbox-item">
+                                    <div class="deletebulk-checkbox-group">
+                                        <div class="deletebulk-checkbox-item">
                                             <input type="checkbox" id="pdf-files" name="file_types[]" value="pdf">
                                             <label for="pdf-files">PDF <span class="file-count">(234 files)</span></label>
                                         </div>
-                                        <div class="deletepress-checkbox-item">
+                                        <div class="deletebulk-checkbox-item">
                                             <input type="checkbox" id="doc-files" name="file_types[]" value="doc">
                                             <label for="doc-files">DOC/DOCX <span class="file-count">(89 files)</span></label>
                                         </div>
-                                        <div class="deletepress-checkbox-item">
+                                        <div class="deletebulk-checkbox-item">
                                             <input type="checkbox" id="txt-files" name="file_types[]" value="txt">
                                             <label for="txt-files">TXT <span class="file-count">(100 files)</span></label>
                                         </div>
@@ -1438,14 +1438,14 @@ jQuery(document).ready(function($) {
                         </div>
 
                         <!-- Advanced Options -->
-                        <div class="deletepress-form-section">
+                        <div class="deletebulk-form-section">
                             <h3><span class="dashicons dashicons-admin-settings"></span> Advanced Options</h3>
-                            <p class="deletepress-form-description">Configure cleanup behavior and safety settings.</p>
+                            <p class="deletebulk-form-description">Configure cleanup behavior and safety settings.</p>
 
-                            <div class="deletepress-form-row">
-                                <div class="deletepress-form-group">
+                            <div class="deletebulk-form-row">
+                                <div class="deletebulk-form-group">
                                     <label for="file-size-limit">Minimum File Size</label>
-                                    <select id="file-size-limit" name="min_file_size" class="deletepress-form-control">
+                                    <select id="file-size-limit" name="min_file_size" class="deletebulk-form-control">
                                         <option value="0">Any Size</option>
                                         <option value="100">100 KB+</option>
                                         <option value="500">500 KB+</option>
@@ -1454,9 +1454,9 @@ jQuery(document).ready(function($) {
                                         <option value="10000">10 MB+</option>
                                     </select>
                                 </div>
-                                <div class="deletepress-form-group">
+                                <div class="deletebulk-form-group">
                                     <label for="media-date-filter">Upload Date</label>
-                                    <select id="media-date-filter" name="date_filter" class="deletepress-form-control">
+                                    <select id="media-date-filter" name="date_filter" class="deletebulk-form-control">
                                         <option value="all">All Time</option>
                                         <option value="last_month">Last Month</option>
                                         <option value="last_3_months">Last 3 Months</option>
@@ -1467,72 +1467,72 @@ jQuery(document).ready(function($) {
                                 </div>
                             </div>
 
-                            <div class="deletepress-checkbox-group">
-                                <div class="deletepress-checkbox-item">
+                            <div class="deletebulk-checkbox-group">
+                                <div class="deletebulk-checkbox-item">
                                     <input type="checkbox" checked id="backup-before-delete" name="backup_before_delete" value="1">
                                     <label for="backup-before-delete">
                                         <strong>Create Backup Before Deletion</strong>
-                                        <span class="deletepress-label-description">Backup files to a zip archive before removing</span>
+                                        <span class="deletebulk-label-description">Backup files to a zip archive before removing</span>
                                     </label>
                                 </div>
-                                <div class="deletepress-checkbox-item">
+                                <div class="deletebulk-checkbox-item">
                                     <input type="checkbox" id="exclude-featured-images" name="exclude_featured_images" value="1">
                                     <label for="exclude-featured-images">
                                         <strong>Exclude Featured Images</strong>
-                                        <span class="deletepress-label-description">Protect images used as post thumbnails</span>
+                                        <span class="deletebulk-label-description">Protect images used as post thumbnails</span>
                                     </label>
                                 </div>
-                                <div class="deletepress-checkbox-item">
+                                <div class="deletebulk-checkbox-item">
                                     <input type="checkbox" id="exclude-widget-media" name="exclude_widget_media" value="1">
                                     <label for="exclude-widget-media">
                                         <strong>Exclude Widget Media</strong>
-                                        <span class="deletepress-label-description">Protect files used in widgets and sidebars</span>
+                                        <span class="deletebulk-label-description">Protect files used in widgets and sidebars</span>
                                     </label>
                                 </div>
                             </div>
                         </div>
 
                         <!-- Scan Results -->
-                        <div class="deletepress-form-section">
+                        <div class="deletebulk-form-section">
                             <h3><span class="dashicons dashicons-search"></span> Scan & Preview</h3>
-                            <p class="deletepress-form-description">Scan your media library and preview files that will be affected.</p>
+                            <p class="deletebulk-form-description">Scan your media library and preview files that will be affected.</p>
 
-                            <div class="deletepress-scan-actions">
-                                <button type="button" class="deletepress-btn deletepress-btn-primary" id="scan-media">
+                            <div class="deletebulk-scan-actions">
+                                <button type="button" class="deletebulk-btn deletebulk-btn-primary" id="scan-media">
                                     <span class="dashicons dashicons-search"></span> Start Media Scan
                                 </button>
-                                <div class="deletepress-scan-progress" id="scan-progress" style="display: none;">
-                                    <div class="deletepress-progress-bar">
-                                        <div class="deletepress-progress-fill" style="width: 0%"></div>
+                                <div class="deletebulk-scan-progress" id="scan-progress" style="display: none;">
+                                    <div class="deletebulk-progress-bar">
+                                        <div class="deletebulk-progress-fill" style="width: 0%"></div>
                                     </div>
-                                    <span class="deletepress-progress-text">Scanning... 0%</span>
+                                    <span class="deletebulk-progress-text">Scanning... 0%</span>
                                 </div>
                             </div>
 
-                            <div class="deletepress-scan-results" id="scan-results" style="display: none;">
+                            <div class="deletebulk-scan-results" id="scan-results" style="display: none;">
                                 <!-- Scan results will be loaded here -->
                             </div>
                         </div>
 
                         <!-- Action Buttons -->
-                        <div class="deletepress-form-actions">
-                            <button type="button" class="deletepress-btn deletepress-btn-danger" id="cleanup-media" disabled>
+                        <div class="deletebulk-form-actions">
+                            <button type="button" class="deletebulk-btn deletebulk-btn-danger" id="cleanup-media" disabled>
                                 <span class="dashicons dashicons-trash"></span> Clean Selected Media
                             </button>
-                            <button type="button" class="deletepress-btn deletepress-btn-secondary" id="download-backup">
+                            <button type="button" class="deletebulk-btn deletebulk-btn-secondary" id="download-backup">
                                 <span class="dashicons dashicons-download"></span> Download Backup
                             </button>
-                            <button type="button" class="deletepress-btn deletepress-btn-secondary" id="export-media-list">
+                            <button type="button" class="deletebulk-btn deletebulk-btn-secondary" id="export-media-list">
                                 <span class="dashicons dashicons-media-spreadsheet"></span> Export Report
                             </button>
-                            <button type="button" class="deletepress-btn deletepress-btn-secondary" id="reset-media-filters">
+                            <button type="button" class="deletebulk-btn deletebulk-btn-secondary" id="reset-media-filters">
                                 <span class="dashicons dashicons-update"></span> Reset Filters
                             </button>
                         </div>
                     </form>
                 </div>
             `;
-            $('.deletepress-content-area').html(content);
+            $('.deletebulk-content-area').html(content);
 
             // Bind events for media cleanup
             this.bindMediaCleanupEvents();
@@ -1543,49 +1543,49 @@ jQuery(document).ready(function($) {
          */
         loadCommentCleanupContent: function() {
             const content = `
-                <div class="deletepress-section-card">
-                    <div class="deletepress-section-header">
+                <div class="deletebulk-section-card">
+                    <div class="deletebulk-section-header">
                         <h2><span class="dashicons dashicons-admin-comments"></span> Comment Management & Cleanup</h2>
                         <p>Efficiently manage, moderate, and clean up comments to improve site performance and user experience.</p>
                     </div>
 
                     <!-- Comment Stats -->
-                    <div class="deletepress-comment-stats">
-                        <div class="deletepress-comment-stat-card approved">
-                            <div class="deletepress-comment-icon">
+                    <div class="deletebulk-comment-stats">
+                        <div class="deletebulk-comment-stat-card approved">
+                            <div class="deletebulk-comment-icon">
                                 <span class="dashicons dashicons-yes-alt"></span>
                             </div>
-                            <div class="deletepress-comment-info">
+                            <div class="deletebulk-comment-info">
                                 <h4>Approved</h4>
                                 <span class="count">2,847</span>
                                 <span class="percentage">78%</span>
                             </div>
                         </div>
-                        <div class="deletepress-comment-stat-card spam">
-                            <div class="deletepress-comment-icon">
+                        <div class="deletebulk-comment-stat-card spam">
+                            <div class="deletebulk-comment-icon">
                                 <span class="dashicons dashicons-warning"></span>
                             </div>
-                            <div class="deletepress-comment-info">
+                            <div class="deletebulk-comment-info">
                                 <h4>Spam</h4>
                                 <span class="count">1,234</span>
                                 <span class="percentage">15%</span>
                             </div>
                         </div>
-                        <div class="deletepress-comment-stat-card pending">
-                            <div class="deletepress-comment-icon">
+                        <div class="deletebulk-comment-stat-card pending">
+                            <div class="deletebulk-comment-icon">
                                 <span class="dashicons dashicons-clock"></span>
                             </div>
-                            <div class="deletepress-comment-info">
+                            <div class="deletebulk-comment-info">
                                 <h4>Pending</h4>
                                 <span class="count">156</span>
                                 <span class="percentage">5%</span>
                             </div>
                         </div>
-                        <div class="deletepress-comment-stat-card trash">
-                            <div class="deletepress-comment-icon">
+                        <div class="deletebulk-comment-stat-card trash">
+                            <div class="deletebulk-comment-icon">
                                 <span class="dashicons dashicons-trash"></span>
                             </div>
-                            <div class="deletepress-comment-info">
+                            <div class="deletebulk-comment-info">
                                 <h4>Trash</h4>
                                 <span class="count">89</span>
                                 <span class="percentage">2%</span>
@@ -1593,78 +1593,78 @@ jQuery(document).ready(function($) {
                         </div>
                     </div>
 
-                    <div class="deletepress-form">
+                    <div class="deletebulk-form">
                         <!-- Cleanup Types -->
-                        <div class="deletepress-form-section">
+                        <div class="deletebulk-form-section">
                             <h3><span class="dashicons dashicons-admin-tools"></span> Cleanup Operations</h3>
-                            <p class="deletepress-form-description">Choose the type of comment cleanup you want to perform.</p>
+                            <p class="deletebulk-form-description">Choose the type of comment cleanup you want to perform.</p>
 
-                            <div class="deletepress-cleanup-types">
-                                <div class="deletepress-cleanup-type-card">
+                            <div class="deletebulk-cleanup-types">
+                                <div class="deletebulk-cleanup-type-card">
                                     <input type="radio" name="comment-cleanup-type" id="spam-comments" value="spam" checked>
                                     <label for="spam-comments">
-                                        <div class="deletepress-cleanup-icon spam">
+                                        <div class="deletebulk-cleanup-icon spam">
                                             <span class="dashicons dashicons-warning"></span>
                                         </div>
                                         <h4>Spam Comments</h4>
                                         <p>Remove all comments marked as spam</p>
-                                        <span class="deletepress-cleanup-count">1,234 spam comments</span>
+                                        <span class="deletebulk-cleanup-count">1,234 spam comments</span>
                                     </label>
                                 </div>
-                                <div class="deletepress-cleanup-type-card">
+                                <div class="deletebulk-cleanup-type-card">
                                     <input type="radio" name="comment-cleanup-type" id="trash-comments" value="trash">
                                     <label for="trash-comments">
-                                        <div class="deletepress-cleanup-icon trash">
+                                        <div class="deletebulk-cleanup-icon trash">
                                             <span class="dashicons dashicons-trash"></span>
                                         </div>
                                         <h4>Trashed Comments</h4>
                                         <p>Permanently delete comments in trash</p>
-                                        <span class="deletepress-cleanup-count">89 trashed comments</span>
+                                        <span class="deletebulk-cleanup-count">89 trashed comments</span>
                                     </label>
                                 </div>
-                                <div class="deletepress-cleanup-type-card">
+                                <div class="deletebulk-cleanup-type-card">
                                     <input type="radio" name="comment-cleanup-type" id="old-pending" value="old-pending">
                                     <label for="old-pending">
-                                        <div class="deletepress-cleanup-icon pending">
+                                        <div class="deletebulk-cleanup-icon pending">
                                             <span class="dashicons dashicons-clock"></span>
                                         </div>
                                         <h4>Old Pending</h4>
                                         <p>Remove old pending comments (30+ days)</p>
-                                        <span class="deletepress-cleanup-count">67 old pending</span>
+                                        <span class="deletebulk-cleanup-count">67 old pending</span>
                                     </label>
                                 </div>
-                                <div class="deletepress-cleanup-type-card">
+                                <div class="deletebulk-cleanup-type-card">
                                     <input type="radio" name="comment-cleanup-type" id="duplicate-comments" value="duplicate">
                                     <label for="duplicate-comments">
-                                        <div class="deletepress-cleanup-icon duplicate">
+                                        <div class="deletebulk-cleanup-icon duplicate">
                                             <span class="dashicons dashicons-admin-page"></span>
                                         </div>
                                         <h4>Duplicate Comments</h4>
                                         <p>Find and remove duplicate comment content</p>
-                                        <span class="deletepress-cleanup-count">23 duplicates found</span>
+                                        <span class="deletebulk-cleanup-count">23 duplicates found</span>
                                     </label>
                                 </div>
                             </div>
                         </div>
 
                         <!-- Advanced Filters -->
-                        <div class="deletepress-form-section">
+                        <div class="deletebulk-form-section">
                             <h3><span class="dashicons dashicons-filter"></span> Advanced Filters</h3>
-                            <p class="deletepress-form-description">Apply additional filters to target specific comments.</p>
+                            <p class="deletebulk-form-description">Apply additional filters to target specific comments.</p>
 
-                            <div class="deletepress-form-row">
-                                <div class="deletepress-form-group">
+                            <div class="deletebulk-form-row">
+                                <div class="deletebulk-form-group">
                                     <label for="comment-author-filter">Author Filter</label>
-                                    <select id="comment-author-filter" class="deletepress-form-control">
+                                    <select id="comment-author-filter" class="deletebulk-form-control">
                                         <option value="all">All Authors</option>
                                         <option value="anonymous">Anonymous Only</option>
                                         <option value="registered">Registered Users Only</option>
                                         <option value="specific">Specific Author</option>
                                     </select>
                                 </div>
-                                <div class="deletepress-form-group">
+                                <div class="deletebulk-form-group">
                                     <label for="comment-length">Comment Length</label>
-                                    <select id="comment-length" class="deletepress-form-control">
+                                    <select id="comment-length" class="deletebulk-form-control">
                                         <option value="any">Any Length</option>
                                         <option value="empty">Empty Comments</option>
                                         <option value="short">Short (< 10 words)</option>
@@ -1674,10 +1674,10 @@ jQuery(document).ready(function($) {
                                 </div>
                             </div>
 
-                            <div class="deletepress-form-row">
-                                <div class="deletepress-form-group">
+                            <div class="deletebulk-form-row">
+                                <div class="deletebulk-form-group">
                                     <label for="comment-date-range">Date Range</label>
-                                    <select id="comment-date-range" class="deletepress-form-control">
+                                    <select id="comment-date-range" class="deletebulk-form-control">
                                         <option value="all">All Time</option>
                                         <option value="last_week">Last Week</option>
                                         <option value="last_month">Last Month</option>
@@ -1688,9 +1688,9 @@ jQuery(document).ready(function($) {
                                         <option value="custom">Custom Range</option>
                                     </select>
                                 </div>
-                                <div class="deletepress-form-group">
+                                <div class="deletebulk-form-group">
                                     <label for="comment-post-status">Post Status</label>
-                                    <select id="comment-post-status" class="deletepress-form-control">
+                                    <select id="comment-post-status" class="deletebulk-form-control">
                                         <option value="any">Any Post Status</option>
                                         <option value="published">Published Posts Only</option>
                                         <option value="draft">Draft Posts Only</option>
@@ -1699,70 +1699,70 @@ jQuery(document).ready(function($) {
                                 </div>
                             </div>
 
-                            <div class="deletepress-form-row" id="custom-comment-date-range" style="display: none;">
-                                <div class="deletepress-form-group">
+                            <div class="deletebulk-form-row" id="custom-comment-date-range" style="display: none;">
+                                <div class="deletebulk-form-group">
                                     <label for="comment-date-from">From Date</label>
-                                    <input type="date" id="comment-date-from" class="deletepress-form-control">
+                                    <input type="date" id="comment-date-from" class="deletebulk-form-control">
                                 </div>
-                                <div class="deletepress-form-group">
+                                <div class="deletebulk-form-group">
                                     <label for="comment-date-to">To Date</label>
-                                    <input type="date" id="comment-date-to" class="deletepress-form-control">
+                                    <input type="date" id="comment-date-to" class="deletebulk-form-control">
                                 </div>
                             </div>
                         </div>
 
                         <!-- Spam Detection -->
-                        <div class="deletepress-form-section">
+                        <div class="deletebulk-form-section">
                             <h3><span class="dashicons dashicons-shield"></span> Spam Detection</h3>
-                            <p class="deletepress-form-description">Use advanced patterns to identify and remove spam comments.</p>
+                            <p class="deletebulk-form-description">Use advanced patterns to identify and remove spam comments.</p>
 
-                            <div class="deletepress-checkbox-group">
-                                <div class="deletepress-checkbox-item">
+                            <div class="deletebulk-checkbox-group">
+                                <div class="deletebulk-checkbox-item">
                                     <input type="checkbox" id="detect-links">
                                     <label for="detect-links">
                                         <strong>Comments with Multiple Links</strong>
-                                        <span class="deletepress-label-description">Flag comments with 3+ external links</span>
+                                        <span class="deletebulk-label-description">Flag comments with 3+ external links</span>
                                     </label>
                                 </div>
-                                <div class="deletepress-checkbox-item">
+                                <div class="deletebulk-checkbox-item">
                                     <input type="checkbox" id="detect-keywords">
                                     <label for="detect-keywords">
                                         <strong>Spam Keywords</strong>
-                                        <span class="deletepress-label-description">Use common spam keyword patterns</span>
+                                        <span class="deletebulk-label-description">Use common spam keyword patterns</span>
                                     </label>
                                 </div>
-                                <div class="deletepress-checkbox-item">
+                                <div class="deletebulk-checkbox-item">
                                     <input type="checkbox" id="detect-foreign">
                                     <label for="detect-foreign">
                                         <strong>Foreign Language Spam</strong>
-                                        <span class="deletepress-label-description">Detect comments in unexpected languages</span>
+                                        <span class="deletebulk-label-description">Detect comments in unexpected languages</span>
                                     </label>
                                 </div>
-                                <div class="deletepress-checkbox-item">
+                                <div class="deletebulk-checkbox-item">
                                     <input type="checkbox" id="detect-short">
                                     <label for="detect-short">
                                         <strong>Very Short Comments</strong>
-                                        <span class="deletepress-label-description">Flag comments with less than 3 words</span>
+                                        <span class="deletebulk-label-description">Flag comments with less than 3 words</span>
                                     </label>
                                 </div>
                             </div>
 
-                            <div class="deletepress-form-group">
+                            <div class="deletebulk-form-group">
                                 <label for="custom-keywords">Custom Spam Keywords</label>
-                                <textarea id="custom-keywords" class="deletepress-form-control" rows="3" placeholder="Enter keywords separated by commas (e.g., casino, viagra, cheap)"></textarea>
+                                <textarea id="custom-keywords" class="deletebulk-form-control" rows="3" placeholder="Enter keywords separated by commas (e.g., casino, viagra, cheap)"></textarea>
                                 <small>Comments containing these keywords will be flagged as spam</small>
                             </div>
                         </div>
 
                         <!-- Bulk Actions -->
-                        <div class="deletepress-form-section">
+                        <div class="deletebulk-form-section">
                             <h3><span class="dashicons dashicons-admin-settings"></span> Bulk Actions</h3>
-                            <p class="deletepress-form-description">Configure bulk comment management options.</p>
+                            <p class="deletebulk-form-description">Configure bulk comment management options.</p>
 
-                            <div class="deletepress-form-row">
-                                <div class="deletepress-form-group">
+                            <div class="deletebulk-form-row">
+                                <div class="deletebulk-form-group">
                                     <label for="batch-size">Batch Size</label>
-                                    <select id="batch-size" class="deletepress-form-control">
+                                    <select id="batch-size" class="deletebulk-form-control">
                                         <option value="50">50 comments</option>
                                         <option value="100" selected>100 comments</option>
                                         <option value="250">250 comments</option>
@@ -1770,74 +1770,74 @@ jQuery(document).ready(function($) {
                                         <option value="1000">1000 comments</option>
                                     </select>
                                 </div>
-                                <div class="deletepress-form-group">
+                                <div class="deletebulk-form-group">
                                     <label for="deletion-method-comments">Deletion Method</label>
-                                    <select id="deletion-method-comments" class="deletepress-form-control">
+                                    <select id="deletion-method-comments" class="deletebulk-form-control">
                                         <option value="trash">Move to Trash</option>
                                         <option value="permanent">Permanent Delete</option>
                                     </select>
                                 </div>
                             </div>
 
-                            <div class="deletepress-checkbox-group">
-                                <div class="deletepress-checkbox-item">
+                            <div class="deletebulk-checkbox-group">
+                                <div class="deletebulk-checkbox-item">
                                     <input type="checkbox" checked id="delete-comment-meta">
                                     <label for="delete-comment-meta">
                                         <strong>Delete Comment Metadata</strong>
-                                        <span class="deletepress-label-description">Remove associated comment meta data</span>
+                                        <span class="deletebulk-label-description">Remove associated comment meta data</span>
                                     </label>
                                 </div>
-                                <div class="deletepress-checkbox-item">
+                                <div class="deletebulk-checkbox-item">
                                     <input type="checkbox" id="update-comment-counts">
                                     <label for="update-comment-counts">
                                         <strong>Update Comment Counts</strong>
-                                        <span class="deletepress-label-description">Recalculate post comment counts after deletion</span>
+                                        <span class="deletebulk-label-description">Recalculate post comment counts after deletion</span>
                                     </label>
                                 </div>
                             </div>
                         </div>
 
                         <!-- Analysis & Preview -->
-                        <div class="deletepress-form-section">
+                        <div class="deletebulk-form-section">
                             <h3><span class="dashicons dashicons-analytics"></span> Analysis & Preview</h3>
-                            <p class="deletepress-form-description">Analyze comments and preview what will be affected.</p>
+                            <p class="deletebulk-form-description">Analyze comments and preview what will be affected.</p>
 
-                            <div class="deletepress-analysis-actions">
-                                <button type="button" class="deletepress-btn deletepress-btn-primary" id="analyze-comments">
+                            <div class="deletebulk-analysis-actions">
+                                <button type="button" class="deletebulk-btn deletebulk-btn-primary" id="analyze-comments">
                                     <span class="dashicons dashicons-search"></span> Analyze Comments
                                 </button>
-                                <button type="button" class="deletepress-btn deletepress-btn-secondary" id="preview-comment-cleanup">
+                                <button type="button" class="deletebulk-btn deletebulk-btn-secondary" id="preview-comment-cleanup">
                                     <span class="dashicons dashicons-visibility"></span> Preview Cleanup
                                 </button>
-                                <div class="deletepress-analysis-count" id="analysis-count" style="display: none;">
-                                    <span class="deletepress-count-badge">0</span> comments will be affected
+                                <div class="deletebulk-analysis-count" id="analysis-count" style="display: none;">
+                                    <span class="deletebulk-count-badge">0</span> comments will be affected
                                 </div>
                             </div>
 
-                            <div class="deletepress-analysis-results" id="analysis-results" style="display: none;">
+                            <div class="deletebulk-analysis-results" id="analysis-results" style="display: none;">
                                 <!-- Analysis results will be loaded here -->
                             </div>
                         </div>
 
                         <!-- Action Buttons -->
-                        <div class="deletepress-form-actions">
-                            <button type="button" class="deletepress-btn deletepress-btn-danger" id="cleanup-comments" disabled>
+                        <div class="deletebulk-form-actions">
+                            <button type="button" class="deletebulk-btn deletebulk-btn-danger" id="cleanup-comments" disabled>
                                 <span class="dashicons dashicons-trash"></span> Clean Selected Comments
                             </button>
-                            <button type="button" class="deletepress-btn deletepress-btn-secondary" id="moderate-comments">
+                            <button type="button" class="deletebulk-btn deletebulk-btn-secondary" id="moderate-comments">
                                 <span class="dashicons dashicons-admin-comments"></span> Bulk Moderate
                             </button>
-                            <button type="button" class="deletepress-btn deletepress-btn-secondary" id="export-comment-list">
+                            <button type="button" class="deletebulk-btn deletebulk-btn-secondary" id="export-comment-list">
                                 <span class="dashicons dashicons-media-spreadsheet"></span> Export Report
                             </button>
-                            <button type="button" class="deletepress-btn deletepress-btn-secondary" id="reset-comment-filters">
+                            <button type="button" class="deletebulk-btn deletebulk-btn-secondary" id="reset-comment-filters">
                                 <span class="dashicons dashicons-update"></span> Reset Filters
                             </button>
                         </div>
                     </div>
                 </div>
             `;
-            $('.deletepress-content-area').html(content);
+            $('.deletebulk-content-area').html(content);
 
             // Bind events for comment cleanup
             this.bindCommentCleanupEvents();
@@ -1848,49 +1848,49 @@ jQuery(document).ready(function($) {
          */
         loadReportsContent: function() {
             const content = `
-                <div class="deletepress-section-card">
-                    <div class="deletepress-section-header">
+                <div class="deletebulk-section-card">
+                    <div class="deletebulk-section-header">
                         <h2><span class="dashicons dashicons-chart-bar"></span> Deletion Reports & Analytics</h2>
                         <p>Comprehensive reports and analytics of your deletion activities, storage optimization, and site cleanup performance.</p>
                     </div>
 
                     <!-- Report Summary Cards -->
-                    <div class="deletepress-report-summary">
-                        <div class="deletepress-summary-card total">
-                            <div class="deletepress-summary-icon">
+                    <div class="deletebulk-report-summary">
+                        <div class="deletebulk-summary-card total">
+                            <div class="deletebulk-summary-icon">
                                 <span class="dashicons dashicons-trash"></span>
                             </div>
-                            <div class="deletepress-summary-content">
+                            <div class="deletebulk-summary-content">
                                 <h3>Total Deletions</h3>
                                 <span class="summary-number">3,847</span>
                                 <span class="summary-change positive">+234 this month</span>
                             </div>
                         </div>
-                        <div class="deletepress-summary-card storage">
-                            <div class="deletepress-summary-icon">
+                        <div class="deletebulk-summary-card storage">
+                            <div class="deletebulk-summary-icon">
                                 <span class="dashicons dashicons-database"></span>
                             </div>
-                            <div class="deletepress-summary-content">
+                            <div class="deletebulk-summary-content">
                                 <h3>Storage Saved</h3>
                                 <span class="summary-number">4.7 GB</span>
                                 <span class="summary-change positive">+890 MB this month</span>
                             </div>
                         </div>
-                        <div class="deletepress-summary-card performance">
-                            <div class="deletepress-summary-icon">
+                        <div class="deletebulk-summary-card performance">
+                            <div class="deletebulk-summary-icon">
                                 <span class="dashicons dashicons-performance"></span>
                             </div>
-                            <div class="deletepress-summary-content">
+                            <div class="deletebulk-summary-content">
                                 <h3>Performance Gain</h3>
                                 <span class="summary-number">23%</span>
                                 <span class="summary-change positive">+5% this month</span>
                             </div>
                         </div>
-                        <div class="deletepress-summary-card operations">
-                            <div class="deletepress-summary-icon">
+                        <div class="deletebulk-summary-card operations">
+                            <div class="deletebulk-summary-icon">
                                 <span class="dashicons dashicons-admin-tools"></span>
                             </div>
-                            <div class="deletepress-summary-content">
+                            <div class="deletebulk-summary-content">
                                 <h3>Operations</h3>
                                 <span class="summary-number">89</span>
                                 <span class="summary-change">12 this month</span>
@@ -1899,10 +1899,10 @@ jQuery(document).ready(function($) {
                     </div>
 
                     <!-- Report Filters -->
-                    <div class="deletepress-report-filters">
-                        <div class="deletepress-filter-group">
+                    <div class="deletebulk-report-filters">
+                        <div class="deletebulk-filter-group">
                             <label for="report-period">Time Period</label>
-                            <select id="report-period" class="deletepress-form-control">
+                            <select id="report-period" class="deletebulk-form-control">
                                 <option value="last_7_days">Last 7 Days</option>
                                 <option value="last_30_days" selected>Last 30 Days</option>
                                 <option value="last_3_months">Last 3 Months</option>
@@ -1912,9 +1912,9 @@ jQuery(document).ready(function($) {
                                 <option value="custom">Custom Range</option>
                             </select>
                         </div>
-                        <div class="deletepress-filter-group">
+                        <div class="deletebulk-filter-group">
                             <label for="report-type">Report Type</label>
-                            <select id="report-type" class="deletepress-form-control">
+                            <select id="report-type" class="deletebulk-form-control">
                                 <option value="all">All Activities</option>
                                 <option value="posts">Posts Only</option>
                                 <option value="pages">Pages Only</option>
@@ -1922,52 +1922,52 @@ jQuery(document).ready(function($) {
                                 <option value="comments">Comments Only</option>
                             </select>
                         </div>
-                        <div class="deletepress-filter-group">
+                        <div class="deletebulk-filter-group">
                             <label for="report-format">Export Format</label>
-                            <select id="report-format" class="deletepress-form-control">
+                            <select id="report-format" class="deletebulk-form-control">
                                 <option value="html">HTML Report</option>
                                 <option value="pdf">PDF Report</option>
                                 <option value="csv">CSV Data</option>
                                 <option value="json">JSON Data</option>
                             </select>
                         </div>
-                        <div class="deletepress-filter-actions">
-                            <button type="button" class="deletepress-btn deletepress-btn-primary" id="generate-report">
+                        <div class="deletebulk-filter-actions">
+                            <button type="button" class="deletebulk-btn deletebulk-btn-primary" id="generate-report">
                                 <span class="dashicons dashicons-chart-bar"></span> Generate Report
                             </button>
-                            <button type="button" class="deletepress-btn deletepress-btn-secondary" id="export-report">
+                            <button type="button" class="deletebulk-btn deletebulk-btn-secondary" id="export-report">
                                 <span class="dashicons dashicons-download"></span> Export
                             </button>
                         </div>
                     </div>
 
                     <!-- Detailed Statistics -->
-                    <div class="deletepress-detailed-stats">
-                        <div class="deletepress-stat-section">
+                    <div class="deletebulk-detailed-stats">
+                        <div class="deletebulk-stat-section">
                             <h3><span class="dashicons dashicons-admin-post"></span> Content Deletion Breakdown</h3>
-                            <div class="deletepress-stat-grid">
-                                <div class="deletepress-stat-item">
+                            <div class="deletebulk-stat-grid">
+                                <div class="deletebulk-stat-item">
                                     <span class="stat-label">Posts Deleted</span>
                                     <span class="stat-value">1,247</span>
                                     <span class="stat-bar">
                                         <span class="stat-fill" style="width: 65%"></span>
                                     </span>
                                 </div>
-                                <div class="deletepress-stat-item">
+                                <div class="deletebulk-stat-item">
                                     <span class="stat-label">Pages Deleted</span>
                                     <span class="stat-value">89</span>
                                     <span class="stat-bar">
                                         <span class="stat-fill" style="width: 15%"></span>
                                     </span>
                                 </div>
-                                <div class="deletepress-stat-item">
+                                <div class="deletebulk-stat-item">
                                     <span class="stat-label">Media Files</span>
                                     <span class="stat-value">2,156</span>
                                     <span class="stat-bar">
                                         <span class="stat-fill" style="width: 85%"></span>
                                     </span>
                                 </div>
-                                <div class="deletepress-stat-item">
+                                <div class="deletebulk-stat-item">
                                     <span class="stat-label">Comments</span>
                                     <span class="stat-value">355</span>
                                     <span class="stat-bar">
@@ -1977,10 +1977,10 @@ jQuery(document).ready(function($) {
                             </div>
                         </div>
 
-                        <div class="deletepress-stat-section">
+                        <div class="deletebulk-stat-section">
                             <h3><span class="dashicons dashicons-database"></span> Storage Optimization</h3>
-                            <div class="deletepress-storage-breakdown">
-                                <div class="deletepress-storage-item">
+                            <div class="deletebulk-storage-breakdown">
+                                <div class="deletebulk-storage-item">
                                     <div class="storage-type">
                                         <span class="dashicons dashicons-format-image"></span>
                                         <span>Images</span>
@@ -1988,7 +1988,7 @@ jQuery(document).ready(function($) {
                                     <div class="storage-amount">2.1 GB</div>
                                     <div class="storage-percentage">45%</div>
                                 </div>
-                                <div class="deletepress-storage-item">
+                                <div class="deletebulk-storage-item">
                                     <div class="storage-type">
                                         <span class="dashicons dashicons-format-video"></span>
                                         <span>Videos</span>
@@ -1996,7 +1996,7 @@ jQuery(document).ready(function($) {
                                     <div class="storage-amount">1.8 GB</div>
                                     <div class="storage-percentage">38%</div>
                                 </div>
-                                <div class="deletepress-storage-item">
+                                <div class="deletebulk-storage-item">
                                     <div class="storage-type">
                                         <span class="dashicons dashicons-media-document"></span>
                                         <span>Documents</span>
@@ -2004,7 +2004,7 @@ jQuery(document).ready(function($) {
                                     <div class="storage-amount">456 MB</div>
                                     <div class="storage-percentage">10%</div>
                                 </div>
-                                <div class="deletepress-storage-item">
+                                <div class="deletebulk-storage-item">
                                     <div class="storage-type">
                                         <span class="dashicons dashicons-database"></span>
                                         <span>Database</span>
@@ -2017,10 +2017,10 @@ jQuery(document).ready(function($) {
                     </div>
 
                     <!-- Recent Activity Timeline -->
-                    <div class="deletepress-activity-timeline">
+                    <div class="deletebulk-activity-timeline">
                         <h3><span class="dashicons dashicons-clock"></span> Recent Deletion Activity</h3>
-                        <div class="deletepress-timeline">
-                            <div class="deletepress-timeline-item">
+                        <div class="deletebulk-timeline">
+                            <div class="deletebulk-timeline-item">
                                 <div class="timeline-marker posts"></div>
                                 <div class="timeline-content">
                                     <div class="timeline-header">
@@ -2033,7 +2033,7 @@ jQuery(document).ready(function($) {
                                     </div>
                                 </div>
                             </div>
-                            <div class="deletepress-timeline-item">
+                            <div class="deletebulk-timeline-item">
                                 <div class="timeline-marker media"></div>
                                 <div class="timeline-content">
                                     <div class="timeline-header">
@@ -2046,7 +2046,7 @@ jQuery(document).ready(function($) {
                                     </div>
                                 </div>
                             </div>
-                            <div class="deletepress-timeline-item">
+                            <div class="deletebulk-timeline-item">
                                 <div class="timeline-marker comments"></div>
                                 <div class="timeline-content">
                                     <div class="timeline-header">
@@ -2059,7 +2059,7 @@ jQuery(document).ready(function($) {
                                     </div>
                                 </div>
                             </div>
-                            <div class="deletepress-timeline-item">
+                            <div class="deletebulk-timeline-item">
                                 <div class="timeline-marker pages"></div>
                                 <div class="timeline-content">
                                     <div class="timeline-header">
@@ -2073,21 +2073,21 @@ jQuery(document).ready(function($) {
                                 </div>
                             </div>
                         </div>
-                        <div class="deletepress-timeline-actions">
-                            <button type="button" class="deletepress-btn deletepress-btn-secondary" id="load-more-activity">
+                        <div class="deletebulk-timeline-actions">
+                            <button type="button" class="deletebulk-btn deletebulk-btn-secondary" id="load-more-activity">
                                 <span class="dashicons dashicons-arrow-down"></span> Load More Activity
                             </button>
-                            <button type="button" class="deletepress-btn deletepress-btn-secondary" id="clear-activity-log">
+                            <button type="button" class="deletebulk-btn deletebulk-btn-secondary" id="clear-activity-log">
                                 <span class="dashicons dashicons-dismiss"></span> Clear Activity Log
                             </button>
                         </div>
                     </div>
 
                     <!-- Performance Metrics -->
-                    <div class="deletepress-performance-metrics">
+                    <div class="deletebulk-performance-metrics">
                         <h3><span class="dashicons dashicons-performance"></span> Performance Impact</h3>
-                        <div class="deletepress-metrics-grid">
-                            <div class="deletepress-metric-card">
+                        <div class="deletebulk-metrics-grid">
+                            <div class="deletebulk-metric-card">
                                 <div class="metric-icon">
                                     <span class="dashicons dashicons-clock"></span>
                                 </div>
@@ -2097,7 +2097,7 @@ jQuery(document).ready(function($) {
                                     <span class="metric-improvement">23% faster</span>
                                 </div>
                             </div>
-                            <div class="deletepress-metric-card">
+                            <div class="deletebulk-metric-card">
                                 <div class="metric-icon">
                                     <span class="dashicons dashicons-database"></span>
                                 </div>
@@ -2107,7 +2107,7 @@ jQuery(document).ready(function($) {
                                     <span class="metric-improvement">15% smaller</span>
                                 </div>
                             </div>
-                            <div class="deletepress-metric-card">
+                            <div class="deletebulk-metric-card">
                                 <div class="metric-icon">
                                     <span class="dashicons dashicons-backup"></span>
                                 </div>
@@ -2117,7 +2117,7 @@ jQuery(document).ready(function($) {
                                     <span class="metric-improvement">35% smaller</span>
                                 </div>
                             </div>
-                            <div class="deletepress-metric-card">
+                            <div class="deletebulk-metric-card">
                                 <div class="metric-icon">
                                     <span class="dashicons dashicons-admin-tools"></span>
                                 </div>
@@ -2131,23 +2131,23 @@ jQuery(document).ready(function($) {
                     </div>
 
                     <!-- Action Buttons -->
-                    <div class="deletepress-form-actions">
-                        <button type="button" class="deletepress-btn deletepress-btn-primary" id="schedule-report">
+                    <div class="deletebulk-form-actions">
+                        <button type="button" class="deletebulk-btn deletebulk-btn-primary" id="schedule-report">
                             <span class="dashicons dashicons-calendar-alt"></span> Schedule Reports
                         </button>
-                        <button type="button" class="deletepress-btn deletepress-btn-secondary" id="email-report">
+                        <button type="button" class="deletebulk-btn deletebulk-btn-secondary" id="email-report">
                             <span class="dashicons dashicons-email"></span> Email Report
                         </button>
-                        <button type="button" class="deletepress-btn deletepress-btn-secondary" id="print-report">
+                        <button type="button" class="deletebulk-btn deletebulk-btn-secondary" id="print-report">
                             <span class="dashicons dashicons-printer"></span> Print Report
                         </button>
-                        <button type="button" class="deletepress-btn deletepress-btn-secondary" id="reset-statistics">
+                        <button type="button" class="deletebulk-btn deletebulk-btn-secondary" id="reset-statistics">
                             <span class="dashicons dashicons-update"></span> Reset Statistics
                         </button>
                     </div>
                 </div>
             `;
-            $('.deletepress-content-area').html(content);
+            $('.deletebulk-content-area').html(content);
 
             // Bind events for reports
             this.bindReportsEvents();
@@ -2158,36 +2158,36 @@ jQuery(document).ready(function($) {
          */
         loadSettingsContent: function() {
             const content = `
-                <div class="deletepress-section-card">
-                    <div class="deletepress-section-header">
+                <div class="deletebulk-section-card">
+                    <div class="deletebulk-section-header">
                         <h2>Settings</h2>
                         <p>Configure DeletePress settings and preferences.</p>
                     </div>
-                    <div class="deletepress-form">
-                        <div class="deletepress-checkbox-group">
-                            <div class="deletepress-checkbox-item">
+                    <div class="deletebulk-form">
+                        <div class="deletebulk-checkbox-group">
+                            <div class="deletebulk-checkbox-item">
                                 <input type="checkbox" checked id="require-confirmation">
                                 <label for="require-confirmation">Require Confirmation - Show confirmation dialog before deleting items</label>
                             </div>
-                            <div class="deletepress-checkbox-item">
+                            <div class="deletebulk-checkbox-item">
                                 <input type="checkbox" id="backup-before-delete">
                                 <label for="backup-before-delete">Backup Before Delete - Create backup before performing bulk deletions</label>
                             </div>
                         </div>
-                        <div class="deletepress-form-group">
+                        <div class="deletebulk-form-group">
                             <label for="deletion-limit">Deletion Limit</label>
-                            <input type="number" value="100" id="deletion-limit" class="deletepress-form-control" style="width: 150px;">
+                            <input type="number" value="100" id="deletion-limit" class="deletebulk-form-control" style="width: 150px;">
                             <small style="color: #64748b; font-size: 12px; margin-top: 4px; display: block;">Maximum items to delete in one operation</small>
                         </div>
-                        <div class="deletepress-form-actions">
-                            <button class="deletepress-btn deletepress-btn-primary" id="save-settings-btn">
+                        <div class="deletebulk-form-actions">
+                            <button class="deletebulk-btn deletebulk-btn-primary" id="save-settings-btn">
                                 Save Settings
                             </button>
                         </div>
                     </div>
                 </div>
             `;
-            $('.deletepress-content-area').html(content);
+            $('.deletebulk-content-area').html(content);
 
             // Load existing settings
             this.loadExistingSettings();
@@ -2201,17 +2201,17 @@ jQuery(document).ready(function($) {
          */
         loadExistingSettings: function() {
             // Check if AJAX variables are available
-            if (typeof DELETEPRESS === 'undefined') {
-                console.error('DELETEPRESS AJAX object not available for loadExistingSettings');
+            if (typeof DELETEBULK === 'undefined') {
+                console.error('DELETEBULK AJAX object not available for loadExistingSettings');
                 return;
             }
 
             $.ajax({
-                url: DELETEPRESS.ajaxurl,
+                url: DELETEBULK.ajaxurl,
                 type: 'POST',
                 data: {
-                    action: 'deletepress_get_settings',
-                    _wpnonce: DELETEPRESS._wpnonce
+                    action: 'deletebulk_get_settings',
+                    _wpnonce: DELETEBULK._wpnonce
                 },
                 success: function(response) {
                     if (response.success && response.data) {
@@ -2235,7 +2235,7 @@ jQuery(document).ready(function($) {
         bindSettingsEvents: function() {
             // Save settings button
             $('#save-settings-btn').on('click', function() {
-                DeletePressDashboard.saveSettings();
+                DeleteBulkDashboard.saveSettings();
             });
         },
 
@@ -2244,9 +2244,9 @@ jQuery(document).ready(function($) {
          */
         saveSettings: function() {
             // Check if AJAX variables are available
-            if (typeof DELETEPRESS === 'undefined') {
-                console.error('DELETEPRESS AJAX object not available for saveSettings');
-                DeletePressDashboard.showModal({
+            if (typeof DELETEBULK === 'undefined') {
+                console.error('DELETEBULK AJAX object not available for saveSettings');
+                DeleteBulkDashboard.showModal({
                     type: 'error',
                     title: 'Settings Save Failed',
                     message: 'AJAX configuration missing. Please refresh the page and try again.',
@@ -2270,18 +2270,18 @@ jQuery(document).ready(function($) {
 
             // Save settings via AJAX
             $.ajax({
-                url: DELETEPRESS.ajaxurl,
+                url: DELETEBULK.ajaxurl,
                 type: 'POST',
                 data: {
-                    action: 'deletepress_save_settings',
+                    action: 'deletebulk_save_settings',
                     settings: settings,
-                    _wpnonce: DELETEPRESS._wpnonce
+                    _wpnonce: DELETEBULK._wpnonce
                 },
                 success: function(response) {
                     $btn.prop('disabled', false).text(originalText);
 
                     if (response.success) {
-                        DeletePressDashboard.showModal({
+                        DeleteBulkDashboard.showModal({
                             type: 'success',
                             title: 'Settings Saved',
                             message: 'Your settings have been saved successfully.',
@@ -2294,7 +2294,7 @@ jQuery(document).ready(function($) {
                             showCancel: false
                         });
                     } else {
-                        DeletePressDashboard.showModal({
+                        DeleteBulkDashboard.showModal({
                             type: 'error',
                             title: 'Settings Save Failed',
                             message: response.data.message || 'Failed to save settings.',
@@ -2306,7 +2306,7 @@ jQuery(document).ready(function($) {
                 error: function() {
                     $btn.prop('disabled', false).text(originalText);
 
-                    DeletePressDashboard.showModal({
+                    DeleteBulkDashboard.showModal({
                         type: 'error',
                         title: 'Connection Error',
                         message: 'Failed to connect to server. Please try again.',
@@ -2330,60 +2330,60 @@ jQuery(document).ready(function($) {
          */
         loadHelpCenterContent: function() {
             const content = `
-                <div class="deletepress-section-card">
-                    <div class="deletepress-section-header">
+                <div class="deletebulk-section-card">
+                    <div class="deletebulk-section-header">
                         <h2><span class="dashicons dashicons-sos"></span> Help Center</h2>
                         <p>Get help with DeletePress features, troubleshooting, and best practices.</p>
                     </div>
 
                     <!-- Quick Help Section -->
-                    <div class="deletepress-help-section">
+                    <div class="deletebulk-help-section">
                         <h3><span class="dashicons dashicons-lightbulb"></span> Quick Start Guide</h3>
-                        <div class="deletepress-help-grid">
-                            <div class="deletepress-help-card">
+                        <div class="deletebulk-help-grid">
+                            <div class="deletebulk-help-card">
                                 <div class="help-icon">
                                     <span class="dashicons dashicons-admin-post"></span>
                                 </div>
                                 <h4>Bulk Delete Posts</h4>
                                 <p>Learn how to safely delete multiple posts using advanced filters and criteria.</p>
-                                <a href="#bulk-posts" class="deletepress-help-link">Go to Bulk Posts →</a>
+                                <a href="#bulk-posts" class="deletebulk-help-link">Go to Bulk Posts →</a>
                             </div>
-                            <div class="deletepress-help-card">
+                            <div class="deletebulk-help-card">
                                 <div class="help-icon">
                                     <span class="dashicons dashicons-admin-media"></span>
                                 </div>
                                 <h4>Media Cleanup</h4>
                                 <p>Clean up unused, duplicate, or broken media files to optimize your site.</p>
-                                <a href="#media-cleanup" class="deletepress-help-link">Go to Media Cleanup →</a>
+                                <a href="#media-cleanup" class="deletebulk-help-link">Go to Media Cleanup →</a>
                             </div>
-                            <div class="deletepress-help-card">
+                            <div class="deletebulk-help-card">
                                 <div class="help-icon">
                                     <span class="dashicons dashicons-admin-comments"></span>
                                 </div>
                                 <h4>Comment Management</h4>
                                 <p>Remove spam comments and manage comment cleanup efficiently.</p>
-                                <a href="#comment-cleanup" class="deletepress-help-link">Go to Comments →</a>
+                                <a href="#comment-cleanup" class="deletebulk-help-link">Go to Comments →</a>
                             </div>
                         </div>
                     </div>
 
                     <!-- FAQ Section -->
-                    <div class="deletepress-help-section">
+                    <div class="deletebulk-help-section">
                         <h3><span class="dashicons dashicons-editor-help"></span> Frequently Asked Questions</h3>
-                        <div class="deletepress-faq-list">
-                            <div class="deletepress-faq-item">
+                        <div class="deletebulk-faq-list">
+                            <div class="deletebulk-faq-item">
                                 <h4>Is it safe to use DeletePress?</h4>
                                 <p>Yes! DeletePress includes multiple safety features including confirmation dialogs, preview functionality, and backup recommendations before performing any deletions.</p>
                             </div>
-                            <div class="deletepress-faq-item">
+                            <div class="deletebulk-faq-item">
                                 <h4>Can I recover deleted content?</h4>
                                 <p>Deleted content goes to WordPress trash first (when possible). For permanent deletions, we recommend creating backups before using bulk operations.</p>
                             </div>
-                            <div class="deletepress-faq-item">
+                            <div class="deletebulk-faq-item">
                                 <h4>How do I backup my site before cleanup?</h4>
                                 <p>We recommend using a backup plugin like UpdraftPlus or BackWPup before performing large cleanup operations. You can also enable the backup option in Settings.</p>
                             </div>
-                            <div class="deletepress-faq-item">
+                            <div class="deletebulk-faq-item">
                                 <h4>What happens to media files when posts are deleted?</h4>
                                 <p>Media files attached to deleted posts become "unused" and can be cleaned up separately using the Media Cleanup feature.</p>
                             </div>
@@ -2391,18 +2391,18 @@ jQuery(document).ready(function($) {
                     </div>
 
                     <!-- Troubleshooting Section -->
-                    <div class="deletepress-help-section">
+                    <div class="deletebulk-help-section">
                         <h3><span class="dashicons dashicons-admin-tools"></span> Troubleshooting</h3>
-                        <div class="deletepress-troubleshooting">
-                            <div class="deletepress-trouble-item">
+                        <div class="deletebulk-troubleshooting">
+                            <div class="deletebulk-trouble-item">
                                 <h4>Cleanup operation is slow or times out</h4>
                                 <p><strong>Solution:</strong> Reduce the deletion limit in Settings, or contact your hosting provider to increase PHP execution time limits.</p>
                             </div>
-                            <div class="deletepress-trouble-item">
+                            <div class="deletebulk-trouble-item">
                                 <h4>Some files are not being detected</h4>
                                 <p><strong>Solution:</strong> Check file permissions and ensure WordPress has access to the media directory. Some files may be protected by other plugins.</p>
                             </div>
-                            <div class="deletepress-trouble-item">
+                            <div class="deletebulk-trouble-item">
                                 <h4>Getting permission errors</h4>
                                 <p><strong>Solution:</strong> Ensure you have administrator privileges and that your hosting provider allows file deletion operations.</p>
                             </div>
@@ -2410,27 +2410,27 @@ jQuery(document).ready(function($) {
                     </div>
 
                     <!-- Contact Support -->
-                    <div class="deletepress-help-section">
+                    <div class="deletebulk-help-section">
                         <h3><span class="dashicons dashicons-email"></span> Need More Help?</h3>
-                        <div class="deletepress-support-options">
-                            <div class="deletepress-support-card">
+                        <div class="deletebulk-support-options">
+                            <div class="deletebulk-support-card">
                                 <h4>Documentation</h4>
                                 <p>Comprehensive guides and tutorials for all DeletePress features.</p>
-                                <a href="https://worzen.com/deletepress/docs" target="_blank" class="deletepress-btn deletepress-btn-secondary">
+                                <a href="https://worzen.com/deletepress/docs" target="_blank" class="deletebulk-btn deletebulk-btn-secondary">
                                     <span class="dashicons dashicons-external"></span> View Documentation
                                 </a>
                             </div>
-                            <div class="deletepress-support-card">
+                            <div class="deletebulk-support-card">
                                 <h4>Community Support</h4>
                                 <p>Get help from the WordPress community and other DeletePress users.</p>
-                                <a href="https://wordpress.org/support/plugin/deletepress" target="_blank" class="deletepress-btn deletepress-btn-secondary">
+                                <a href="https://wordpress.org/support/plugin/deletepress" target="_blank" class="deletebulk-btn deletebulk-btn-secondary">
                                     <span class="dashicons dashicons-external"></span> Community Forum
                                 </a>
                             </div>
-                            <div class="deletepress-support-card">
+                            <div class="deletebulk-support-card">
                                 <h4>Contact Support</h4>
                                 <p>Get direct support from the DeletePress team for technical issues.</p>
-                                <a href="https://worzen.com/contact" target="_blank" class="deletepress-btn deletepress-btn-primary">
+                                <a href="https://worzen.com/contact" target="_blank" class="deletebulk-btn deletebulk-btn-primary">
                                     <span class="dashicons dashicons-email"></span> Contact Support
                                 </a>
                             </div>
@@ -2438,7 +2438,7 @@ jQuery(document).ready(function($) {
                     </div>
                 </div>
             `;
-            $('.deletepress-content-area').html(content);
+            $('.deletebulk-content-area').html(content);
 
             // Bind help center events
             this.bindHelpCenterEvents();
@@ -2449,16 +2449,16 @@ jQuery(document).ready(function($) {
          */
         bindHelpCenterEvents: function() {
             // Handle internal navigation links
-            $('.deletepress-help-link').on('click', function(e) {
+            $('.deletebulk-help-link').on('click', function(e) {
                 e.preventDefault();
                 const target = $(this).attr('href');
 
                 // Update navigation state
-                $('.deletepress-nav li').removeClass('active');
-                $(`.deletepress-nav-item[href="${target}"]`).closest('li').addClass('active');
+                $('.deletebulk-nav li').removeClass('active');
+                $(`.deletebulk-nav-item[href="${target}"]`).closest('li').addClass('active');
 
                 // Load the target content
-                DeletePressDashboard.loadContent(target);
+                DeleteBulkDashboard.loadContent(target);
             });
         },
 
@@ -2467,19 +2467,19 @@ jQuery(document).ready(function($) {
          */
         loadStats: function() {
             // Load real statistics via AJAX
-            if (typeof deletepress_ajax !== 'undefined') {
+            if (typeof deletebulk_ajax !== 'undefined') {
                 $.ajax({
-                    url: deletepress_ajax.ajax_url,
+                    url: deletebulk_ajax.ajax_url,
                     type: 'POST',
                     data: {
-                        action: 'deletepress_get_stats',
-                        nonce: deletepress_ajax.nonce
+                        action: 'deletebulk_get_stats',
+                        nonce: deletebulk_ajax.nonce
                     },
                     success: function(response) {
                         if (response.success) {
                             // Update stats in the dashboard
                             console.log('Stats loaded:', response.data);
-                            DeletePressDashboard.updateStats(response.data);
+                            DeleteBulkDashboard.updateStats(response.data);
                         }
                     },
                     error: function() {
@@ -2523,26 +2523,26 @@ jQuery(document).ready(function($) {
 
             // Preview pages button
             $('#preview-pages').on('click', function() {
-                DeletePressDashboard.previewPages();
+                DeleteBulkDashboard.previewPages();
             });
 
             // Bulk delete pages button
             $('#bulk-delete-pages').on('click', function() {
-                DeletePressDashboard.confirmBulkDeletePages();
+                DeleteBulkDashboard.confirmBulkDeletePages();
             });
 
             // Export list button
             $('#export-list').on('click', function() {
-                DeletePressDashboard.exportPagesList();
+                DeleteBulkDashboard.exportPagesList();
             });
 
             // Reset filters button
             $('#reset-filters').on('click', function() {
-                DeletePressDashboard.resetPageFilters();
+                DeleteBulkDashboard.resetPageFilters();
             });
 
             // Form change handlers to enable/disable delete button
-            $('.deletepress-form input, .deletepress-form select').on('change', function() {
+            $('.deletebulk-form input, .deletebulk-form select').on('change', function() {
                 $('#bulk-delete-pages').prop('disabled', false);
                 $('#preview-count').hide();
                 $('#preview-list').hide();
@@ -2562,8 +2562,8 @@ jQuery(document).ready(function($) {
 
             // Collect form data
             const formData = {
-                action: 'deletepress_preview_pages',
-                nonce: deletepress_ajax.nonce,
+                action: 'deletebulk_preview_pages',
+                nonce: deletebulk_ajax.nonce,
                 exclude_front_page: $('#exclude-front-page').is(':checked'),
                 exclude_posts_page: $('#exclude-posts-page').is(':checked'),
                 exclude_parent_pages: $('#exclude-parent-pages').is(':checked'),
@@ -2588,18 +2588,18 @@ jQuery(document).ready(function($) {
                 $previewBtn.html('<span class="dashicons dashicons-search"></span> Preview Pages').prop('disabled', false);
 
                 // Show count
-                $previewCount.find('.deletepress-count-badge').text(mockPages.length);
+                $previewCount.find('.deletebulk-count-badge').text(mockPages.length);
                 $previewCount.show();
 
                 // Show preview list
-                let listHtml = '<div class="deletepress-preview-table"><table><thead><tr><th>Page Title</th><th>Status</th><th>Date</th><th>Action</th></tr></thead><tbody>';
+                let listHtml = '<div class="deletebulk-preview-table"><table><thead><tr><th>Page Title</th><th>Status</th><th>Date</th><th>Action</th></tr></thead><tbody>';
                 mockPages.forEach(function(page) {
                     listHtml += `
                         <tr>
                             <td><strong>${page.title}</strong></td>
-                            <td><span class="deletepress-status-badge ${page.status}">${page.status}</span></td>
+                            <td><span class="deletebulk-status-badge ${page.status}">${page.status}</span></td>
                             <td>${page.date}</td>
-                            <td><button class="deletepress-btn-small deletepress-btn-secondary" onclick="DeletePressDashboard.excludePage(${page.id})">Exclude</button></td>
+                            <td><button class="deletebulk-btn-small deletebulk-btn-secondary" onclick="DeleteBulkDashboard.excludePage(${page.id})">Exclude</button></td>
                         </tr>
                     `;
                 });
@@ -2617,8 +2617,8 @@ jQuery(document).ready(function($) {
             // First get preview count via AJAX
             const $form = $('#bulk-delete-pages-form');
             const formData = new FormData($form[0]);
-            formData.append('action', 'deletepress_preview_pages');
-            formData.append('_wpnonce', deletepress_ajax.nonce);
+            formData.append('action', 'deletebulk_preview_pages');
+            formData.append('_wpnonce', deletebulk_ajax.nonce);
 
             $.ajax({
                 url: ajaxurl,
@@ -2630,7 +2630,7 @@ jQuery(document).ready(function($) {
                     if (response.success) {
                         const pageCount = response.data.total_count || 0;
 
-                        DeletePressDashboard.showModal({
+                        DeleteBulkDashboard.showModal({
                             type: 'danger',
                             title: 'Delete Pages Confirmation',
                             message: `Are you sure you want to delete ${pageCount} pages? This action cannot be undone.`,
@@ -2643,11 +2643,11 @@ jQuery(document).ready(function($) {
                             confirmText: 'Yes, Delete Pages',
                             cancelText: 'Cancel',
                             onConfirm: function() {
-                                DeletePressDashboard.performBulkDeletePages();
+                                DeleteBulkDashboard.performBulkDeletePages();
                             }
                         });
                     } else {
-                        DeletePressDashboard.showModal({
+                        DeleteBulkDashboard.showModal({
                             type: 'danger',
                             title: 'Preview Failed',
                             message: 'Unable to preview pages for deletion. Please check your filters and try again.',
@@ -2657,7 +2657,7 @@ jQuery(document).ready(function($) {
                     }
                 },
                 error: function() {
-                    DeletePressDashboard.showModal({
+                    DeleteBulkDashboard.showModal({
                         type: 'danger',
                         title: 'Network Error',
                         message: 'Failed to preview pages. Please check your connection and try again.',
@@ -2680,8 +2680,8 @@ jQuery(document).ready(function($) {
 
             // Get form data
             const formData = new FormData($form[0]);
-            formData.append('action', 'deletepress_bulk_delete_pages');
-            formData.append('_wpnonce', deletepress_ajax.nonce);
+            formData.append('action', 'deletebulk_bulk_delete_pages');
+            formData.append('_wpnonce', deletebulk_ajax.nonce);
 
             // Make AJAX request
             $.ajax({
@@ -2691,18 +2691,18 @@ jQuery(document).ready(function($) {
                 processData: false,
                 contentType: false,
                 success: function(response) {
-                    $deleteBtn.html('<span class="dashicons dashicons-yes"></span> Completed').addClass('deletepress-btn-success');
+                    $deleteBtn.html('<span class="dashicons dashicons-yes"></span> Completed').addClass('deletebulk-btn-success');
 
                     if (response.success) {
                         const result = response.data;
 
-                        DeletePressDashboard.showModal({
+                        DeleteBulkDashboard.showModal({
                             type: 'success',
                             title: 'Pages Deleted Successfully',
                             message: result.message,
                             details: [
                                 `${result.deleted_count} pages removed`,
-                                `${DeletePressDashboard.formatBytes(result.storage_freed)} storage freed`,
+                                `${DeleteBulkDashboard.formatBytes(result.storage_freed)} storage freed`,
                                 'Database has been cleaned up',
                                 'Site performance improved'
                             ],
@@ -2710,12 +2710,12 @@ jQuery(document).ready(function($) {
                             showCancel: false,
                             onConfirm: function() {
                                 // Refresh stats and reload overview
-                                DeletePressDashboard.refreshStats();
-                                $('.deletepress-nav-item[href="#overview"]').click();
+                                DeleteBulkDashboard.refreshStats();
+                                $('.deletebulk-nav-item[href="#overview"]').click();
                             }
                         });
                     } else {
-                        DeletePressDashboard.showModal({
+                        DeleteBulkDashboard.showModal({
                             type: 'danger',
                             title: 'Deletion Failed',
                             message: response.data.message || 'An error occurred during deletion.',
@@ -2725,9 +2725,9 @@ jQuery(document).ready(function($) {
                     }
                 },
                 error: function(xhr, status, error) {
-                    $deleteBtn.html('<span class="dashicons dashicons-warning"></span> Error').removeClass('deletepress-btn-success').addClass('deletepress-btn-danger');
+                    $deleteBtn.html('<span class="dashicons dashicons-warning"></span> Error').removeClass('deletebulk-btn-success').addClass('deletebulk-btn-danger');
 
-                    DeletePressDashboard.showModal({
+                    DeleteBulkDashboard.showModal({
                         type: 'danger',
                         title: 'Network Error',
                         message: 'Failed to delete pages due to a network error.',
@@ -2743,7 +2743,7 @@ jQuery(document).ready(function($) {
                 complete: function() {
                     // Re-enable button after a delay
                     setTimeout(function() {
-                        $deleteBtn.html('<span class="dashicons dashicons-trash"></span> Delete Pages').prop('disabled', false).removeClass('deletepress-btn-success deletepress-btn-danger');
+                        $deleteBtn.html('<span class="dashicons dashicons-trash"></span> Delete Pages').prop('disabled', false).removeClass('deletebulk-btn-success deletebulk-btn-danger');
                     }, 3000);
                 }
             });
@@ -2753,7 +2753,7 @@ jQuery(document).ready(function($) {
          * Export pages list
          */
         exportPagesList: function() {
-            DeletePressDashboard.showModal({
+            DeleteBulkDashboard.showModal({
                 type: 'info',
                 title: 'Export Pages List',
                 message: 'This feature will export the selected pages list to a CSV file for your records.',
@@ -2765,7 +2765,7 @@ jQuery(document).ready(function($) {
                 confirmText: 'Export Now',
                 cancelText: 'Cancel',
                 onConfirm: function() {
-                    DeletePressDashboard.performExport('pages');
+                    DeleteBulkDashboard.performExport('pages');
                 }
             });
         },
@@ -2776,9 +2776,9 @@ jQuery(document).ready(function($) {
         performExport: function(type) {
             const $form = type === 'pages' ? $('#bulk-delete-pages-form') : $('#bulk-delete-posts-form');
             const formData = new FormData($form[0]);
-            formData.append('action', 'deletepress_export_list');
+            formData.append('action', 'deletebulk_export_list');
             formData.append('export_type', type);
-            formData.append('_wpnonce', deletepress_ajax.nonce);
+            formData.append('_wpnonce', deletebulk_ajax.nonce);
 
             // Create a temporary form for file download
             const downloadForm = $('<form>', {
@@ -2803,7 +2803,7 @@ jQuery(document).ready(function($) {
 
             // Show success message
             setTimeout(function() {
-                DeletePressDashboard.showModal({
+                DeleteBulkDashboard.showModal({
                     type: 'success',
                     title: 'Export Started',
                     message: `Your ${type} list export has been initiated. The file should download shortly.`,
@@ -2830,11 +2830,11 @@ jQuery(document).ready(function($) {
          * Exclude a page from deletion
          */
         excludePage: function(pageId) {
-            $(`button[onclick="DeletePressDashboard.excludePage(${pageId})"]`).closest('tr').fadeOut();
+            $(`button[onclick="DeleteBulkDashboard.excludePage(${pageId})"]`).closest('tr').fadeOut();
 
             // Update count
-            const currentCount = parseInt($('#preview-count .deletepress-count-badge').text());
-            $('#preview-count .deletepress-count-badge').text(currentCount - 1);
+            const currentCount = parseInt($('#preview-count .deletebulk-count-badge').text());
+            $('#preview-count .deletebulk-count-badge').text(currentCount - 1);
         },
 
         /**
@@ -2844,8 +2844,8 @@ jQuery(document).ready(function($) {
             // First get preview count via AJAX
             const $form = $('#bulk-delete-posts-form');
             const formData = new FormData($form[0]);
-            formData.append('action', 'deletepress_preview_posts');
-            formData.append('_wpnonce', deletepress_ajax.nonce);
+            formData.append('action', 'deletebulk_preview_posts');
+            formData.append('_wpnonce', deletebulk_ajax.nonce);
 
             $.ajax({
                 url: ajaxurl,
@@ -2856,7 +2856,7 @@ jQuery(document).ready(function($) {
                 success: function(response) {
                     if (response.success) {
                         const count = response.data.total_count || 0;
-                        DeletePressDashboard.showModal({
+                        DeleteBulkDashboard.showModal({
                             type: 'danger',
                             title: 'Confirm Bulk Delete Posts',
                             message: `You are about to permanently delete ${count} posts. This action cannot be undone.`,
@@ -2869,11 +2869,11 @@ jQuery(document).ready(function($) {
                             confirmText: 'Delete Posts',
                             cancelText: 'Cancel',
                             onConfirm: function() {
-                                DeletePressDashboard.performBulkDeletePosts();
+                                DeleteBulkDashboard.performBulkDeletePosts();
                             }
                         });
                     } else {
-                        DeletePressDashboard.showModal({
+                        DeleteBulkDashboard.showModal({
                             type: 'error',
                             title: 'Preview Failed',
                             message: response.data.message || 'Failed to get preview count.',
@@ -2883,7 +2883,7 @@ jQuery(document).ready(function($) {
                     }
                 },
                 error: function() {
-                    DeletePressDashboard.showModal({
+                    DeleteBulkDashboard.showModal({
                         type: 'error',
                         title: 'Connection Error',
                         message: 'Failed to connect to server. Please try again.',
@@ -2900,11 +2900,11 @@ jQuery(document).ready(function($) {
         performBulkDeletePosts: function() {
             const $form = $('#bulk-delete-posts-form');
             const formData = new FormData($form[0]);
-            formData.append('action', 'deletepress_bulk_delete_posts');
-            formData.append('_wpnonce', deletepress_ajax.nonce);
+            formData.append('action', 'deletebulk_bulk_delete_posts');
+            formData.append('_wpnonce', deletebulk_ajax.nonce);
 
             // Show progress modal
-            DeletePressDashboard.showModal({
+            DeleteBulkDashboard.showModal({
                 type: 'info',
                 title: 'Deleting Posts',
                 message: 'Please wait while we delete the selected posts...',
@@ -2922,13 +2922,13 @@ jQuery(document).ready(function($) {
                 success: function(response) {
                     if (response.success) {
                         const result = response.data;
-                        DeletePressDashboard.showModal({
+                        DeleteBulkDashboard.showModal({
                             type: 'success',
                             title: 'Posts Deleted Successfully',
                             message: `${result.deleted_count} posts have been permanently deleted.`,
                             details: [
                                 `${result.deleted_count} posts removed`,
-                                `${DeletePressDashboard.formatBytes(result.storage_freed)} of storage freed`,
+                                `${DeleteBulkDashboard.formatBytes(result.storage_freed)} of storage freed`,
                                 'Database optimized',
                                 'Operation completed successfully'
                             ],
@@ -2936,12 +2936,12 @@ jQuery(document).ready(function($) {
                             showCancel: false,
                             onConfirm: function() {
                                 // Refresh stats and reset form
-                                DeletePressDashboard.refreshStats();
-                                DeletePressDashboard.resetPostFilters();
+                                DeleteBulkDashboard.refreshStats();
+                                DeleteBulkDashboard.resetPostFilters();
                             }
                         });
                     } else {
-                        DeletePressDashboard.showModal({
+                        DeleteBulkDashboard.showModal({
                             type: 'error',
                             title: 'Deletion Failed',
                             message: response.data.message || 'Failed to delete posts.',
@@ -2951,7 +2951,7 @@ jQuery(document).ready(function($) {
                     }
                 },
                 error: function() {
-                    DeletePressDashboard.showModal({
+                    DeleteBulkDashboard.showModal({
                         type: 'error',
                         title: 'Connection Error',
                         message: 'Failed to connect to server. Please try again.',
@@ -2966,7 +2966,7 @@ jQuery(document).ready(function($) {
          * Export posts list
          */
         exportPostsList: function() {
-            DeletePressDashboard.showModal({
+            DeleteBulkDashboard.showModal({
                 type: 'info',
                 title: 'Export Posts List',
                 message: 'This feature will export the selected posts list to a CSV file for your records.',
@@ -2978,7 +2978,7 @@ jQuery(document).ready(function($) {
                 confirmText: 'Export Now',
                 cancelText: 'Cancel',
                 onConfirm: function() {
-                    DeletePressDashboard.performExport('posts');
+                    DeleteBulkDashboard.performExport('posts');
                 }
             });
         },
@@ -3011,7 +3011,7 @@ jQuery(document).ready(function($) {
                 deletion_limit: $('#deletion-limit-posts').val()
             };
 
-            DeletePressDashboard.showModal({
+            DeleteBulkDashboard.showModal({
                 type: 'info',
                 title: 'Save Posts Template',
                 message: 'Enter a name for this deletion template:',
@@ -3025,11 +3025,11 @@ jQuery(document).ready(function($) {
                 onConfirm: function(templateName) {
                     if (templateName) {
                         // Save template to localStorage or send to server
-                        const templates = JSON.parse(localStorage.getItem('deletepress_post_templates') || '{}');
+                        const templates = JSON.parse(localStorage.getItem('deletebulk_post_templates') || '{}');
                         templates[templateName] = template;
-                        localStorage.setItem('deletepress_post_templates', JSON.stringify(templates));
+                        localStorage.setItem('deletebulk_post_templates', JSON.stringify(templates));
 
-                        DeletePressDashboard.showModal({
+                        DeleteBulkDashboard.showModal({
                             type: 'success',
                             title: 'Template Saved',
                             message: `Template "${templateName}" has been saved successfully.`,
@@ -3047,11 +3047,11 @@ jQuery(document).ready(function($) {
         confirmMediaCleanup: function() {
             const $form = $('#media-cleanup-form');
             const formData = new FormData($form[0]);
-            formData.append('action', 'deletepress_scan_media');
-            formData.append('_wpnonce', DELETEPRESS._wpnonce);
+            formData.append('action', 'deletebulk_scan_media');
+            formData.append('_wpnonce', DELETEBULK._wpnonce);
 
             $.ajax({
-                url: DELETEPRESS.ajaxurl,
+                url: DELETEBULK.ajaxurl,
                 type: 'POST',
                 data: formData,
                 processData: false,
@@ -3090,7 +3090,7 @@ jQuery(document).ready(function($) {
                             ];
                         }
 
-                        DeletePressDashboard.showModal({
+                        DeleteBulkDashboard.showModal({
                             type: 'danger',
                             title: title,
                             message: message,
@@ -3098,11 +3098,11 @@ jQuery(document).ready(function($) {
                             confirmText: 'Delete Files',
                             cancelText: 'Cancel',
                             onConfirm: function() {
-                                DeletePressDashboard.performMediaCleanup();
+                                DeleteBulkDashboard.performMediaCleanup();
                             }
                         });
                     } else {
-                        DeletePressDashboard.showModal({
+                        DeleteBulkDashboard.showModal({
                             type: 'error',
                             title: 'Preview Failed',
                             message: response.data.message || 'Failed to get media preview.',
@@ -3112,7 +3112,7 @@ jQuery(document).ready(function($) {
                     }
                 },
                 error: function() {
-                    DeletePressDashboard.showModal({
+                    DeleteBulkDashboard.showModal({
                         type: 'error',
                         title: 'Connection Error',
                         message: 'Failed to connect to server. Please try again.',
@@ -3129,8 +3129,8 @@ jQuery(document).ready(function($) {
         performMediaCleanup: function() {
             const $form = $('#media-cleanup-form');
             const formData = new FormData($form[0]);
-            formData.append('action', 'deletepress_cleanup_media');
-            formData.append('_wpnonce', DELETEPRESS._wpnonce);
+            formData.append('action', 'deletebulk_cleanup_media');
+            formData.append('_wpnonce', DELETEBULK._wpnonce);
 
             // Get cleanup type for better messaging
             const cleanupType = $('input[name="cleanup_type"]:checked').val();
@@ -3143,7 +3143,7 @@ jQuery(document).ready(function($) {
 
             // Show progress modal with small delay to ensure smooth transition
             setTimeout(function() {
-                DeletePressDashboard.showModal({
+                DeleteBulkDashboard.showModal({
                     type: 'info',
                     title: 'Processing Media Cleanup',
                     message: typeMessages[cleanupType] || 'Processing media cleanup operation...',
@@ -3154,7 +3154,7 @@ jQuery(document).ready(function($) {
             }, 100);
 
             $.ajax({
-                url: DELETEPRESS.ajaxurl,
+                url: DELETEBULK.ajaxurl,
                 type: 'POST',
                 data: formData,
                 processData: false,
@@ -3162,13 +3162,13 @@ jQuery(document).ready(function($) {
                 success: function(response) {
                     if (response.success) {
                         const result = response.data;
-                        DeletePressDashboard.showModal({
+                        DeleteBulkDashboard.showModal({
                             type: 'success',
                             title: 'Media Cleanup Complete',
                             message: `${result.deleted_count} media files have been successfully cleaned.`,
                             details: [
                                 `${result.deleted_count} files removed`,
-                                `${DeletePressDashboard.formatBytes(result.storage_freed)} of storage freed`,
+                                `${DeleteBulkDashboard.formatBytes(result.storage_freed)} of storage freed`,
                                 'Media library optimized',
                                 'Operation completed successfully'
                             ],
@@ -3176,12 +3176,12 @@ jQuery(document).ready(function($) {
                             showCancel: false,
                             onConfirm: function() {
                                 // Refresh stats and reset form
-                                DeletePressDashboard.refreshStats();
-                                DeletePressDashboard.resetMediaFilters();
+                                DeleteBulkDashboard.refreshStats();
+                                DeleteBulkDashboard.resetMediaFilters();
                             }
                         });
                     } else {
-                        DeletePressDashboard.showModal({
+                        DeleteBulkDashboard.showModal({
                             type: 'error',
                             title: 'Cleanup Failed',
                             message: response.data.message || 'Failed to clean media files.',
@@ -3191,7 +3191,7 @@ jQuery(document).ready(function($) {
                     }
                 },
                 error: function() {
-                    DeletePressDashboard.showModal({
+                    DeleteBulkDashboard.showModal({
                         type: 'error',
                         title: 'Connection Error',
                         message: 'Failed to connect to server. Please try again.',
@@ -3206,7 +3206,7 @@ jQuery(document).ready(function($) {
          * Download media backup
          */
         downloadMediaBackup: function() {
-            DeletePressDashboard.showModal({
+            DeleteBulkDashboard.showModal({
                 type: 'info',
                 title: 'Download Media Backup',
                 message: 'This feature will create and download a backup of your media files.',
@@ -3219,7 +3219,7 @@ jQuery(document).ready(function($) {
                 cancelText: 'Cancel',
                 onConfirm: function() {
                     // Trigger backup download
-                    window.location.href = ajaxurl + '?action=deletepress_download_media_backup&_wpnonce=' + deletepress_ajax.nonce;
+                    window.location.href = ajaxurl + '?action=deletebulk_download_media_backup&_wpnonce=' + deletebulk_ajax.nonce;
                 }
             });
         },
@@ -3228,7 +3228,7 @@ jQuery(document).ready(function($) {
          * Export media list
          */
         exportMediaList: function() {
-            DeletePressDashboard.showModal({
+            DeleteBulkDashboard.showModal({
                 type: 'info',
                 title: 'Export Media List',
                 message: 'This feature will export the media cleanup results to a CSV file.',
@@ -3240,7 +3240,7 @@ jQuery(document).ready(function($) {
                 confirmText: 'Export Now',
                 cancelText: 'Cancel',
                 onConfirm: function() {
-                    DeletePressDashboard.performExport('media');
+                    DeleteBulkDashboard.performExport('media');
                 }
             });
         },
@@ -3289,8 +3289,8 @@ jQuery(document).ready(function($) {
                 $button.html('<span class="dashicons dashicons-update"></span> Loading Preview...').prop('disabled', true);
 
                 const formData = new FormData($form[0]);
-                formData.append('action', 'deletepress_preview_posts');
-                formData.append('_wpnonce', deletepress_ajax.nonce);
+                formData.append('action', 'deletebulk_preview_posts');
+                formData.append('_wpnonce', deletebulk_ajax.nonce);
 
                 $.ajax({
                     url: ajaxurl,
@@ -3303,14 +3303,14 @@ jQuery(document).ready(function($) {
 
                         if (response.success) {
                             const data = response.data;
-                            let previewHtml = '<div class="deletepress-preview-list">';
+                            let previewHtml = '<div class="deletebulk-preview-list">';
 
                             if (data.posts && data.posts.length > 0) {
                                 data.posts.forEach(function(post) {
                                     previewHtml += `
-                                        <div class="deletepress-preview-item">
+                                        <div class="deletebulk-preview-item">
                                             <strong>${post.title}</strong>
-                                            <span class="deletepress-preview-meta">
+                                            <span class="deletebulk-preview-meta">
                                                 ${post.status} | ${post.date}
                                             </span>
                                         </div>
@@ -3318,15 +3318,15 @@ jQuery(document).ready(function($) {
                                 });
 
                                 if (data.total_count > data.showing) {
-                                    previewHtml += `<div class="deletepress-preview-more">...and ${data.total_count - data.showing} more posts</div>`;
+                                    previewHtml += `<div class="deletebulk-preview-more">...and ${data.total_count - data.showing} more posts</div>`;
                                 }
                             } else {
-                                previewHtml += '<div class="deletepress-preview-empty">No posts match your current filters.</div>';
+                                previewHtml += '<div class="deletebulk-preview-empty">No posts match your current filters.</div>';
                             }
 
                             previewHtml += '</div>';
 
-                            DeletePressDashboard.showModal({
+                            DeleteBulkDashboard.showModal({
                                 type: 'info',
                                 title: `Preview: ${data.total_count} Posts Found`,
                                 message: previewHtml,
@@ -3334,7 +3334,7 @@ jQuery(document).ready(function($) {
                                 showCancel: false
                             });
                         } else {
-                            DeletePressDashboard.showModal({
+                            DeleteBulkDashboard.showModal({
                                 type: 'danger',
                                 title: 'Preview Failed',
                                 message: response.data.message || 'Unable to preview posts.',
@@ -3346,7 +3346,7 @@ jQuery(document).ready(function($) {
                     error: function() {
                         $button.html('<span class="dashicons dashicons-visibility"></span> Preview Posts').prop('disabled', false);
 
-                        DeletePressDashboard.showModal({
+                        DeleteBulkDashboard.showModal({
                             type: 'danger',
                             title: 'Network Error',
                             message: 'Failed to load preview. Please try again.',
@@ -3359,26 +3359,26 @@ jQuery(document).ready(function($) {
 
             // Bulk delete posts button
             $('#bulk-delete-posts').on('click', function() {
-                DeletePressDashboard.confirmBulkDeletePosts();
+                DeleteBulkDashboard.confirmBulkDeletePosts();
             });
 
             // Export posts list button
             $('#export-posts-list').on('click', function() {
-                DeletePressDashboard.exportPostsList();
+                DeleteBulkDashboard.exportPostsList();
             });
 
             // Reset posts filters button
             $('#reset-posts-filters').on('click', function() {
-                DeletePressDashboard.resetPostFilters();
+                DeleteBulkDashboard.resetPostFilters();
             });
 
             // Save posts template button
             $('#save-posts-template').on('click', function() {
-                DeletePressDashboard.savePostsTemplate();
+                DeleteBulkDashboard.savePostsTemplate();
             });
 
             // Form change handlers
-            $('.deletepress-form input, .deletepress-form select').on('change', function() {
+            $('.deletebulk-form input, .deletebulk-form select').on('change', function() {
                 $('#bulk-delete-posts').prop('disabled', false);
             });
         },
@@ -3402,8 +3402,8 @@ jQuery(document).ready(function($) {
                 }
 
                 // Check if AJAX variables are available
-                if (typeof DELETEPRESS === 'undefined') {
-                    console.error('DELETEPRESS AJAX object not available');
+                if (typeof DELETEBULK === 'undefined') {
+                    console.error('DELETEBULK AJAX object not available');
                     alert('Error: AJAX configuration missing. Please refresh the page.');
                     $btn.prop('disabled', false).html('<span class="dashicons dashicons-search"></span> Start Media Scan');
                     return;
@@ -3415,18 +3415,18 @@ jQuery(document).ready(function($) {
 
                 // Get form data
                 const formData = new FormData($form[0]);
-                formData.append('action', 'deletepress_scan_media');
-                formData.append('_wpnonce', DELETEPRESS._wpnonce);
+                formData.append('action', 'deletebulk_scan_media');
+                formData.append('_wpnonce', DELETEBULK._wpnonce);
 
                 // Debug form data
                 console.log('Form data being sent:', {
                     cleanup_type: $('input[name="cleanup_type"]:checked').val(),
-                    action: 'deletepress_scan_media',
-                    nonce: DELETEPRESS._wpnonce
+                    action: 'deletebulk_scan_media',
+                    nonce: DELETEBULK._wpnonce
                 });
 
                 $.ajax({
-                    url: DELETEPRESS.ajaxurl,
+                    url: DELETEBULK.ajaxurl,
                     type: 'POST',
                     data: formData,
                     processData: false,
@@ -3446,7 +3446,7 @@ jQuery(document).ready(function($) {
                             };
 
                             // Handle broken files display differently
-                            let sizeDisplay = DeletePressDashboard.formatBytes(data.total_size);
+                            let sizeDisplay = DeleteBulkDashboard.formatBytes(data.total_size);
                             let sizeDescription = 'Total Size';
 
                             if (cleanupType === 'broken' && data.total_size === 0) {
@@ -3455,10 +3455,10 @@ jQuery(document).ready(function($) {
                             }
 
                             $results.html(`
-                                <div class="deletepress-scan-summary">
+                                <div class="deletebulk-scan-summary">
                                     <h4>Scan Complete</h4>
                                     <p>Found ${data.total_count} ${typeNames[cleanupType] || 'files'}${cleanupType === 'broken' ? ' (missing from file system)' : ' totaling ' + sizeDisplay}</p>
-                                    <div class="deletepress-scan-details">
+                                    <div class="deletebulk-scan-details">
                                         <div class="scan-stat">
                                             <strong>${data.total_count}</strong>
                                             <span>Files Found</span>
@@ -3472,13 +3472,13 @@ jQuery(document).ready(function($) {
                                             <span>File Types</span>
                                         </div>
                                     </div>
-                                    ${cleanupType === 'broken' ? '<div class="deletepress-scan-note"><p><strong>Note:</strong> Broken files are database entries for files that no longer exist on the server. Cleaning these will remove the database entries and free up database space.</p></div>' : ''}
+                                    ${cleanupType === 'broken' ? '<div class="deletebulk-scan-note"><p><strong>Note:</strong> Broken files are database entries for files that no longer exist on the server. Cleaning these will remove the database entries and free up database space.</p></div>' : ''}
                                 </div>
                             `).show();
                             $('#cleanup-media').prop('disabled', false);
                         } else {
                             $results.html(`
-                                <div class="deletepress-scan-error">
+                                <div class="deletebulk-scan-error">
                                     <h4>Scan Failed</h4>
                                     <p>${response.data.message || 'Unable to scan media files.'}</p>
                                 </div>
@@ -3490,7 +3490,7 @@ jQuery(document).ready(function($) {
                         $btn.prop('disabled', false).html('<span class="dashicons dashicons-search"></span> Start Media Scan');
 
                         $results.html(`
-                            <div class="deletepress-scan-error">
+                            <div class="deletebulk-scan-error">
                                 <h4>Connection Error</h4>
                                 <p>Failed to connect to server. Please try again.</p>
                             </div>
@@ -3507,22 +3507,22 @@ jQuery(document).ready(function($) {
 
             // Clean selected media button
             $('#cleanup-media').on('click', function() {
-                DeletePressDashboard.confirmMediaCleanup();
+                DeleteBulkDashboard.confirmMediaCleanup();
             });
 
             // Download backup button
             $('#download-backup').on('click', function() {
-                DeletePressDashboard.downloadMediaBackup();
+                DeleteBulkDashboard.downloadMediaBackup();
             });
 
             // Export media list button
             $('#export-media-list').on('click', function() {
-                DeletePressDashboard.exportMediaList();
+                DeleteBulkDashboard.exportMediaList();
             });
 
             // Reset media filters button
             $('#reset-media-filters').on('click', function() {
-                DeletePressDashboard.resetMediaFilters();
+                DeleteBulkDashboard.resetMediaFilters();
             });
         },
 
@@ -3549,11 +3549,11 @@ jQuery(document).ready(function($) {
 
                 setTimeout(function() {
                     $btn.html('<span class="dashicons dashicons-search"></span> Analyze Comments').prop('disabled', false);
-                    $count.find('.deletepress-count-badge').text('1,234');
+                    $count.find('.deletebulk-count-badge').text('1,234');
                     $count.show();
 
                     $results.html(`
-                        <div class="deletepress-analysis-summary">
+                        <div class="deletebulk-analysis-summary">
                             <h4>Analysis Complete</h4>
                             <p>Found 1,234 spam comments ready for deletion</p>
                         </div>
@@ -3582,7 +3582,7 @@ jQuery(document).ready(function($) {
                 setTimeout(function() {
                     $btn.html('<span class="dashicons dashicons-chart-bar"></span> Generate Report').prop('disabled', false);
 
-                    DeletePressDashboard.showModal({
+                    DeleteBulkDashboard.showModal({
                         type: 'success',
                         title: 'Report Generated Successfully',
                         message: 'Your deletion activity report has been generated and is ready for download.',
@@ -3606,7 +3606,7 @@ jQuery(document).ready(function($) {
             $('#export-report').on('click', function() {
                 const format = $('#report-format').val();
 
-                DeletePressDashboard.showModal({
+                DeleteBulkDashboard.showModal({
                     type: 'info',
                     title: 'Export Report',
                     message: `Exporting your report in ${format.toUpperCase()} format. This may take a few moments.`,
@@ -3626,7 +3626,7 @@ jQuery(document).ready(function($) {
 
             // Load more activity
             $('#load-more-activity').on('click', function() {
-                DeletePressDashboard.showModal({
+                DeleteBulkDashboard.showModal({
                     type: 'info',
                     title: 'Load More Activity',
                     message: 'This will load additional deletion activity records from your history.',
@@ -3642,5 +3642,5 @@ jQuery(document).ready(function($) {
     };
 
     // Initialize dashboard
-    DeletePressDashboard.init();
+    DeleteBulkDashboard.init();
 });

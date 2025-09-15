@@ -1,8 +1,8 @@
-# DeletePress Dashboard - Modern Design Fixed
+# DeleteBulk Dashboard - Modern Design Fixed
 
 ## Overview
 
-The DeletePress Dashboard is a modern, responsive admin interface that provides a focused overview of your WordPress site's content management and deletion activities.
+The DeleteBulk Dashboard is a modern, responsive admin interface that provides a focused overview of your WordPress site's content management and deletion activities.
 
 ## ✅ Recent Updates (Design Fixed + Enhanced Bulk Pages)
 
@@ -18,11 +18,11 @@ The DeletePress Dashboard is a modern, responsive admin interface that provides 
 - **Interactive elements** - Progress bars, previews, and real-time feedback
 - **Comprehensive filtering** - Multiple criteria for precise content selection
 
-### 🎯 **Focused DeletePress Functionality**
+### 🎯 **Focused DeleteBulk Functionality**
 - **Streamlined navigation** - Removed unnecessary e-commerce tabs
-- **DeletePress-specific metrics** - Real content statistics instead of generic data
+- **DeleteBulk-specific metrics** - Real content statistics instead of generic data
 - **Focused quick actions** - Delete old posts, clean spam, cleanup media, empty trash
-- **Storage optimization tracking** - Shows actual space saved through DeletePress operations
+- **Storage optimization tracking** - Shows actual space saved through DeleteBulk operations
 
 ### 📊 **Enhanced Statistics**
 - **Real-time content counts** - Posts, pages, media, comments available for deletion
@@ -54,18 +54,18 @@ The DeletePress Dashboard is a modern, responsive admin interface that provides 
 ## Key Components
 
 ### 1. **Header Section**
-- **DeletePress branding** with Tailwind-styled logo
+- **DeleteBulk branding** with Tailwind-styled logo
 - **Search functionality** with focus states and proper styling
 - **User information** display with avatar and name
 
 ### 2. **Comprehensive Tab Content**
-- **Overview** - Main dashboard with DeletePress metrics (unchanged - already good)
+- **Overview** - Main dashboard with DeleteBulk metrics (unchanged - already good)
 - **Bulk Delete Posts** - Advanced post management with filtering, protection, and preview
 - **Bulk Delete Pages** - Comprehensive page deletion with safety features
 - **Media Cleanup** - Professional media library optimization with file type management
 - **Comment Cleanup** - Advanced comment management with spam detection
 - **Reports** - Detailed analytics with charts, timelines, and performance metrics
-- **Settings** - DeletePress configuration (enhanced)
+- **Settings** - DeleteBulk configuration (enhanced)
 - **Help Center** - Support and documentation
 
 ### 3. **Main Content Area**
@@ -86,18 +86,18 @@ The DeletePress Dashboard is a modern, responsive admin interface that provides 
 ### **Settings Class (`app/Settings.php`)**
 - **Self-contained CSS loading** - No external dependencies
 - **Proper asset enqueuing** - WordPress best practices
-- **Top-level WordPress admin menu** - DeletePress as main menu item
+- **Top-level WordPress admin menu** - DeleteBulk as main menu item
 - **Security implementation** - Capability checks and nonce verification
 
 ### **AJAX Handler (`app/Ajax.php`)**
-- **Enhanced `get_stats` endpoint** - Real DeletePress statistics
+- **Enhanced `get_stats` endpoint** - Real DeleteBulk statistics
 - **Proper error handling** - JSON responses with success/error states
 - **WordPress integration** - Uses wp_count_posts, wp_count_comments
 - **Data caching** - Efficient retrieval of deletion history
 
 ### **Dashboard Template (`templates/dashboard.php`)**
 - **Semantic CSS classes** - Meaningful class names for maintainability
-- **DeletePress-focused content** - Relevant metrics and actions
+- **DeleteBulk-focused content** - Relevant metrics and actions
 - **Responsive grid layouts** - Mobile-first design patterns
 - **WordPress integration** - Proper i18n and security practices
 
@@ -161,6 +161,6 @@ Potential improvements include:
 
 ## Usage
 
-Once activated, the DeletePress dashboard will appear as a top-level menu item in the WordPress admin area. Users with `manage_options` capability can access all features.
+Once activated, the DeleteBulk dashboard will appear as a top-level menu item in the WordPress admin area. Users with `manage_options` capability can access all features.
 
 The dashboard provides an intuitive interface for managing WordPress content deletion and cleanup tasks while maintaining a professional, modern appearance that matches contemporary web application standards.

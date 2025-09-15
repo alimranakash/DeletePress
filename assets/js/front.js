@@ -1,12 +1,12 @@
-let pc_modal = ( show = true ) => {
+let deletebulk_modal = ( show = true ) => {
 	if(show) {
-		jQuery('#plugin-client-modal').show();
+		jQuery('#deletebulk-modal').show();
 	}
 	else {
-		jQuery('#plugin-client-modal').hide();
+		jQuery('#deletebulk-modal').hide();
 	}
 }
 
 jQuery(function($){
-	
+
 })

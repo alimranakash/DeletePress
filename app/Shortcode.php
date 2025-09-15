@@ -2,7 +2,7 @@
 /**
  * All Shortcode related functions
  */
-namespace Worzen\DeletePress\App;
+namespace Worzen\DeleteBulk\App;
 use Codexpert\Plugin\Base;
 
 /**
