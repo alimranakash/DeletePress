@@ -6,7 +6,8 @@
         }
     ],
     "require": {
-        "codexpert/plugin": "dev-master"
+        "codexpert/plugin": "dev-master",
+        "freemius/wordpress-sdk": "^2.12"
     },
     "autoload": {
         "psr-4": {

@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name: DeleteBulk
+ * Plugin Name: DeleteBulk Pro
  * Description: WordPress bulk deletion and cleanup tool with filtering options and safety features for managing posts, pages, media, and comments.
  * Plugin URI:  https://worzen.com/
  * Author:      Al Imran Akash
@@ -224,8 +224,10 @@ final class Plugin {
 	 * Initialize DeleteBulk specific components
 	 */
 	private function init_deletebulk() {
-		// Initialize the deletion engine
-		new \Worzen\DeleteBulk\DeletionEngine();
+		if ( deletebulk_fs()->is__premium_only() ) {
+			// Initialize the deletion engine
+			new \Worzen\DeleteBulk\DeletionEngine();
+		}
 
 		// Add any additional initialization here
 		do_action( 'deletebulk_initialized', $this );
