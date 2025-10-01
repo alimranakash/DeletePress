@@ -2,10 +2,10 @@
 /**
  * Plugin Name: DeleteBulk
  * Description: WordPress bulk deletion and cleanup tool with filtering options and safety features for managing posts, pages, media, and comments.
- * Plugin URI:  https://wpplugines.com/
+ * Plugin URI:  https://worzen.com/
  * Author:      Al Imran Akash
- * Author URI:  https://worzen.com/
- * Version: 1.0.0
+ * Author URI:  https://profiles.wordpress.org/al-imran-akash/
+ * Version: 	1.0.0
  * Text Domain: deletebulk
  * Domain Path: /languages
  * Requires at least: 6.0

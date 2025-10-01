@@ -81,7 +81,7 @@ jQuery(document).ready(function($) {
             // Show pro upgrade modal
             DeleteBulkDashboard.showModal({
                 type: 'info',
-                title: 'Upgrade to DeletePress Pro',
+                title: 'Upgrade to DeleteBulk Pro',
                 message: 'Get access to advanced deletion features, scheduling, and priority support.',
                 details: [
                     'Advanced filtering options',
@@ -93,7 +93,7 @@ jQuery(document).ready(function($) {
                 confirmText: 'Learn More',
                 cancelText: 'Maybe Later',
                 onConfirm: function() {
-                    window.open('https://deletepress.com/pro', '_blank');
+                    window.open('https://deletebulk.com/pro', '_blank');
                 }
             });
         },
@@ -716,7 +716,7 @@ jQuery(document).ready(function($) {
                                 <strong>No Recent Activity</strong>
                                 <span class="timeline-date">-</span>
                             </div>
-                            <p>No deletion activities have been performed yet. Start using DeletePress to see your activity history here.</p>
+                            <p>No deletion activities have been performed yet. Start using DeleteBulk to see your activity history here.</p>
                             <div class="timeline-stats">
                                 <span>0 items • 0 bytes saved</span>
                             </div>
@@ -2161,7 +2161,7 @@ jQuery(document).ready(function($) {
                 <div class="deletebulk-section-card">
                     <div class="deletebulk-section-header">
                         <h2>Settings</h2>
-                        <p>Configure DeletePress settings and preferences.</p>
+                        <p>Configure DeleteBulk settings and preferences.</p>
                     </div>
                     <div class="deletebulk-form">
                         <div class="deletebulk-checkbox-group">
@@ -2333,7 +2333,7 @@ jQuery(document).ready(function($) {
                 <div class="deletebulk-section-card">
                     <div class="deletebulk-section-header">
                         <h2><span class="dashicons dashicons-sos"></span> Help Center</h2>
-                        <p>Get help with DeletePress features, troubleshooting, and best practices.</p>
+                        <p>Get help with DeleteBulk features, troubleshooting, and best practices.</p>
                     </div>
 
                     <!-- Quick Help Section -->
@@ -2372,8 +2372,8 @@ jQuery(document).ready(function($) {
                         <h3><span class="dashicons dashicons-editor-help"></span> Frequently Asked Questions</h3>
                         <div class="deletebulk-faq-list">
                             <div class="deletebulk-faq-item">
-                                <h4>Is it safe to use DeletePress?</h4>
-                                <p>Yes! DeletePress includes multiple safety features including confirmation dialogs, preview functionality, and backup recommendations before performing any deletions.</p>
+                                <h4>Is it safe to use DeleteBulk?</h4>
+                                <p>Yes! DeleteBulk includes multiple safety features including confirmation dialogs, preview functionality, and backup recommendations before performing any deletions.</p>
                             </div>
                             <div class="deletebulk-faq-item">
                                 <h4>Can I recover deleted content?</h4>
@@ -2415,21 +2415,21 @@ jQuery(document).ready(function($) {
                         <div class="deletebulk-support-options">
                             <div class="deletebulk-support-card">
                                 <h4>Documentation</h4>
-                                <p>Comprehensive guides and tutorials for all DeletePress features.</p>
-                                <a href="https://worzen.com/deletepress/docs" target="_blank" class="deletebulk-btn deletebulk-btn-secondary">
+                                <p>Comprehensive guides and tutorials for all DeleteBulk features.</p>
+                                <a href="https://worzen.com/deletebulk/docs" target="_blank" class="deletebulk-btn deletebulk-btn-secondary">
                                     <span class="dashicons dashicons-external"></span> View Documentation
                                 </a>
                             </div>
                             <div class="deletebulk-support-card">
                                 <h4>Community Support</h4>
-                                <p>Get help from the WordPress community and other DeletePress users.</p>
-                                <a href="https://wordpress.org/support/plugin/deletepress" target="_blank" class="deletebulk-btn deletebulk-btn-secondary">
+                                <p>Get help from the WordPress community and other DeleteBulk users.</p>
+                                <a href="https://wordpress.org/support/plugin/deletebulk" target="_blank" class="deletebulk-btn deletebulk-btn-secondary">
                                     <span class="dashicons dashicons-external"></span> Community Forum
                                 </a>
                             </div>
                             <div class="deletebulk-support-card">
                                 <h4>Contact Support</h4>
-                                <p>Get direct support from the DeletePress team for technical issues.</p>
+                                <p>Get direct support from the DeleteBulk team for technical issues.</p>
                                 <a href="https://worzen.com/contact" target="_blank" class="deletebulk-btn deletebulk-btn-primary">
                                     <span class="dashicons dashicons-email"></span> Contact Support
                                 </a>

@@ -50,7 +50,7 @@ class Helper {
 			'order' => 'ASC'
 		] );
 
-		$options = [ '' => __( 'All Categories', 'deletepress' ) ];
+		$options = [ '' => __( 'All Categories', 'deletebulk' ) ];
 
 		foreach ( $categories as $category ) {
 			$options[ $category->term_id ] = $category->name . ' (' . $category->count . ')';
@@ -71,7 +71,7 @@ class Helper {
 			'order' => 'ASC'
 		] );
 
-		$options = [ '' => __( 'All Tags', 'deletepress' ) ];
+		$options = [ '' => __( 'All Tags', 'deletebulk' ) ];
 
 		foreach ( $tags as $tag ) {
 			$options[ $tag->term_id ] = $tag->name . ' (' . $tag->count . ')';
@@ -92,7 +92,7 @@ class Helper {
 			'order' => 'ASC'
 		] );
 
-		$options = [ '' => __( 'All Authors', 'deletepress' ) ];
+		$options = [ '' => __( 'All Authors', 'deletebulk' ) ];
 
 		foreach ( $authors as $author ) {
 			$post_count = count_user_posts( $author->ID );
@@ -110,7 +110,7 @@ class Helper {
 	public static function get_post_statuses() {
 		$statuses = get_post_stati( [], 'objects' );
 
-		$options = [ 'any' => __( 'Any Status', 'deletepress' ) ];
+		$options = [ 'any' => __( 'Any Status', 'deletebulk' ) ];
 
 		foreach ( $statuses as $status => $status_obj ) {
 			if ( $status !== 'auto-draft' ) {
@@ -128,12 +128,12 @@ class Helper {
 	 */
 	public static function get_media_types() {
 		return [
-			'' => __( 'All File Types', 'deletepress' ),
-			'image' => __( 'Images', 'deletepress' ),
-			'video' => __( 'Videos', 'deletepress' ),
-			'audio' => __( 'Audio', 'deletepress' ),
-			'application' => __( 'Documents', 'deletepress' ),
-			'text' => __( 'Text Files', 'deletepress' )
+			'' => __( 'All File Types', 'deletebulk' ),
+			'image' => __( 'Images', 'deletebulk' ),
+			'video' => __( 'Videos', 'deletebulk' ),
+			'audio' => __( 'Audio', 'deletebulk' ),
+			'application' => __( 'Documents', 'deletebulk' ),
+			'text' => __( 'Text Files', 'deletebulk' )
 		];
 	}
 
@@ -192,7 +192,7 @@ class Helper {
 	 * @return array Recent activities
 	 */
 	public static function get_recent_activity( $limit = 10 ) {
-		$activity_log = get_option( 'deletepress_activity_log', [] );
+		$activity_log = get_option( 'deletebulk_activity_log', [] );
 
 		// Sort by timestamp descending
 		usort( $activity_log, function( $a, $b ) {
@@ -210,19 +210,19 @@ class Helper {
 	 */
 	public static function format_activity( $activity ) {
 		$user = get_user_by( 'id', $activity['user_id'] );
-		$user_name = $user ? $user->display_name : __( 'Unknown User', 'deletepress' );
+		$user_name = $user ? $user->display_name : __( 'Unknown User', 'deletebulk' );
 
 		$type_labels = [
-			'post' => __( 'post', 'deletepress' ),
-			'page' => __( 'page', 'deletepress' ),
-			'media' => __( 'media file', 'deletepress' ),
-			'comment' => __( 'comment', 'deletepress' )
+			'post' => __( 'post', 'deletebulk' ),
+			'page' => __( 'page', 'deletebulk' ),
+			'media' => __( 'media file', 'deletebulk' ),
+			'comment' => __( 'comment', 'deletebulk' )
 		];
 
 		$type_label = $type_labels[ $activity['type'] ] ?? $activity['type'];
 
 		return sprintf(
-			__( '%s deleted %s (ID: %d) on %s', 'deletepress' ),
+			__( '%s deleted %s (ID: %d) on %s', 'deletebulk' ),
 			$user_name,
 			$type_label,
 			$activity['item_id'],
@@ -334,15 +334,15 @@ class Helper {
 	public static function get_template( $slug, $base = 'views', $args = null ) {
 		// templates can be placed in this directory
 		$overwrite_template_dir = apply_filters(
-			'deletepress_template_overwrite_dir',
-			get_stylesheet_directory() . '/deletepress/',
+			'deletebulk_template_overwrite_dir',
+			get_stylesheet_directory() . '/deletebulk/',
 			$slug,
 			$base,
 			$args
 		);
 
 		// default template directory
-		$plugin_template_dir = DELETEPRESS_DIR . "/{$base}/";
+		$plugin_template_dir = DELETEBULK_DIR . "/{$base}/";
 
 		// full path of a template file in plugin directory
 		$plugin_template_path = $plugin_template_dir . $slug . '.php';
@@ -363,7 +363,7 @@ class Helper {
 			return ob_get_clean();
 		}
 		else {
-			return __( 'Template not found!', 'deletepress' );
+			return __( 'Template not found!', 'deletebulk' );
 		}
 	}
 }

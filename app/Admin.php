@@ -79,9 +79,9 @@ class Admin extends Base {
 	 */
 	public function enqueue_scripts() {
 		// Always load non-minified files since we don't have minified versions
-		wp_enqueue_style( $this->slug, plugins_url( "/assets/css/admin.css", DELETEBULK_FILE ), '', $this->version . '-' . time(), 'all' );
+		wp_enqueue_style( $this->slug, plugins_url( "/assets/css/admin.css", DELETEBULK_FILE ), '', $this->version, 'all' );
 
-		wp_enqueue_script( $this->slug, plugins_url( "/assets/js/admin.js", DELETEBULK_FILE ), [ 'jquery' ], $this->version . '-' . time(), true );
+		wp_enqueue_script( $this->slug, plugins_url( "/assets/js/admin.js", DELETEBULK_FILE ), [ 'jquery' ], $this->version, true );
 
 		// Localize script for AJAX
 		$localized = [

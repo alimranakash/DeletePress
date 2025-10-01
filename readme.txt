@@ -1,6 +1,5 @@
 === DeleteBulk ===
-Contributors: worzen
-Donate link: https://worzen.com/donate
+Contributors: al-imran-akash  
 Tags: bulk delete, cleanup, media cleanup, delete posts, delete pages, spam comments, unused media, duplicate files, wordpress cleanup, database cleanup
 Requires at least: 6.0
 Tested up to: 6.4

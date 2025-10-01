@@ -130,7 +130,7 @@ class AJAX extends Base {
 	 */
 	public function preview_pages() {
 		if ( ! $this->verify_request() ) {
-			wp_die( __( 'Security verification failed.', 'deletepress' ) );
+			wp_die( __( 'Security verification failed.', 'deletebulk' ) );
 		}
 
 		$args = $this->sanitize_deletion_args( $_POST );
@@ -176,7 +176,7 @@ class AJAX extends Base {
 			$template = get_page_template_slug( $page->ID );
 			$preview_pages[] = [
 				'id' => $page->ID,
-				'title' => $page->post_title ?: __( '(No Title)', 'deletepress' ),
+				'title' => $page->post_title ?: __( '(No Title)', 'deletebulk' ),
 				'status' => get_post_status( $page->ID ),
 				'date' => get_the_date( '', $page->ID ),
 				'template' => $template ?: 'default',
@@ -195,7 +195,7 @@ class AJAX extends Base {
 	 */
 	public function preview_media() {
 		if ( ! $this->verify_request() ) {
-			wp_die( __( 'Security verification failed.', 'deletepress' ) );
+			wp_die( __( 'Security verification failed.', 'deletebulk' ) );
 		}
 
 		$args = $this->sanitize_deletion_args( $_POST );
@@ -232,7 +232,7 @@ class AJAX extends Base {
 			$file_size = filesize( get_attached_file( $attachment->ID ) );
 			$preview_media[] = [
 				'id' => $attachment->ID,
-				'title' => $attachment->post_title ?: __( '(No Title)', 'deletepress' ),
+				'title' => $attachment->post_title ?: __( '(No Title)', 'deletebulk' ),
 				'type' => get_post_mime_type( $attachment->ID ),
 				'date' => get_the_date( '', $attachment->ID ),
 				'size' => $file_size,
@@ -252,7 +252,7 @@ class AJAX extends Base {
 	 */
 	public function bulk_delete_posts() {
 		if ( ! $this->verify_request() ) {
-			wp_die( __( 'Security verification failed.', 'deletepress' ) );
+			wp_die( __( 'Security verification failed.', 'deletebulk' ) );
 		}
 
 		$args = $this->sanitize_deletion_args( $_POST );
@@ -272,7 +272,7 @@ class AJAX extends Base {
 	 */
 	public function bulk_delete_pages() {
 		if ( ! $this->verify_request() ) {
-			wp_die( __( 'Security verification failed.', 'deletepress' ) );
+			wp_die( __( 'Security verification failed.', 'deletebulk' ) );
 		}
 
 		$args = $this->sanitize_deletion_args( $_POST );
@@ -292,7 +292,7 @@ class AJAX extends Base {
 	 */
 	public function bulk_delete_media() {
 		if ( ! $this->verify_request() ) {
-			wp_die( __( 'Security verification failed.', 'deletepress' ) );
+			wp_die( __( 'Security verification failed.', 'deletebulk' ) );
 		}
 
 		$args = $this->sanitize_deletion_args( $_POST );
@@ -311,14 +311,14 @@ class AJAX extends Base {
 	 */
 	public function quick_delete() {
 		if ( ! $this->verify_request() ) {
-			wp_die( __( 'Security verification failed.', 'deletepress' ) );
+			wp_die( __( 'Security verification failed.', 'deletebulk' ) );
 		}
 
 		$type = sanitize_text_field( $_POST['type'] ?? '' );
 		$status = sanitize_text_field( $_POST['status'] ?? '' );
 
 		if ( empty( $type ) || empty( $status ) ) {
-			wp_send_json_error( [ 'message' => __( 'Invalid parameters.', 'deletepress' ) ] );
+			wp_send_json_error( [ 'message' => __( 'Invalid parameters.', 'deletebulk' ) ] );
 		}
 
 		$result = $this->perform_quick_delete_by_status( $type, $status );
@@ -335,13 +335,13 @@ class AJAX extends Base {
 	 */
 	public function bulk_cleanup() {
 		if ( ! $this->verify_request() ) {
-			wp_die( __( 'Security verification failed.', 'deletepress' ) );
+			wp_die( __( 'Security verification failed.', 'deletebulk' ) );
 		}
 
 		$action = sanitize_text_field( $_POST['cleanup_action'] ?? '' );
 
 		if ( empty( $action ) ) {
-			wp_send_json_error( [ 'message' => __( 'Invalid action.', 'deletepress' ) ] );
+			wp_send_json_error( [ 'message' => __( 'Invalid action.', 'deletebulk' ) ] );
 		}
 
 		$results = [];
@@ -352,31 +352,31 @@ class AJAX extends Base {
 			case 'clean_drafts':
 				// Delete draft posts
 				$draft_result = $this->perform_quick_delete_by_status( 'posts', 'draft' );
-				$results[] = sprintf( __( 'Draft posts: %d deleted', 'deletepress' ), $draft_result['deleted_count'] );
+				$results[] = sprintf( __( 'Draft posts: %d deleted', 'deletebulk' ), $draft_result['deleted_count'] );
 				$total_deleted += $draft_result['deleted_count'];
 
 				// Delete auto-draft posts
 				$auto_draft_result = $this->perform_quick_delete_by_status( 'posts', 'auto-draft' );
-				$results[] = sprintf( __( 'Auto-draft posts: %d deleted', 'deletepress' ), $auto_draft_result['deleted_count'] );
+				$results[] = sprintf( __( 'Auto-draft posts: %d deleted', 'deletebulk' ), $auto_draft_result['deleted_count'] );
 				$total_deleted += $auto_draft_result['deleted_count'];
 				break;
 
 			case 'empty_trash':
 				// Delete trashed posts
 				$trash_posts_result = $this->perform_quick_delete_by_status( 'posts', 'trash' );
-				$results[] = sprintf( __( 'Trashed posts: %d deleted', 'deletepress' ), $trash_posts_result['deleted_count'] );
+				$results[] = sprintf( __( 'Trashed posts: %d deleted', 'deletebulk' ), $trash_posts_result['deleted_count'] );
 				$total_deleted += $trash_posts_result['deleted_count'];
 
 				// Delete trashed pages
 				$trash_pages_result = $this->perform_quick_delete_by_status( 'pages', 'trash' );
-				$results[] = sprintf( __( 'Trashed pages: %d deleted', 'deletepress' ), $trash_pages_result['deleted_count'] );
+				$results[] = sprintf( __( 'Trashed pages: %d deleted', 'deletebulk' ), $trash_pages_result['deleted_count'] );
 				$total_deleted += $trash_pages_result['deleted_count'];
 				break;
 
 			case 'clean_comments':
 				// Delete spam comments
 				$spam_result = $this->perform_quick_delete_by_status( 'comments', 'spam' );
-				$results[] = sprintf( __( 'Spam comments: %d deleted', 'deletepress' ), $spam_result['deleted_count'] );
+				$results[] = sprintf( __( 'Spam comments: %d deleted', 'deletebulk' ), $spam_result['deleted_count'] );
 				$total_deleted += $spam_result['deleted_count'];
 				break;
 
@@ -392,12 +392,12 @@ class AJAX extends Base {
 
 				// Also delete unattached media
 				$media_result = $this->perform_bulk_delete_media( [ 'unattached_only' => true, 'limit' => 100 ] );
-				$results[] = sprintf( __( 'Unattached media: %d deleted', 'deletepress' ), $media_result['deleted_count'] );
+				$results[] = sprintf( __( 'Unattached media: %d deleted', 'deletebulk' ), $media_result['deleted_count'] );
 				$total_deleted += $media_result['deleted_count'];
 				break;
 
 			default:
-				wp_send_json_error( [ 'message' => __( 'Unknown cleanup action.', 'deletepress' ) ] );
+				wp_send_json_error( [ 'message' => __( 'Unknown cleanup action.', 'deletebulk' ) ] );
 		}
 
 		wp_send_json_success( [
@@ -406,7 +406,7 @@ class AJAX extends Base {
 					'Cleanup completed! %d item deleted.',
 					'Cleanup completed! %d items deleted.',
 					$total_deleted,
-					'deletepress'
+					'deletebulk'
 				),
 				$total_deleted
 			),
@@ -479,27 +479,27 @@ class AJAX extends Base {
 		switch ( $action ) {
 			case 'clean_drafts':
 				$draft_result = $this->perform_quick_delete_by_status( 'posts', 'draft' );
-				$results[] = sprintf( __( 'Draft posts: %d deleted', 'deletepress' ), $draft_result['deleted_count'] );
+				$results[] = sprintf( __( 'Draft posts: %d deleted', 'deletebulk' ), $draft_result['deleted_count'] );
 				$total_deleted += $draft_result['deleted_count'];
 
 				$auto_draft_result = $this->perform_quick_delete_by_status( 'posts', 'auto-draft' );
-				$results[] = sprintf( __( 'Auto-draft posts: %d deleted', 'deletepress' ), $auto_draft_result['deleted_count'] );
+				$results[] = sprintf( __( 'Auto-draft posts: %d deleted', 'deletebulk' ), $auto_draft_result['deleted_count'] );
 				$total_deleted += $auto_draft_result['deleted_count'];
 				break;
 
 			case 'empty_trash':
 				$trash_posts_result = $this->perform_quick_delete_by_status( 'posts', 'trash' );
-				$results[] = sprintf( __( 'Trashed posts: %d deleted', 'deletepress' ), $trash_posts_result['deleted_count'] );
+				$results[] = sprintf( __( 'Trashed posts: %d deleted', 'deletebulk' ), $trash_posts_result['deleted_count'] );
 				$total_deleted += $trash_posts_result['deleted_count'];
 
 				$trash_pages_result = $this->perform_quick_delete_by_status( 'pages', 'trash' );
-				$results[] = sprintf( __( 'Trashed pages: %d deleted', 'deletepress' ), $trash_pages_result['deleted_count'] );
+				$results[] = sprintf( __( 'Trashed pages: %d deleted', 'deletebulk' ), $trash_pages_result['deleted_count'] );
 				$total_deleted += $trash_pages_result['deleted_count'];
 				break;
 
 			case 'clean_comments':
 				$spam_result = $this->perform_quick_delete_by_status( 'comments', 'spam' );
-				$results[] = sprintf( __( 'Spam comments: %d deleted', 'deletepress' ), $spam_result['deleted_count'] );
+				$results[] = sprintf( __( 'Spam comments: %d deleted', 'deletebulk' ), $spam_result['deleted_count'] );
 				$total_deleted += $spam_result['deleted_count'];
 				break;
 		}
@@ -515,13 +515,13 @@ class AJAX extends Base {
 	 */
 	public function get_stats() {
 		// Verify nonce
-		if ( ! wp_verify_nonce( $_POST['nonce'] ?? '', 'deletepress_nonce' ) ) {
-			wp_send_json_error( __( 'Security check failed.', 'deletepress' ) );
+		if ( ! wp_verify_nonce( $_POST['nonce'] ?? '', 'deletebulk_nonce' ) ) {
+			wp_send_json_error( __( 'Security check failed.', 'deletebulk' ) );
 		}
 
 		// Check user capabilities
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_send_json_error( __( 'You do not have sufficient permissions.', 'deletepress' ) );
+			wp_send_json_error( __( 'You do not have sufficient permissions.', 'deletebulk' ) );
 		}
 
 		// Get statistics
@@ -574,21 +574,21 @@ class AJAX extends Base {
 	 * Get recent deletions
 	 */
 	private function get_recent_deletions() {
-		return get_option( 'deletepress_recent_deletions', [] );
+		return get_option( 'deletebulk_recent_deletions', [] );
 	}
 
 	/**
 	 * Get storage saved
 	 */
 	private function get_storage_saved() {
-		return get_option( 'deletepress_storage_saved', 0 );
+		return get_option( 'deletebulk_storage_saved', 0 );
 	}
 
 	/**
 	 * Get deletion history
 	 */
 	private function get_deletion_history() {
-		return get_option( 'deletepress_deletion_history', [] );
+		return get_option( 'deletebulk_deletion_history', [] );
 	}
 
 	/**
@@ -596,13 +596,13 @@ class AJAX extends Base {
 	 */
 	public function handle_quick_action() {
 		if ( ! $this->verify_request() ) {
-			wp_die( __( 'Security verification failed.', 'deletepress' ) );
+			wp_die( __( 'Security verification failed.', 'deletebulk' ) );
 		}
 
 		$action_type = sanitize_text_field( $_POST['action_type'] ?? '' );
 
 		if ( empty( $action_type ) ) {
-			wp_send_json_error( [ 'message' => __( 'Invalid action type.', 'deletepress' ) ] );
+			wp_send_json_error( [ 'message' => __( 'Invalid action type.', 'deletebulk' ) ] );
 		}
 
 		$result = [];
@@ -621,7 +621,7 @@ class AJAX extends Base {
 				$result = $this->empty_all_trash();
 				break;
 			default:
-				wp_send_json_error( [ 'message' => __( 'Unknown action type.', 'deletepress' ) ] );
+				wp_send_json_error( [ 'message' => __( 'Unknown action type.', 'deletebulk' ) ] );
 		}
 
 		if ( $result['success'] ) {
@@ -649,7 +649,7 @@ class AJAX extends Base {
 			'posts_per_page' => 50, // Limit for safety
 			'meta_query' => [
 				[
-					'key' => '_deletepress_protected',
+					'key' => '_deletebulk_protected',
 					'compare' => 'NOT EXISTS'
 				]
 			]
@@ -681,8 +681,8 @@ class AJAX extends Base {
 		}
 
 		// Update storage saved
-		$current_saved = get_option( 'deletepress_storage_saved', 0 );
-		update_option( 'deletepress_storage_saved', $current_saved + $storage_freed );
+		$current_saved = get_option( 'deletebulk_storage_saved', 0 );
+		update_option( 'deletebulk_storage_saved', $current_saved + $storage_freed );
 
 		return [
 			'success' => true,
@@ -693,7 +693,7 @@ class AJAX extends Base {
 					'%d old post deleted successfully.',
 					'%d old posts deleted successfully.',
 					$deleted_count,
-					'deletepress'
+					'deletebulk'
 				),
 				$deleted_count
 			)
@@ -725,8 +725,8 @@ class AJAX extends Base {
 		}
 
 		// Update storage saved
-		$current_saved = get_option( 'deletepress_storage_saved', 0 );
-		update_option( 'deletepress_storage_saved', $current_saved + $storage_freed );
+		$current_saved = get_option( 'deletebulk_storage_saved', 0 );
+		update_option( 'deletebulk_storage_saved', $current_saved + $storage_freed );
 
 		return [
 			'success' => true,
@@ -737,7 +737,7 @@ class AJAX extends Base {
 					'%d spam comment deleted successfully.',
 					'%d spam comments deleted successfully.',
 					$deleted_count,
-					'deletepress'
+					'deletebulk'
 				),
 				$deleted_count
 			)
@@ -783,8 +783,8 @@ class AJAX extends Base {
 		}
 
 		// Update storage saved
-		$current_saved = get_option( 'deletepress_storage_saved', 0 );
-		update_option( 'deletepress_storage_saved', $current_saved + $storage_freed );
+		$current_saved = get_option( 'deletebulk_storage_saved', 0 );
+		update_option( 'deletebulk_storage_saved', $current_saved + $storage_freed );
 
 		return [
 			'success' => true,
@@ -795,7 +795,7 @@ class AJAX extends Base {
 					'%d unused media file deleted successfully.',
 					'%d unused media files deleted successfully.',
 					$deleted_count,
-					'deletepress'
+					'deletebulk'
 				),
 				$deleted_count
 			)
@@ -843,8 +843,8 @@ class AJAX extends Base {
 		}
 
 		// Update storage saved
-		$current_saved = get_option( 'deletepress_storage_saved', 0 );
-		update_option( 'deletepress_storage_saved', $current_saved + $storage_freed );
+		$current_saved = get_option( 'deletebulk_storage_saved', 0 );
+		update_option( 'deletebulk_storage_saved', $current_saved + $storage_freed );
 
 		return [
 			'success' => true,
@@ -855,7 +855,7 @@ class AJAX extends Base {
 					'%d item permanently deleted from trash.',
 					'%d items permanently deleted from trash.',
 					$deleted_count,
-					'deletepress'
+					'deletebulk'
 				),
 				$deleted_count
 			)
@@ -866,7 +866,7 @@ class AJAX extends Base {
 	 * Log deletion activity
 	 */
 	private function log_deletion_activity( $action_type, $result ) {
-		$history = get_option( 'deletepress_deletion_history', [] );
+		$history = get_option( 'deletebulk_deletion_history', [] );
 
 		$activity = [
 			'action' => $action_type,
@@ -881,7 +881,7 @@ class AJAX extends Base {
 		// Keep only last 50 activities
 		$history = array_slice( $history, 0, 50 );
 
-		update_option( 'deletepress_deletion_history', $history );
+		update_option( 'deletebulk_deletion_history', $history );
 	}
 
 	/**
@@ -890,13 +890,13 @@ class AJAX extends Base {
 	public function get_real_stats() {
 		// Check nonce - try both possible nonce names
 		$nonce = $_POST['_wpnonce'] ?? $_POST['nonce'] ?? '';
-		if ( ! wp_verify_nonce( $nonce, 'deletepress_deletion' ) && ! wp_verify_nonce( $nonce, 'deletepress_nonce' ) ) {
-			wp_send_json_error( __( 'Security check failed.', 'deletepress' ) );
+		if ( ! wp_verify_nonce( $nonce, 'deletebulk_deletion' ) && ! wp_verify_nonce( $nonce, 'deletebulk_nonce' ) ) {
+			wp_send_json_error( __( 'Security check failed.', 'deletebulk' ) );
 		}
 
 		// Check user capabilities
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_send_json_error( __( 'You do not have sufficient permissions.', 'deletepress' ) );
+			wp_send_json_error( __( 'You do not have sufficient permissions.', 'deletebulk' ) );
 		}
 
 		$stats = $this->get_comprehensive_stats();
@@ -948,9 +948,9 @@ class AJAX extends Base {
 		$unused_media = $this->get_unused_media_count();
 
 		// Get deletion history
-		$deletion_history = get_option( 'deletepress_deletion_history', [] );
+		$deletion_history = get_option( 'deletebulk_deletion_history', [] );
 		$total_deletions = array_sum( array_column( $deletion_history, 'count' ) );
-		$storage_saved = get_option( 'deletepress_storage_saved', 0 );
+		$storage_saved = get_option( 'deletebulk_storage_saved', 0 );
 
 		return [
 			'posts' => [
@@ -1035,13 +1035,13 @@ class AJAX extends Base {
 	public function export_list() {
 		// Check nonce - try both possible nonce names
 		$nonce = $_POST['_wpnonce'] ?? $_POST['nonce'] ?? '';
-		if ( ! wp_verify_nonce( $nonce, 'deletepress_deletion' ) && ! wp_verify_nonce( $nonce, 'deletepress_nonce' ) ) {
-			wp_die( __( 'Security check failed.', 'deletepress' ) );
+		if ( ! wp_verify_nonce( $nonce, 'deletebulk_deletion' ) && ! wp_verify_nonce( $nonce, 'deletebulk_nonce' ) ) {
+			wp_die( __( 'Security check failed.', 'deletebulk' ) );
 		}
 
 		// Check user capabilities
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( __( 'You do not have sufficient permissions.', 'deletepress' ) );
+			wp_die( __( 'You do not have sufficient permissions.', 'deletebulk' ) );
 		}
 
 		$export_type = sanitize_text_field( $_POST['export_type'] ?? 'posts' );
@@ -1127,16 +1127,16 @@ class AJAX extends Base {
 	public function get_activity_history() {
 		// Check nonce - try both possible nonce names
 		$nonce = $_POST['_wpnonce'] ?? $_POST['nonce'] ?? '';
-		if ( ! wp_verify_nonce( $nonce, 'deletepress_deletion' ) && ! wp_verify_nonce( $nonce, 'deletepress_nonce' ) ) {
-			wp_send_json_error( __( 'Security check failed.', 'deletepress' ) );
+		if ( ! wp_verify_nonce( $nonce, 'deletebulk_deletion' ) && ! wp_verify_nonce( $nonce, 'deletebulk_nonce' ) ) {
+			wp_send_json_error( __( 'Security check failed.', 'deletebulk' ) );
 		}
 
 		// Check user capabilities
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_send_json_error( __( 'You do not have sufficient permissions.', 'deletepress' ) );
+			wp_send_json_error( __( 'You do not have sufficient permissions.', 'deletebulk' ) );
 		}
 
-		$history = get_option( 'deletepress_deletion_history', [] );
+		$history = get_option( 'deletebulk_deletion_history', [] );
 
 		// Sort by timestamp, most recent first
 		usort( $history, function( $a, $b ) {
@@ -1203,14 +1203,14 @@ class AJAX extends Base {
 				$deleted_count++;
 				$storage_freed += $post_size;
 			} else {
-				$errors[] = sprintf( __( 'Failed to delete %s (ID: %d)', 'deletepress' ), $post_type, $post_id );
+				$errors[] = sprintf( __( 'Failed to delete %s (ID: %d)', 'deletebulk' ), $post_type, $post_id );
 			}
 		}
 
 		// Update storage saved
 		if ( $storage_freed > 0 ) {
-			$current_saved = get_option( 'deletepress_storage_saved', 0 );
-			update_option( 'deletepress_storage_saved', $current_saved + $storage_freed );
+			$current_saved = get_option( 'deletebulk_storage_saved', 0 );
+			update_option( 'deletebulk_storage_saved', $current_saved + $storage_freed );
 		}
 
 		// Log activity
@@ -1232,7 +1232,7 @@ class AJAX extends Base {
 					'%d %s deleted successfully.',
 					'%d %s deleted successfully.',
 					$deleted_count,
-					'deletepress'
+					'deletebulk'
 				),
 				$deleted_count,
 				$post_type
@@ -1284,14 +1284,14 @@ class AJAX extends Base {
 				$deleted_count++;
 				$storage_freed += $file_size;
 			} else {
-				$errors[] = sprintf( __( 'Failed to delete media (ID: %d)', 'deletepress' ), $media_id );
+				$errors[] = sprintf( __( 'Failed to delete media (ID: %d)', 'deletebulk' ), $media_id );
 			}
 		}
 
 		// Update storage saved
 		if ( $storage_freed > 0 ) {
-			$current_saved = get_option( 'deletepress_storage_saved', 0 );
-			update_option( 'deletepress_storage_saved', $current_saved + $storage_freed );
+			$current_saved = get_option( 'deletebulk_storage_saved', 0 );
+			update_option( 'deletebulk_storage_saved', $current_saved + $storage_freed );
 		}
 
 		// Log activity
@@ -1313,7 +1313,7 @@ class AJAX extends Base {
 					'%d media file deleted successfully.',
 					'%d media files deleted successfully.',
 					$deleted_count,
-					'deletepress'
+					'deletebulk'
 				),
 				$deleted_count
 			)
@@ -1347,7 +1347,7 @@ class AJAX extends Base {
 					$deleted_count++;
 					$storage_freed += $comment_size;
 				} else {
-					$errors[] = sprintf( __( 'Failed to delete comment (ID: %d)', 'deletepress' ), $comment->comment_ID );
+					$errors[] = sprintf( __( 'Failed to delete comment (ID: %d)', 'deletebulk' ), $comment->comment_ID );
 				}
 			}
 		} else {
@@ -1369,15 +1369,15 @@ class AJAX extends Base {
 					$deleted_count++;
 					$storage_freed += $post_size;
 				} else {
-					$errors[] = sprintf( __( 'Failed to delete %s (ID: %d)', 'deletepress' ), $post_type, $post_id );
+					$errors[] = sprintf( __( 'Failed to delete %s (ID: %d)', 'deletebulk' ), $post_type, $post_id );
 				}
 			}
 		}
 
 		// Update storage saved
 		if ( $storage_freed > 0 ) {
-			$current_saved = get_option( 'deletepress_storage_saved', 0 );
-			update_option( 'deletepress_storage_saved', $current_saved + $storage_freed );
+			$current_saved = get_option( 'deletebulk_storage_saved', 0 );
+			update_option( 'deletebulk_storage_saved', $current_saved + $storage_freed );
 		}
 
 		// Log activity
@@ -1400,7 +1400,7 @@ class AJAX extends Base {
 					'%d item deleted successfully.',
 					'%d items deleted successfully.',
 					$deleted_count,
-					'deletepress'
+					'deletebulk'
 				),
 				$deleted_count
 			)
@@ -1478,7 +1478,7 @@ class AJAX extends Base {
 	 */
 	public function scan_media() {
 		if ( ! $this->verify_request() ) {
-			wp_die( __( 'Security verification failed.', 'deletepress' ) );
+			wp_die( __( 'Security verification failed.', 'deletebulk' ) );
 		}
 
 		$args = $this->sanitize_deletion_args( $_POST );
@@ -1512,7 +1512,7 @@ class AJAX extends Base {
 	 */
 	public function cleanup_media() {
 		if ( ! $this->verify_request() ) {
-			wp_die( __( 'Security verification failed.', 'deletepress' ) );
+			wp_die( __( 'Security verification failed.', 'deletebulk' ) );
 		}
 
 		$args = $this->sanitize_deletion_args( $_POST );
@@ -1549,7 +1549,7 @@ class AJAX extends Base {
 					'%d media file deleted successfully.',
 					'%d media files deleted successfully.',
 					$deleted_count,
-					'deletepress'
+					'deletebulk'
 				),
 				$deleted_count
 			)
@@ -1561,7 +1561,7 @@ class AJAX extends Base {
 	 */
 	public function download_media_backup() {
 		if ( ! $this->verify_request() ) {
-			wp_die( __( 'Security verification failed.', 'deletepress' ) );
+			wp_die( __( 'Security verification failed.', 'deletebulk' ) );
 		}
 
 		// This would create a backup ZIP file and trigger download
@@ -1830,7 +1830,7 @@ class AJAX extends Base {
 	 */
 	public function save_settings() {
 		if ( ! $this->verify_request() ) {
-			wp_die( __( 'Security verification failed.', 'deletepress' ) );
+			wp_die( __( 'Security verification failed.', 'deletebulk' ) );
 		}
 
 		// Get settings from request
@@ -1844,16 +1844,16 @@ class AJAX extends Base {
 		];
 
 		// Save settings to WordPress options
-		$saved = update_option( 'deletepress_settings', $sanitized_settings );
+		$saved = update_option( 'deletebulk_settings', $sanitized_settings );
 
 		if ( $saved !== false ) {
 			wp_send_json_success( [
-				'message' => __( 'Settings saved successfully.', 'deletepress' ),
+				'message' => __( 'Settings saved successfully.', 'deletebulk' ),
 				'settings' => $sanitized_settings
 			] );
 		} else {
 			wp_send_json_error( [
-				'message' => __( 'Failed to save settings. Please try again.', 'deletepress' )
+				'message' => __( 'Failed to save settings. Please try again.', 'deletebulk' )
 			] );
 		}
 	}
@@ -1863,7 +1863,7 @@ class AJAX extends Base {
 	 */
 	public function get_settings() {
 		if ( ! $this->verify_request() ) {
-			wp_die( __( 'Security verification failed.', 'deletepress' ) );
+			wp_die( __( 'Security verification failed.', 'deletebulk' ) );
 		}
 
 		// Get settings from WordPress options
@@ -1873,7 +1873,7 @@ class AJAX extends Base {
 			'deletion_limit' => 100
 		];
 
-		$settings = get_option( 'deletepress_settings', $default_settings );
+		$settings = get_option( 'deletebulk_settings', $default_settings );
 
 		// Ensure settings have all required keys with defaults
 		$settings = wp_parse_args( $settings, $default_settings );

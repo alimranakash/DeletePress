@@ -25,19 +25,7 @@ $storage_saved = get_option('deletebulk_storage_saved', 0);
 $total_deletions = get_option('deletebulk_total_deletions', 0);
 ?>
 
-<!-- Debug: Test if CSS is loading -->
-<style>
-.deletebulk-dashboard {
-    background: #f0f8ff !important;
-    border: 2px solid #ff0000 !important;
-    padding: 20px !important;
-}
-.deletebulk-header {
-    background: #e6ffe6 !important;
-    border: 1px solid #00ff00 !important;
-}
-</style>
-
+<div class="wrap">
 <div class="deletebulk-dashboard">
     <!-- Header -->
     <div class="deletebulk-header">
@@ -127,7 +115,7 @@ $total_deletions = get_option('deletebulk_total_deletions', 0);
                 <div class="deletebulk-pro-icon">
                     <span class="dashicons dashicons-star-filled"></span>
                 </div>
-                <h3><?php esc_html_e('DeletePress Pro', 'deletebulk'); ?></h3>
+                <h3><?php esc_html_e('DeleteBulk Pro', 'deletebulk'); ?></h3>
                 <p><?php esc_html_e('Advanced deletion features', 'deletebulk'); ?></p>
                 <button class="deletebulk-pro-button">
                     <?php esc_html_e('Upgrade Now', 'deletebulk'); ?>
@@ -335,13 +323,4 @@ $total_deletions = get_option('deletebulk_total_deletions', 0);
         </div>
     </div>
 </div>
-
-<!-- Debug JavaScript -->
-<script>
-console.log('DeleteBulk Dashboard Template Loaded');
-console.log('DELETEBULK object:', typeof DELETEBULK !== 'undefined' ? DELETEBULK : 'Not defined');
-jQuery(document).ready(function($) {
-    console.log('jQuery loaded, dashboard elements:', $('.deletebulk-dashboard').length);
-    console.log('CSS classes found:', $('.deletebulk-header').length);
-});
-</script>
+</div>

@@ -57,13 +57,8 @@ class Settings extends Base {
 	 * Enqueue dashboard assets
 	 */
 	public function enqueue_dashboard_assets( $hook ) {
-		// Debug: Log the hook and slug for troubleshooting
-		if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
-			error_log( 'DeleteBulk Hook: ' . $hook . ', Expected: toplevel_page_' . $this->slug );
-		}
-
-		// Only load on our dashboard page (with fallback for debugging)
-		if ( 'toplevel_page_' . $this->slug !== $hook && strpos( $hook, $this->slug ) === false ) {
+		// Only load on our dashboard page
+		if ( 'toplevel_page_' . $this->slug !== $hook ) {
 			return;
 		}
 
@@ -72,14 +67,14 @@ class Settings extends Base {
 			'deletebulk-dashboard',
 			DELETEBULK_ASSET . '/css/dashboard.css',
 			[],
-			$this->version . '-' . time() // Add timestamp to force cache refresh
+			$this->version
 		);
 
 		wp_enqueue_script(
 			'deletebulk-dashboard',
 			DELETEBULK_ASSET . '/js/dashboard.js',
 			[ 'jquery' ],
-			$this->version . '-' . time(), // Add timestamp to force cache refresh
+			$this->version,
 			true
 		);
 

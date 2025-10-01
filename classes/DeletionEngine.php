@@ -50,7 +50,7 @@ class DeletionEngine {
 		if ( ! $this->verify_deletion_request() ) {
 			return [
 				'success' => false,
-				'message' => __( 'Security verification failed.', 'deletepress' ),
+				'message' => __( 'Security verification failed.', 'deletebulk' ),
 				'deleted_count' => 0
 			];
 		}
@@ -118,27 +118,27 @@ class DeletionEngine {
 		foreach ( $posts as $post_id ) {
 			// Check if user can delete this specific post
 			if ( ! current_user_can( 'delete_post', $post_id ) ) {
-				$errors[] = sprintf( 
-					__( 'Insufficient permissions to delete post ID: %d', 'deletepress' ), 
-					$post_id 
+				$errors[] = sprintf(
+					__( 'Insufficient permissions to delete post ID: %d', 'deletebulk' ),
+					$post_id
 				);
 				continue;
 			}
 
 			// Perform deletion
-			$result = $args['force_delete'] 
-				? wp_delete_post( $post_id, true ) 
+			$result = $args['force_delete']
+				? wp_delete_post( $post_id, true )
 				: wp_trash_post( $post_id );
 
 			if ( $result ) {
 				$deleted_count++;
-				
+
 				// Log deletion activity
 				$this->log_deletion_activity( 'post', $post_id, $args );
 			} else {
-				$errors[] = sprintf( 
-					__( 'Failed to delete post ID: %d', 'deletepress' ), 
-					$post_id 
+				$errors[] = sprintf(
+					__( 'Failed to delete post ID: %d', 'deletebulk' ),
+					$post_id
 				);
 			}
 		}
@@ -150,7 +150,7 @@ class DeletionEngine {
 					'Successfully deleted %d post.', 
 					'Successfully deleted %d posts.', 
 					$deleted_count, 
-					'deletepress' 
+					'deletebulk' 
 				), 
 				$deleted_count 
 			),
@@ -181,7 +181,7 @@ class DeletionEngine {
 		if ( ! $this->verify_deletion_request() ) {
 			return [
 				'success' => false,
-				'message' => __( 'Security verification failed.', 'deletepress' ),
+				'message' => __( 'Security verification failed.', 'deletebulk' ),
 				'deleted_count' => 0
 			];
 		}
@@ -236,7 +236,7 @@ class DeletionEngine {
 		foreach ( $attachments as $attachment_id ) {
 			if ( ! current_user_can( 'delete_post', $attachment_id ) ) {
 				$errors[] = sprintf( 
-					__( 'Insufficient permissions to delete media ID: %d', 'deletepress' ), 
+					__( 'Insufficient permissions to delete media ID: %d', 'deletebulk' ), 
 					$attachment_id 
 				);
 				continue;
@@ -249,7 +249,7 @@ class DeletionEngine {
 				$this->log_deletion_activity( 'media', $attachment_id, $args );
 			} else {
 				$errors[] = sprintf( 
-					__( 'Failed to delete media ID: %d', 'deletepress' ), 
+					__( 'Failed to delete media ID: %d', 'deletebulk' ), 
 					$attachment_id 
 				);
 			}
@@ -262,7 +262,7 @@ class DeletionEngine {
 					'Successfully deleted %d media file.', 
 					'Successfully deleted %d media files.', 
 					$deleted_count, 
-					'deletepress' 
+					'deletebulk' 
 				), 
 				$deleted_count 
 			),
@@ -283,7 +283,7 @@ class DeletionEngine {
 		if ( ! $this->verify_deletion_request() ) {
 			return [
 				'success' => false,
-				'message' => __( 'Security verification failed.', 'deletepress' ),
+				'message' => __( 'Security verification failed.', 'deletebulk' ),
 				'deleted_count' => 0
 			];
 		}
@@ -301,7 +301,7 @@ class DeletionEngine {
 			default:
 				return [
 					'success' => false,
-					'message' => __( 'Invalid deletion type specified.', 'deletepress' ),
+					'message' => __( 'Invalid deletion type specified.', 'deletebulk' ),
 					'deleted_count' => 0
 				];
 		}
@@ -317,7 +317,7 @@ class DeletionEngine {
 		if ( ! current_user_can( 'moderate_comments' ) ) {
 			return [
 				'success' => false,
-				'message' => __( 'Insufficient permissions to delete comments.', 'deletepress' ),
+				'message' => __( 'Insufficient permissions to delete comments.', 'deletebulk' ),
 				'deleted_count' => 0
 			];
 		}
@@ -339,7 +339,7 @@ class DeletionEngine {
 				$this->log_deletion_activity( 'comment', $comment_id, [ 'status' => $status ] );
 			} else {
 				$errors[] = sprintf( 
-					__( 'Failed to delete comment ID: %d', 'deletepress' ), 
+					__( 'Failed to delete comment ID: %d', 'deletebulk' ), 
 					$comment_id 
 				);
 			}
@@ -352,7 +352,7 @@ class DeletionEngine {
 					'Successfully deleted %d comment.', 
 					'Successfully deleted %d comments.', 
 					$deleted_count, 
-					'deletepress' 
+					'deletebulk' 
 				), 
 				$deleted_count 
 			),
@@ -370,7 +370,7 @@ class DeletionEngine {
 	private function verify_deletion_request() {
 		// Check nonce if this is an AJAX request
 		if ( defined( 'DOING_AJAX' ) && DOING_AJAX ) {
-			return wp_verify_nonce( $_POST['_wpnonce'] ?? '', 'deletepress_deletion' );
+			return wp_verify_nonce( $_POST['_wpnonce'] ?? '', 'deletebulk_deletion' );
 		}
 
 		// Check capabilities
@@ -385,7 +385,7 @@ class DeletionEngine {
 	 * @param array $args Deletion arguments
 	 */
 	private function log_deletion_activity( $type, $item_id, $args ) {
-		$activity_log = get_option( 'deletepress_activity_log', [] );
+		$activity_log = get_option( 'deletebulk_activity_log', [] );
 		
 		$activity_log[] = [
 			'type' => $type,
@@ -400,6 +400,6 @@ class DeletionEngine {
 			$activity_log = array_slice( $activity_log, -100 );
 		}
 
-		update_option( 'deletepress_activity_log', $activity_log );
+		update_option( 'deletebulk_activity_log', $activity_log );
 	}
 }
